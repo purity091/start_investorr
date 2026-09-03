@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Recycle, Trash2, Truck, Battery, Box, Globe, TrendingUp, BarChart3, Building2, FlaskConical } from 'lucide-react';
+import { Recycle, Trash2, Truck, Battery, Box, Globe, TrendingUp, Building2, FlaskConical } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'إدارة النفايات العالمي',
@@ -176,6 +176,6 @@ const config: SectorDashboardProps = {
   tags: ['Waste Management', 'Recycling', 'Plastic Waste', 'E-waste', 'Circular Economy', 'Sustainability', 'Municipal Waste', 'Battery Recycling'],
 };
 
-const WasteDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const WasteDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default WasteDashboard;

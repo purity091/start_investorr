@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['TV & Film', 'Streaming', 'Box Office', 'Netflix', 'Disney+', 'OTT'],
 };
 
-const TVVideoFilmDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const TVVideoFilmDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default TVVideoFilmDashboard;

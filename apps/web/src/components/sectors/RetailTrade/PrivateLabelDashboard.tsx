@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تغطي العلامات الخاصة كافة أقسام السوبر ماركت، من اللحوم المبردة والخضروات إلى منتجات التنظيف. في أمريكا، يعتبر قسم "المبردات" هو الأكثر نجاحاً للعلامات الخاصة، حيث يستحوذ على ثلث المبيعات الإجمالية للقسم.
+            تغطي العلامات الخاصة كافة أقسام السوبر ماركت، من اللحوم المبردة والخضروات إلى منتجات التنظيف. في أمريكا، يعتبر قسم &quot;المبردات&quot; هو الأكثر نجاحاً للعلامات الخاصة، حيث يستحوذ على ثلث المبيعات الإجمالية للقسم.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -93,13 +93,13 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-             ساهم ارتفاع التضخم في تقليل إنفاق المستهلكين على العلامات التجارية الوطنية الشهيرة والتحول نحو علامات المتجر (House Brands) التي أصبحت تقدم مستويات جودة "بريميوم".
+             ساهم ارتفاع التضخم في تقليل إنفاق المستهلكين على العلامات التجارية الوطنية الشهيرة والتحول نحو علامات المتجر (House Brands) التي أصبحت تقدم مستويات جودة &quot;بريميوم&quot;.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Zap className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">تغير الولاء للعلامة</p>
-                <p className="text-sm text-slate-400">تحول الولاء من "العلامة التجارية" إلى "القيمة والجودة"، مما عزز مكانة بائعي التجزئة كمنتجين ومسوقين في آن واحد.</p>
+                <p className="text-sm text-slate-400">تحول الولاء من &quot;العلامة التجارية&quot; إلى &quot;القيمة والجودة&quot;، مما عزز مكانة بائعي التجزئة كمنتجين ومسوقين في آن واحد.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <ShoppingCart className="text-blue-400 mb-3" size={24} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Private Label', 'Retail Brands', 'Supply Chain', 'Walmart', 'Costco', 'FMCG', 'Consumer Behavior'],
 };
 
-const PrivateLabelDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PrivateLabelDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PrivateLabelDashboard;

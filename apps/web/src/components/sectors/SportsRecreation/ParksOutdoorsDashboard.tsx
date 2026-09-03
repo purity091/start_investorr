@@ -99,7 +99,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Tent className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">سوق معدات التخييم</p>
-                <p className="text-sm text-slate-400">تشهد مبيعات الخيام، أكياس النوم، ومركبات الـ RV نمواً مستمراً مع توجه العائلات نحو سياحة "البقاء في الخارج".</p>
+                <p className="text-sm text-slate-400">تشهد مبيعات الخيام، أكياس النوم، ومركبات الـ RV نمواً مستمراً مع توجه العائلات نحو سياحة &quot;البقاء في الخارج&quot;.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <TrendingUp className="text-blue-400 mb-3" size={24} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Parks', 'Outdoors', 'Theme Parks', 'Camping', 'Hiking', 'Disney', 'National Parks'],
 };
 
-const ParksOutdoorsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ParksOutdoorsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ParksOutdoorsDashboard;

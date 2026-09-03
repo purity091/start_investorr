@@ -87,7 +87,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تعد مشاريع <strong>"افعلها بنفسك" (DIY)</strong> جزءاً كبيراً من سوق تحسين المنازل. يعد تجديد الغرف الداخلية وتزيين المنازل من بين الأنشطة المفضلة لدى المستهلكين.
+            تعد مشاريع <strong>&quot;افعلها بنفسك&quot; (DIY)</strong> جزءاً كبيراً من سوق تحسين المنازل. يعد تجديد الغرف الداخلية وتزيين المنازل من بين الأنشطة المفضلة لدى المستهلكين.
           </p>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['Home Improvement', 'DIY', 'Smart Home', 'Interior Design', 'Retail', 'Home Automation'],
 };
 
-const HomeImprovementDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HomeImprovementDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HomeImprovementDashboard;

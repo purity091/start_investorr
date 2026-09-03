@@ -98,8 +98,10 @@ export const BaseCard = ({
   };
 
   const childrenArray = React.Children.toArray(children);
-  const header = childrenArray.find((child: any) => child?.type === CardHeader);
-  const others = childrenArray.filter((child: any) => child?.type !== CardHeader);
+  const isCardHeader = (child: React.ReactNode): child is React.ReactElement =>
+    React.isValidElement(child) && child.type === CardHeader;
+  const header = childrenArray.find(isCardHeader);
+  const others = childrenArray.filter((child) => !isCardHeader(child));
 
   return (
     <Card 
@@ -225,8 +227,7 @@ export const CardFooter = ({
 export const TabHeader = ({ 
   title, 
   description, 
-  icon, 
-  color
+  icon
 }: { 
   title: string; 
   description: string; 

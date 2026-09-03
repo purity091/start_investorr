@@ -1,6 +1,6 @@
 
 import React from 'react';
-import { Upload, Image as ImageIcon, X } from 'lucide-react';
+import { Upload, Image as ImageIcon } from 'lucide-react';
 
 interface FileUploadProps {
   hideTitle?: boolean;

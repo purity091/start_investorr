@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تعد الأتمتة في الإنتاج الصناعي و"إنترنت الأشياء الصناعي" (IIoT) من التوجهات الرئيسية، حيث تواجه الصناعة طلباً متزايداً على الروبوتات الذكية.
+            تعد الأتمتة في الإنتاج الصناعي و&quot;إنترنت الأشياء الصناعي&quot; (IIoT) من التوجهات الرئيسية، حيث تواجه الصناعة طلباً متزايداً على الروبوتات الذكية.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Electronics', 'Automation', 'Robotics', 'IoT', 'Batteries', 'Semiconductors'],
 };
 
-const ElectronicsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ElectronicsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ElectronicsDashboard;

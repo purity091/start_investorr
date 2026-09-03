@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Users, TrendingUp, BarChart3, ShieldCheck, ShoppingCart, Cpu, Globe, Zap, Target, Share2 } from 'lucide-react';
+import { Users, TrendingUp, BarChart3, ShieldCheck, ShoppingCart, Cpu, Globe, Zap, Target } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'التسويق عبر المؤثرين',
@@ -48,7 +48,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            التحول الحقيقي ليس في القنوات، بل في **من يملك الثقة**. الإعلانات التقليدية فقدت فعاليتها بسبب "تشبع المستخدم" (Ad Fatigue)، بينما أصبح المؤثر هو "وسيط الثقة البشري" الذي يحول المحتوى إلى توصية شخصية ترفع المصداقية.
+            التحول الحقيقي ليس في القنوات، بل في **من يملك الثقة**. الإعلانات التقليدية فقدت فعاليتها بسبب &quot;تشبع المستخدم&quot; (Ad Fatigue)، بينما أصبح المؤثر هو &quot;وسيط الثقة البشري&quot; الذي يحول المحتوى إلى توصية شخصية ترفع المصداقية.
           </p>
           <div className="p-6 bg-purple-50 rounded-2xl border border-purple-100 flex items-start gap-4">
              <ShieldCheck className="text-purple-600 shrink-0 mt-1" size={24} />
@@ -69,7 +69,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تتحكم شركات مثل Meta وByteDance وAlphabet بالبنية الكاملة للسوق من خلال الخوارزميات وتوزيع الوصول. المؤثرون يمثلون أصولاً داخل "منصات مؤجرة"، مما يجعل أي تغيير في الخوارزمية يؤثر فورياً على تسعير الأرباح.
+            تتحكم شركات مثل Meta وByteDance وAlphabet بالبنية الكاملة للسوق من خلال الخوارزميات وتوزيع الوصول. المؤثرون يمثلون أصولاً داخل &quot;منصات مؤجرة&quot;، مما يجعل أي تغيير في الخوارزمية يؤثر فورياً على تسعير الأرباح.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -80,7 +80,7 @@ const config: SectorDashboardProps = {
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <Cpu className="text-purple-600 mb-2" size={20} />
                 <p className="font-black text-slate-900">هندسة الانتباه</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">الخوارزميات هي التي تقرر "قيمة الانتباه"، مما يجعل الذكاء الاصطناعي المتحكم الأول في العائد.</p>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">الخوارزميات هي التي تقرر &quot;قيمة الانتباه&quot;، مما يجعل الذكاء الاصطناعي المتحكم الأول في العائد.</p>
             </div>
           </div>
         </div>
@@ -94,7 +94,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            المؤثر الحديث تحول من مجرد "شخص" إلى شركة متكاملة تشمل طبقات الإعلام (إنتاج المحتوى)، التجارة (البيع المباشر)، والبيانات (تحليل السلوك). هذا يخلق "سلسلة طلب" كاملة تبدأ بالثقة وتنتهي بالشراء الفوري.
+            المؤثر الحديث تحول من مجرد &quot;شخص&quot; إلى شركة متكاملة تشمل طبقات الإعلام (إنتاج المحتوى)، التجارة (البيع المباشر)، والبيانات (تحليل السلوك). هذا يخلق &quot;سلسلة طلب&quot; كاملة تبدأ بالثقة وتنتهي بالشراء الفوري.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -156,5 +156,5 @@ const config: SectorDashboardProps = {
   sectorId: 'influencer-marketing-dashboard',
 };
 
-const InfluencerMarketingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const InfluencerMarketingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default InfluencerMarketingDashboard;

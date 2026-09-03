@@ -47,7 +47,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            أصبحت التكنولوجيا النظيفة، أو "Cleantech"، مجالاً ذا أهمية متزايدة في السنوات الأخيرة، مع اعتبار دورها في الحد من الانبعاثات ومكافحة تغير المناخ أمراً بالغ الأهمية. يعتمد نجاح الانتقال العالمي نحو "صافي الصفر" على نمو هذه التقنيات.
+            أصبحت التكنولوجيا النظيفة، أو &quot;Cleantech&quot;، مجالاً ذا أهمية متزايدة في السنوات الأخيرة، مع اعتبار دورها في الحد من الانبعاثات ومكافحة تغير المناخ أمراً بالغ الأهمية. يعتمد نجاح الانتقال العالمي نحو &quot;صافي الصفر&quot; على نمو هذه التقنيات.
           </p>
           <p>
              نشأ سباق عالمي لقطاع التكنولوجيا النظيفة بين الصين والولايات المتحدة والاتحاد الأوروبي، حيث تتسارع الاستثمارات لتشمل الطاقة المتجددة والمركبات الكهربائية واحتجاز الكربون وتخزينه.
@@ -175,6 +175,6 @@ const config: SectorDashboardProps = {
   tags: ['Greentech', 'Cleantech', 'Net Zero', 'Carbon Capture', 'Electric Vehicles', 'Solar PV', 'Energy Transition', 'Climate Tech'],
 };
 
-const GreentechDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const GreentechDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default GreentechDashboard;

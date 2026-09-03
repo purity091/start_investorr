@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { MessageSquare, Video, Mail, Users, Globe, TrendingUp, Zap, Smartphone, Share2, ShieldCheck } from 'lucide-react';
+import { MessageSquare, Video, Mail, Users, Globe, TrendingUp, Zap, Smartphone, Share2 } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الاتصالات الرقمية',
@@ -149,5 +149,5 @@ const config: SectorDashboardProps = {
   tags: ['Communications', 'Internet', 'WhatsApp', 'Zoom', 'Email', 'Messaging', 'Digital Networking'],
 };
 
-const CommunicationsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const CommunicationsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default CommunicationsDashboard;

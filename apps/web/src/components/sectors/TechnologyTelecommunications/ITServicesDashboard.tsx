@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['IT Services', 'Cloud Computing', 'SaaS', 'Digital Transformation', 'Microsoft', 'AWS', 'Cybersecurity'],
 };
 
-const ITServicesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ITServicesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ITServicesDashboard;

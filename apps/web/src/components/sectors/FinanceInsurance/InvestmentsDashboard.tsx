@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { LineChart, TrendingUp, BarChart2, Globe, ShieldCheck, PieChart, Coins, DollarSign, Wallet, ArrowUpRight } from 'lucide-react';
+import { LineChart, TrendingUp, Globe, ShieldCheck, PieChart, Coins, ArrowUpRight } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الأدوات المالية والاستثمارات',
@@ -173,6 +173,6 @@ const config: SectorDashboardProps = {
   tags: ['Stocks', 'Bonds', 'Crypto', 'ESG', 'Asset Management', 'S&P 500', 'Financial Instruments', 'Capital Markets'],
 };
 
-const InvestmentsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const InvestmentsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default InvestmentsDashboard;

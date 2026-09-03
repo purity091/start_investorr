@@ -149,6 +149,6 @@ const config: SectorDashboardProps = {
   tags: ['Retail', 'B2C', 'E-commerce', 'Mobile Shopping', 'Fashion', 'Amazon', 'Temu'],
 };
 
-const B2CEcommerceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const B2CEcommerceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default B2CEcommerceDashboard;

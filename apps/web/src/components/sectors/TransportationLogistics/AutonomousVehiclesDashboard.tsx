@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Car, Globe, TrendingUp, Zap, Radio, Shield, Cpu, Navigation } from 'lucide-react';
+import { Car, Globe, TrendingUp, Zap, Shield, Cpu, Navigation } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المركبات ذاتية القيادة (Autonomous)',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['AutonomousVehicles', 'SelfDriving', 'AI', 'Mobility', 'SmartCities', 'ADAS', 'FutureTransport']
 };
 
-const AutonomousVehiclesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AutonomousVehiclesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default AutonomousVehiclesDashboard;

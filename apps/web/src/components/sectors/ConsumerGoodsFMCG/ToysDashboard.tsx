@@ -50,7 +50,7 @@ const config: SectorDashboardProps = {
             تعد الألعاب جزءاً أساسياً من مراحل تطور الطفل، حيث تساهم الألعاب التعليمية في صقل المهارات منذ سن مبكرة، وتعزز الألعاب التعاونية مهارات التواصل وحل النزاعات. تتأثر الصناعة باستمرار بتغير أذواق المستهلكين، مع انجذاب الأطفال نحو الألعاب <strong>الإلكترونية والتفاعلية</strong> الأكثر تطوراً.
           </p>
           <p>
-            يطلب السوق من الشركات المصنعة تقديم خطوط إنتاج جديدة بانتظام والتركيز المكثف على الابتكار والتطور التقني لمواكبة قصر "عمر اهتمام" الأطفال بالألعاب التقليدية.
+            يطلب السوق من الشركات المصنعة تقديم خطوط إنتاج جديدة بانتظام والتركيز المكثف على الابتكار والتطور التقني لمواكبة قصر &quot;عمر اهتمام&quot; الأطفال بالألعاب التقليدية.
           </p>
         </div>
       ),
@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['Toys', 'Games', 'LEGO', 'Education', 'Entertainment', 'Mattel', 'Retail'],
 };
 
-const ToysDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ToysDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ToysDashboard;

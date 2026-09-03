@@ -13,7 +13,7 @@ export interface Problem {
   freq: number;
   gap: number;
   opps: Opportunity[];
-  countries: any[]; 
+  countries: string[];
   budget: 'low' | 'medium' | 'high';
   b2x: 'B2B' | 'B2C' | 'B2G' | 'B2B2C';
   sectorId?: string;
@@ -58,9 +58,10 @@ export interface SubSector {
 
 export interface Sector {
   id: string;
-  icon: any;
+  icon: LucideIcon;
   name: string;
   count: number;
   color: string;
   subs: SubSector[];
 }
+import type { LucideIcon } from 'lucide-react';

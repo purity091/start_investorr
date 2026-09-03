@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Waves, Droplets, Filter, Globe, ShieldCheck, TrendingUp, BarChart3, Building2, MapPin } from 'lucide-react';
+import { Waves, Droplets, Filter, Globe, ShieldCheck, TrendingUp, Building2, MapPin } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المياه والصرف الصحي',
@@ -174,6 +174,6 @@ const config: SectorDashboardProps = {
   tags: ['Water', 'Wastewater', 'Desalination', 'Sanitation', 'Freshwater', 'Water Utilities', 'Environmental Policy'],
 };
 
-const WaterDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const WaterDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default WaterDashboard;

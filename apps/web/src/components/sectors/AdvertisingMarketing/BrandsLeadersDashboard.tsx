@@ -79,7 +79,7 @@ const config: SectorDashboardProps = {
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <BarChart3 className="text-blue-600 mb-2" size={20} />
                 <p className="font-black text-slate-900">أكثر الحملات إبداعاً</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">حملة "HP Streetcode" التي طورتها Edelman كانت الأكثر إبداعاً في 2023 لمعالجتها الفجوة الرقمية بذكاء فني.</p>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">حملة &quot;HP Streetcode&quot; التي طورتها Edelman كانت الأكثر إبداعاً في 2023 لمعالجتها الفجوة الرقمية بذكاء فني.</p>
             </div>
           </div>
         </div>
@@ -131,5 +131,5 @@ const config: SectorDashboardProps = {
   sectorId: 'brands-leaders-dashboard',
 };
 
-const BrandsLeadersDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const BrandsLeadersDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default BrandsLeadersDashboard;

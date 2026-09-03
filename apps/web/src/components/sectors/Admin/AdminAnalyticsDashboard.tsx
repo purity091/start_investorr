@@ -1,15 +1,8 @@
 import React, { useState } from 'react';
 import { supabase } from '@/lib/supabase';
-import { 
-  Users, UserCheck, UserPlus, 
-  FileText, Clock, FileCheck, AlertCircle,
-  BrainCircuit, Sparkles, Activity, ShieldAlert,
-  ListTodo, CheckCircle2, ThumbsUp, GitBranch,
-  TrendingUp, TrendingDown, MoreVertical, Calendar,
-  ArrowUpRight, ArrowDownRight, Zap
-} from 'lucide-react';
+import { Users, UserCheck, UserPlus, FileText, Clock, FileCheck, AlertCircle, BrainCircuit, Sparkles, Activity, ShieldAlert, ListTodo, CheckCircle2, ThumbsUp, TrendingUp, MoreVertical, ArrowUpRight, Zap } from 'lucide-react';
 
-export const AdminAnalyticsDashboard: React.FC<any> = (props) => {
+export const AdminAnalyticsDashboard: React.FC = () => {
   const [timeRange, setTimeRange] = useState('7days');
   const [stats, setStats] = useState({
     users: 0,
@@ -51,18 +44,6 @@ export const AdminAnalyticsDashboard: React.FC<any> = (props) => {
   }, []);
 
   // Helper for mock mini charts
-  const MiniChart = ({ data, color }: { data: number[], color: string }) => (
-    <div className="flex items-end gap-1 h-8 mt-2">
-      {data.map((val, i) => (
-        <div 
-          key={i} 
-          className={`w-full rounded-t-sm ${color} opacity-80 hover:opacity-100 transition-opacity`} 
-          style={{ height: `${val}%` }}
-        ></div>
-      ))}
-    </div>
-  );
-
   return (
     <div className="font-['IBM_Plex_Sans_Arabic'] space-y-8 animate-in fade-in duration-700 pb-24">
       

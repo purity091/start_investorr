@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Layers, Globe, Recycle, TrendingUp, Box } from 'lucide-react';
+import { Layers, Globe, Recycle, TrendingUp } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'البلاستيك والمطاط',
@@ -147,6 +147,6 @@ const config: SectorDashboardProps = {
   sectorId: 'plastic-rubber-dashboard',
 };
 
-const PlasticRubberDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PlasticRubberDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PlasticRubberDashboard;

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { FileBox, Globe, Recycle, TrendingUp, Newspaper } from 'lucide-react';
+import { FileBox, Globe, Recycle } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'اللب والورق',
@@ -141,6 +141,6 @@ const config: SectorDashboardProps = {
   tags: ['Pulp', 'Paperboard', 'Packaging', 'Recycling', 'Graphic Paper', 'Containerboard'],
 };
 
-const PulpPaperDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PulpPaperDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PulpPaperDashboard;

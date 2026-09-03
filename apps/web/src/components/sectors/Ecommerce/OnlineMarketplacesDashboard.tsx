@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { ShoppingCart, Globe, TrendingUp, Zap, MousePointer, Shield, Database } from 'lucide-react';
+import { ShoppingCart, Globe, TrendingUp, Zap, MousePointer, Database } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الأسواق الإلكترونية',
@@ -100,5 +100,5 @@ const config: SectorDashboardProps = {
   tags: ['OnlineMarketplaces', 'Ecommerce', 'DigitalTrade', 'PlatformEconomy', 'Amazon', 'Alibaba', 'SocialCommerce']
 };
 
-const OnlineMarketplacesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const OnlineMarketplacesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default OnlineMarketplacesDashboard;

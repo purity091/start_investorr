@@ -1,23 +1,5 @@
-import React, { useEffect, useState, useMemo } from 'react';
-import {
-  ArrowRight,
-  ArrowLeft,
-  CheckCircle2,
-  AlertTriangle,
-  RefreshCcw,
-  Star,
-  Target,
-  Zap,
-  Beaker,
-  PieChart,
-  ArrowRightCircle,
-  Lightbulb,
-  Users,
-  Workflow,
-  LayoutGrid,
-  Clock,
-  Rocket,
-} from 'lucide-react';
+import React, { useEffect, useState } from 'react';
+import { ArrowLeft, CheckCircle2, Star, Target, Zap, Beaker, PieChart, ArrowRightCircle, Lightbulb, Users, Workflow, LayoutGrid, Clock, Rocket } from 'lucide-react';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';

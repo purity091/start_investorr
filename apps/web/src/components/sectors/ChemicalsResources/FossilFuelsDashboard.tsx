@@ -171,6 +171,6 @@ const config: SectorDashboardProps = {
   sectorId: 'fossil-fuels-dashboard',
 };
 
-const FossilFuelsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FossilFuelsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FossilFuelsDashboard;

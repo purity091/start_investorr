@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Activity, FlaskConical, Globe, ShieldCheck, Zap, BarChart3, Building2, Microscope, Dna, TrendingUp } from 'lucide-react';
+import { Activity, FlaskConical, Globe, ShieldCheck, Zap, BarChart3, Microscope, Dna, TrendingUp } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المنتجات الدوائية وسوق الأدوية',
@@ -118,7 +118,7 @@ const config: SectorDashboardProps = {
              <div>
                 <p className="font-bold text-slate-900 leading-tight">الذكاء الاصطناعي والعلاجات الشخصية</p>
                 <p className="text-sm text-slate-700 leading-relaxed mt-2">
-                  أصبحت البيانات الضخمة وتعلم الآلة أعمدة جديدة للبحث والتطوير، مما أتاح تطوير "علاجات شخصية" و "علاجات للأمراض النادرة" (Orphan Drugs) بكفاءة أكبر.
+                  أصبحت البيانات الضخمة وتعلم الآلة أعمدة جديدة للبحث والتطوير، مما أتاح تطوير &quot;علاجات شخصية&quot; و &quot;علاجات للأمراض النادرة&quot; (Orphan Drugs) بكفاءة أكبر.
                 </p>
              </div>
           </div>
@@ -174,6 +174,6 @@ const config: SectorDashboardProps = {
   tags: ['Pharma', 'Biotech', 'Drug Market', 'Pfizer', 'Oncology', 'Health Technology', 'M&A', 'Life Sciences'],
 };
 
-const PharmaDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PharmaDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PharmaDashboard;

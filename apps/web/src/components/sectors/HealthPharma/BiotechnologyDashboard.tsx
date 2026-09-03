@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Microscope, Globe, TrendingUp, Zap, Dna, Shield, Beaker } from 'lucide-react';
+import { Microscope, Globe, TrendingUp, Dna, Shield, Beaker } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'التكنولوجيا الحيوية (Biotech)',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['Biotechnology', 'Genetics', 'CRISPR', 'Biopharma', 'PrecisionMedicine', 'HealthcareInnovation', 'BioTech']
 };
 
-const BiotechnologyDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const BiotechnologyDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default BiotechnologyDashboard;

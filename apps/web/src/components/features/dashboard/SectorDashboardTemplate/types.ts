@@ -64,7 +64,7 @@ export interface SectorDashboardProps {
   onBuildPlan?: (projectName?: string) => void;
   parentCategory?: string;
   sectorId?: string; // New: To link with central registry
-  navItems?: any[];
+  navItems?: unknown[];
 }
 
 export interface SwotAnalysis {

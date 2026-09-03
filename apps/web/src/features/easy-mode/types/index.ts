@@ -1,5 +1,7 @@
 
 export type QuestionType = 'cards' | 'list' | 'textarea_choice' | 'profile_builder' | 'resources_check' | 'competition_map' | 'validation_scale' | 'goal_matrix' | 'fear_select' | 'empathy_map' | 'cross_sector';
+export type AnswerValue = string | number | boolean | null | AnswerValue[] | { [key: string]: AnswerValue };
+export type Answers = Record<string, AnswerValue>;
 
 export interface QuestionOption {
   val: string;
@@ -8,6 +10,13 @@ export interface QuestionOption {
   desc?: string;
   label?: string;
   score?: number;
+}
+
+export interface QuestionItem {
+  id: string;
+  label: string;
+  icon?: string;
+  options: string[];
 }
 
 export interface Question {
@@ -19,9 +28,9 @@ export interface Question {
   type: QuestionType;
   placeholder?: string;
   options?: QuestionOption[];
-  profiles?: any[];
-  items?: any[];
-  goals?: any[];
+  profiles?: QuestionItem[];
+  items?: QuestionItem[];
+  goals?: QuestionItem[];
   followup?: {
     label: string;
     options: string[];

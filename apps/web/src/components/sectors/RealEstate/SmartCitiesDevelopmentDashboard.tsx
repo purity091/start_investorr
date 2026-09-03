@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Building2, Globe, TrendingUp, Zap, Radio, Shield, Map } from 'lucide-react';
+import { Building2, Globe, TrendingUp, Zap, Radio, Shield } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تطوير المدن الذكية',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['SmartCities', 'UrbanTech', 'IoT', 'AI', 'DigitalCities', 'UrbanDevelopment', 'FutureCities']
 };
 
-const SmartCitiesDevelopmentDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SmartCitiesDevelopmentDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SmartCitiesDevelopmentDashboard;

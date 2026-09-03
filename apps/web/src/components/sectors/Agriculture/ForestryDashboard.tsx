@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { TreePine, Globe, BarChart3, TrendingUp, ShieldCheck, Mountain, Wind, Flame } from 'lucide-react';
+import { TreePine, Globe, BarChart3, ShieldCheck, Mountain, Wind, Flame } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الغابات',
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تهدف الإدارة المستدامة إلى تحقيق مكاسب اقتصادية مع الحفاظ على التوازن البيئي والاجتماعي. يتم الآن الانتقال من "زراعة الصنف الواحد" إلى ممارسات "الاستخدام المتعدد" حيث تُستخدم الغابة كمصدر للخشب ومسكن للحياة البرية ومكان ترفيهي في آن واحد.
+            تهدف الإدارة المستدامة إلى تحقيق مكاسب اقتصادية مع الحفاظ على التوازن البيئي والاجتماعي. يتم الآن الانتقال من &quot;زراعة الصنف الواحد&quot; إلى ممارسات &quot;الاستخدام المتعدد&quot; حيث تُستخدم الغابة كمصدر للخشب ومسكن للحياة البرية ومكان ترفيهي في آن واحد.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            تبلغ مساحة الغابات المخصصة للإنتاج عالمياً 1.15 مليار هكتار، وهي تمثل 31% من إجمالي الغابات على كوكب الأرض. في الولايات المتحدة، يمتلك القطاع الخاص حوالي نصف "أراضي الأخشاب" (Timberland)، بينما تدير الحكومة الفيدرالية والمحلية الجزء المتبقي.
+            تبلغ مساحة الغابات المخصصة للإنتاج عالمياً 1.15 مليار هكتار، وهي تمثل 31% من إجمالي الغابات على كوكب الأرض. في الولايات المتحدة، يمتلك القطاع الخاص حوالي نصف &quot;أراضي الأخشاب&quot; (Timberland)، بينما تدير الحكومة الفيدرالية والمحلية الجزء المتبقي.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -131,5 +131,5 @@ const config: SectorDashboardProps = {
   sectorId: 'forestry-dashboard',
 };
 
-const ForestryDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ForestryDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default ForestryDashboard;

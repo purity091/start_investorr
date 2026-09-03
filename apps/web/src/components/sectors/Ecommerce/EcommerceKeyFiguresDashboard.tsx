@@ -116,7 +116,7 @@ const config: SectorDashboardProps = {
             <div>
               <p className="font-bold text-blue-900">المنافسة المباشرة</p>
               <p className="text-slate-700 text-sm leading-relaxed">
-                مع ظهور منصات التسوق داخل التطبيقات (In-app shopping)، أصبحت شبكات التواصل الاجتماعي منافساً مباشراً لتجار التجزئة الإلكترونيين التقليديين، مغيرين رحلة العميل من "الاكتشاف" إلى "الشراء" في ثوانٍ.
+                مع ظهور منصات التسوق داخل التطبيقات (In-app shopping)، أصبحت شبكات التواصل الاجتماعي منافساً مباشراً لتجار التجزئة الإلكترونيين التقليديين، مغيرين رحلة العميل من &quot;الاكتشاف&quot; إلى &quot;الشراء&quot; في ثوانٍ.
               </p>
             </div>
           </div>
@@ -144,6 +144,6 @@ const config: SectorDashboardProps = {
   tags: ['Market Figures', 'E-commerce', 'M-commerce', 'Social Commerce', 'Growth Rates', 'Amazon'],
 };
 
-const ECommerceKeyFiguresDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ECommerceKeyFiguresDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ECommerceKeyFiguresDashboard;

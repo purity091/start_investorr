@@ -1,23 +1,6 @@
 import React from "react";
 import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
-import { 
-  CheckCircle2, 
-  AlertTriangle, 
-  TrendingDown, 
-  Zap, 
-  Timer, 
-  BarChart, 
-  Rocket, 
-  Brain,
-  ArrowRight,
-  ShieldCheck,
-  Activity,
-  Target,
-  Flag,
-  Lightbulb,
-  AlertCircle,
-  RefreshCw
-} from "lucide-react";
+import { CheckCircle2, AlertTriangle, TrendingDown, Zap, Timer, BarChart, Rocket, Brain, Activity, Target, AlertCircle, RefreshCw } from "lucide-react";
 
 export const FinalDecisionResults = () => {
   return (
@@ -117,7 +100,7 @@ export const FinalDecisionResults = () => {
              <ReasonItem title="مرونة التجربة" desc="تعديل المنيو فوراً" />
           </div>
           <div style={{ textAlign: "center", padding: "16px", background: "linear-gradient(to right, #4f46e5, #6366f1)", borderRadius: "14px", color: "#fff", fontWeight: 800 }}>
-             هذا ليس مجرد "خيار".. بل هو "ضرورة" حتمية للنجاح.
+             هذا ليس مجرد &quot;خيار&quot;.. بل هو &quot;ضرورة&quot; حتمية للنجاح.
           </div>
         </CardBody>
       </BaseCard>
@@ -229,35 +212,33 @@ export const FinalDecisionResults = () => {
 
 // --- HELPER COMPONENTS ---
 
-const RiskCard = ({ label, level, color, isRed }: any) => (
+const RiskCard = ({ label, level, color, isRed }: { label: string; level: string; color: string; isRed: boolean }) => (
   <div style={{ padding: "16px", borderRadius: "16px", background: isRed ? "rgba(225,29,72,0.05)" : "rgba(16,185,129,0.05)", border: `1px solid ${isRed ? "rgba(225,29,72,0.1)" : "rgba(16,185,129,0.1)"}` }}>
      <div style={{ fontSize: "12px", fontWeight: 800, color: TOKENS.colors.text.muted, marginBottom: "4px" }}>{label}</div>
      <div style={{ fontSize: "16px", fontWeight: 900, color: color }}>مخاطرة {level}</div>
   </div>
 );
-
-const AlertBox = ({ type, title, text }: any) => (
+const AlertBox = ({ title, text }: { type: string; title: string; text: string }) => (
   <div style={{ padding: "16px", background: "#fff1f2", borderRadius: "14px", border: "1px solid #ffe4e6", marginTop: "12px" }}>
      <div style={{ fontSize: "13px", fontWeight: 900, color: "#9f1239", marginBottom: "4px" }}>{title}</div>
      <div style={{ fontSize: "13.5px", color: TOKENS.colors.text.body, fontWeight: 500, lineHeight: 1.5 }}>{text}</div>
   </div>
 );
-
-const ReasonItem = ({ title, desc }: any) => (
+const ReasonItem = ({ title, desc }: { title: string; desc: string }) => (
   <div style={{ padding: "12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "14px", textAlign: "center" }}>
      <div style={{ fontSize: "12px", fontWeight: 800, color: TOKENS.colors.text.title, marginBottom: "4px" }}>{title}</div>
      <div style={{ fontSize: "10px", color: TOKENS.colors.text.muted, fontWeight: 600 }}>{desc}</div>
   </div>
 );
 
-const SmallCheck = ({ label }: any) => (
+const SmallCheck = ({ label }: { label: string }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "12px", fontWeight: 700, color: TOKENS.colors.text.title }}>
      <CheckCircle2 size={14} color={TOKENS.colors.secondary} />
      {label}
   </div>
 );
 
-const ActionPathCard = ({ title, items, isDonts }: any) => (
+const ActionPathCard = ({ title, items, isDonts }: { title: string; items: string[]; isDonts: boolean }) => (
   <div style={{ padding: "16px", borderRadius: "16px", background: isDonts ? "#f8fafc" : TOKENS.colors.primaryGlow, border: `1px solid ${isDonts ? TOKENS.colors.border : TOKENS.colors.primary}` }}>
      <div style={{ fontSize: "14px", fontWeight: 900, marginBottom: "12px", color: isDonts ? TOKENS.colors.text.title : TOKENS.colors.primary }}>{title}</div>
      <div style={{ display: "flex", flexDirection: "column", gap: "8px" }}>
@@ -271,16 +252,9 @@ const ActionPathCard = ({ title, items, isDonts }: any) => (
   </div>
 );
 
-const MindsetItem = ({ icon, text }: any) => (
+const MindsetItem = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
   <div style={{ padding: "12px", background: "rgba(255,255,255,0.05)", borderRadius: "12px", border: "1px solid rgba(255,255,255,0.1)", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
      <div style={{ color: TOKENS.colors.primaryLight }}>{icon}</div>
      <div style={{ fontSize: "11px", fontWeight: 800 }}>{text}</div>
-  </div>
-);
-
-const MetricBox = ({ label, value, color }: any) => (
-  <div style={{ padding: "16px", textAlign: "center", background: "#f8fafc", borderRadius: "16px", border: `1px solid ${TOKENS.colors.border}` }}>
-     <div style={{ fontSize: "11px", fontWeight: 800, color: TOKENS.colors.text.muted, marginBottom: "4px" }}>{label}</div>
-     <div style={{ fontSize: "20px", fontWeight: 900, color: color }}>{value}</div>
   </div>
 );

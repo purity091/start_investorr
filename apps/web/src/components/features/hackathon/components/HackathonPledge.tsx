@@ -19,7 +19,7 @@ export const HackathonPledge: React.FC<HackathonPledgeProps> = ({ progress, onSt
 
       <h1 className="mb-3 text-2xl font-black leading-tight tracking-tight text-white sm:mb-4 sm:text-5xl">ميثاق الالتزام الثوري</h1>
       <p className="mb-7 text-sm font-medium leading-relaxed text-slate-400 sm:mb-10 sm:text-lg">
-        هذا الهاكاثون ليس للتسلية. إنه تحد لمدة 72 ساعة لتحويل "فكرة" إلى "كيان استثماري". بالتوقيع هنا، تتعهد بالالتزام بالوقت والدقة والتنفيذ.
+        هذا الهاكاثون ليس للتسلية. إنه تحد لمدة 72 ساعة لتحويل &quot;فكرة&quot; إلى &quot;كيان استثماري&quot;. بالتوقيع هنا، تتعهد بالالتزام بالوقت والدقة والتنفيذ.
       </p>
 
       <button

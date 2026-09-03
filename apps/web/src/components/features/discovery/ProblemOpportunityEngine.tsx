@@ -1,19 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowUpDown,
-  Bookmark,
-  BookmarkCheck,
-  ChevronLeft,
-  ChevronRight,
-  Database,
-  Filter,
-  Globe2,
-  LoaderCircle,
-  Search,
-  SlidersHorizontal,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { ArrowUpDown, Bookmark, BookmarkCheck, ChevronLeft, ChevronRight, Filter, LoaderCircle, Search, SlidersHorizontal, Sparkles, X } from 'lucide-react';
 import {
   ColumnDef,
   flexRender,
@@ -27,14 +13,7 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import '@/components/ui/dropdown-menu';
 import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
 import { Input } from '@/components/ui/Input';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
@@ -150,13 +129,6 @@ const priorityTone = (score: number) => {
   return 'border-transparent bg-slate-100/70 text-slate-700';
 };
 
-const suggestions = [
-  'فرص SaaS عربية في التجارة الإلكترونية',
-  'مشاكل لوجستية قابلة للحل في السوق المحلي',
-  'فرص في تقنيات الزراعة الذكية',
-  'فجوات رقمية في قطاع الصحة',
-  'أسواق منخفضة المنافسة وعالية الربحية',
-];
 
 const getCountryName = (country: unknown) => {
   if (typeof country === 'string') {
@@ -301,14 +273,6 @@ const buildRecords = (dynamicProblems: Problem[]): EngineRecord[] => {
     return [baseRecord, ...opportunityRecords];
   });
 };
-
-const FiltersSkeleton = () => (
-  <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
-    {Array.from({ length: 5 }).map((_, index) => (
-      <Skeleton key={index} className="h-9 rounded-lg" />
-    ))}
-  </div>
-);
 
 const ResultsEmpty = ({ onReset }: { onReset: () => void }) => (
   <Card className="shadow-sm">
@@ -920,7 +884,12 @@ export const ProblemOpportunityEngine: React.FC<{ setActiveTab?: (tab: string) =
     priority: true,
   });
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [bookmarks, setBookmarks] = useState<Record<string, boolean>>({});
+  const [bookmarks, setBookmarks] = useState<Record<string, boolean>>(() =>
+    loadSavedMarketItems().reduce<Record<string, boolean>>((accumulator, item) => {
+      accumulator[item.id] = true;
+      return accumulator;
+    }, {}),
+  );
   const [detailsOpen, setDetailsOpen] = useState(false);
   const [isMobileFilterOpen, setIsMobileFilterOpen] = useState(false);
 
@@ -959,16 +928,6 @@ export const ProblemOpportunityEngine: React.FC<{ setActiveTab?: (tab: string) =
     return () => {
       mounted = false;
     };
-  }, []);
-
-  useEffect(() => {
-    const saved = loadSavedMarketItems();
-    setBookmarks(
-      saved.reduce<Record<string, boolean>>((accumulator, item) => {
-        accumulator[item.id] = true;
-        return accumulator;
-      }, {}),
-    );
   }, []);
 
   const records = useMemo(() => buildRecords(dynamicProblems), [dynamicProblems]);
@@ -1060,22 +1019,9 @@ export const ProblemOpportunityEngine: React.FC<{ setActiveTab?: (tab: string) =
     [filteredRecords, selectedId],
   );
 
-  useEffect(() => {
-    if (!selectedId && filteredRecords[0]) {
-      setSelectedId(filteredRecords[0].id);
-      return;
-    }
-
-    if (selectedId && !filteredRecords.some(record => record.id === selectedId)) {
-      setSelectedId(filteredRecords[0]?.id ?? null);
-    }
-  }, [filteredRecords, selectedId]);
-
   const totalProblems = records.filter(record => record.kind === 'problem').length;
   const totalOpportunities = records.filter(record => record.kind === 'opportunity').length;
   const priorityRecords = records.filter(record => record.priorityScore >= 8).length;
-  const activeSectors = new Set(records.map(record => record.sectorName)).size;
-
   const resetFilters = () => {
     setQuery('');
     setSortBy('priority');
@@ -1553,7 +1499,7 @@ export const ProblemOpportunityEngine: React.FC<{ setActiveTab?: (tab: string) =
               )}
               {query && (
                 <Badge variant="secondary" className="gap-1 rounded-md px-2 py-0.5 text-xs bg-primary/10 text-primary border border-primary/20">
-                  البحث: "{query}"
+                  البحث: &quot;{query}&quot;
                   <button type="button" onClick={() => setQuery('')} className="hover:text-destructive ms-1 cursor-pointer"><X className="size-3" /></button>
                 </Badge>
               )}

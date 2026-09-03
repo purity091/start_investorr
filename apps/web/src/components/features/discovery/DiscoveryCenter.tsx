@@ -17,16 +17,9 @@ import {
 
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
-import {
-  DropdownMenu,
-  DropdownMenuCheckboxItem,
-  DropdownMenuContent,
-  DropdownMenuLabel,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
-import { HoverCard, HoverCardContent, HoverCardTrigger } from '@/components/ui/hover-card';
+import '@/components/ui/Card';
+import { DropdownMenu, DropdownMenuCheckboxItem, DropdownMenuContent, DropdownMenuTrigger } from '@/components/ui/dropdown-menu';
+import '@/components/ui/hover-card';
 import { Input } from '@/components/ui/Input';
 import {
   Table,
@@ -45,8 +38,8 @@ import {
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 
-const SafeIcon = ({ iconName, ...props }: { iconName: string;[key: string]: any }) => {
-  const Icon = (LucideIcons as unknown as Record<string, React.ComponentType<any>>)[iconName] ?? LucideIcons.HelpCircle;
+const SafeIcon = ({ iconName, ...props }: { iconName: string } & React.ComponentProps<typeof LucideIcons.HelpCircle>) => {
+  const Icon = (LucideIcons as unknown as Record<string, React.ComponentType<React.ComponentProps<typeof LucideIcons.HelpCircle>>>)[iconName] ?? LucideIcons.HelpCircle;
   return <Icon {...props} />;
 };
 
@@ -538,7 +531,7 @@ function DiscoveryTanStackTable({
               const updated = { ...prev, [item.id]: nextSaved };
               try {
                 localStorage.setItem('saved_discovery_sectors', JSON.stringify(updated));
-              } catch (err) { }
+              } catch { }
               return updated;
             });
           };

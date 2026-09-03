@@ -5,20 +5,7 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
 import { createMetadata } from '@/lib/seo';
-import {
-  Brain,
-  BarChart3,
-  PieChart,
-  FileText,
-  Palette,
-  ShieldCheck,
-  Zap,
-  ArrowLeft,
-  CheckCircle2,
-  TrendingUp,
-  Target,
-  Globe,
-} from 'lucide-react';
+import { Brain, BarChart3, FileText, Palette, ArrowLeft, CheckCircle2, Target, Globe } from 'lucide-react';
 
 export const metadata = createMetadata({
   title: 'مميزات منصة خطة لدراسات الجدوى وتحليل المشاريع',

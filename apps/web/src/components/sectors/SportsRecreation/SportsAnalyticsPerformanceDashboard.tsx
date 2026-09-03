@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['SportsTech', 'Analytics', 'PerformanceTech', 'AI', 'Wearables', 'AthleteData', 'SmartSports']
 };
 
-const SportsAnalyticsPerformanceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SportsAnalyticsPerformanceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SportsAnalyticsPerformanceDashboard;

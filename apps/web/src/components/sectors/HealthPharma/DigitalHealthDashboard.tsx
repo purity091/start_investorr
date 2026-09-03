@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Smartphone, Globe, TrendingUp, Zap, Heart, Shield, Activity } from 'lucide-react';
+import { Smartphone, Globe, TrendingUp, Zap, Heart, Activity } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الصحة الرقمية (Digital Health)',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['DigitalHealth', 'Telemedicine', 'HealthTech', 'AIinHealthcare', 'Wearables', 'EHR', 'SmartHealth']
 };
 
-const DigitalHealthDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const DigitalHealthDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default DigitalHealthDashboard;

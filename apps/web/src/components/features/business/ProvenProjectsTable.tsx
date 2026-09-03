@@ -37,83 +37,22 @@ import {
   SelectValue,
 } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
+import type { PublicProject } from '@/types/publicProject';
 
-interface ProvenProjectsTableProps {
-  data: any[];
-  onRowClick: (project: any) => void;
+interface ProjectTableRow extends PublicProject {
+  last_updated?: string;
+  directory_snapshot?: {
+    monthly_revenue?: string;
+  };
+  verification?: unknown;
+  evidence_map?: unknown;
 }
 
-// Custom sorting helper for revenue strings like "$250K /mo", "$84.7M /mo", "$4.19B"
-const parseRevenue = (val: string) => {
-  if (!val || val.includes('مغلق')) return 0;
-  
-  const bMatch = val.match(/(\d+(?:\.\d+)?)\s*(?:B|b|\$B|B\$|مليار)/i);
-  if (bMatch) return parseFloat(bMatch[1]) * 1000000000;
+interface ProvenProjectsTableProps {
+  data: ProjectTableRow[];
+  onRowClick: (project: ProjectTableRow) => void;
+}
 
-  const mMatch = val.match(/(\d+(?:\.\d+)?)\s*(?:M|m|\$M|M\$|مليون)/i);
-  if (mMatch) return parseFloat(mMatch[1]) * 1000000;
-
-  const kMatch = val.match(/(\d+(?:\.\d+)?)\s*(?:K|k|\$K|K\$|ألف)/i);
-  if (kMatch) return parseFloat(kMatch[1]) * 1000;
-
-  const clean = val.replace(/[^0-9.]/g, '');
-  const num = parseFloat(clean);
-  return isNaN(num) ? 0 : num;
-};
-
-// Custom sorting helper for traffic strings like "60K /mo", "14M عميل", "105M زائر"
-const parseTraffic = (val: string) => {
-  if (!val || val.includes('غير')) return 0;
-
-  const bMatch = val.match(/(\d+(?:\.\d+)?)\s*(?:B|b|مليار)/i);
-  if (bMatch) return parseFloat(bMatch[1]) * 1000000000;
-
-  const mMatch = val.match(/(\d+(?:\.\d+)?)\s*(?:M|m|مليون)/i);
-  if (mMatch) return parseFloat(mMatch[1]) * 1000000;
-
-  const kMatch = val.match(/(\d+(?:\.\d+)?)\s*(?:K|k|ألف)/i);
-  if (kMatch) return parseFloat(kMatch[1]) * 1000;
-
-  const clean = val.replace(/[^0-9.]/g, '');
-  const num = parseFloat(clean);
-  return isNaN(num) ? 0 : num;
-};
-
-// Helper to format compact revenue display ($250K, $84.7M, $4.19B)
-const formatCompactRevenue = (num: number) => {
-  if (!num || num <= 0) return '-';
-  if (num >= 1000000000) {
-    const formatted = (num / 1000000000).toFixed(2).replace(/\.00$/, '');
-    return `$${formatted}B`;
-  }
-  if (num >= 1000000) {
-    const formatted = (num / 1000000).toFixed(1).replace(/\.0$/, '');
-    return `$${formatted}M`;
-  }
-  if (num >= 1000) {
-    const formatted = (num / 1000).toFixed(1).replace(/\.0$/, '');
-    return `$${formatted}K`;
-  }
-  return `$${num}`;
-};
-
-// Helper to format compact traffic display (60K, 1.2M, 105M)
-const formatCompactTraffic = (num: number) => {
-  if (!num || num <= 0) return '-';
-  if (num >= 1000000000) {
-    const formatted = (num / 1000000000).toFixed(1).replace(/\.0$/, '');
-    return `${formatted}B`;
-  }
-  if (num >= 1000000) {
-    const formatted = (num / 1000000).toFixed(1).replace(/\.0$/, '');
-    return `${formatted}M`;
-  }
-  if (num >= 1000) {
-    const formatted = (num / 1000).toFixed(1).replace(/\.0$/, '');
-    return `${formatted}K`;
-  }
-  return `${num}`;
-};
 
 // Helper for Country and Flags
 const getCountryInfo = (location: string) => {
@@ -187,7 +126,7 @@ const getCountryInfo = (location: string) => {
 };
 
 // Helper for relative updated time display ("منذ 1 ساعة", "منذ 3 ساعات", etc.)
-const getRelativeUpdatedTime = (item: any) => {
+const getRelativeUpdatedTime = (item: ProjectTableRow) => {
   if (item.last_updated) return item.last_updated;
 
   const charSum = (item.slug || item.id || item.name || 'project')
@@ -209,7 +148,7 @@ export const ProvenProjectsTable: React.FC<ProvenProjectsTableProps> = ({ data, 
   const [sorting, setSorting] = useState<SortingState>([]);
   const [columnFilters, setColumnFilters] = useState<ColumnFiltersState>([]);
   const [globalFilter, setGlobalFilter] = useState('');
-  const [rowSelection, setRowSelection] = useState({});
+  const [rowSelection] = useState({});
   const [pagination, setPagination] = useState<PaginationState>({
     pageIndex: 0,
     pageSize: 50,
@@ -245,7 +184,7 @@ export const ProvenProjectsTable: React.FC<ProvenProjectsTableProps> = ({ data, 
     return Array.from(set).sort();
   }, [provenData]);
 
-  const columns: ColumnDef<any>[] = useMemo(
+  const columns: ColumnDef<ProjectTableRow>[] = useMemo(
     () => [
       {
         id: 'save',
@@ -267,7 +206,7 @@ export const ProvenProjectsTable: React.FC<ProvenProjectsTableProps> = ({ data, 
               const updated = { ...prev, [key]: nextSaved };
               try {
                 localStorage.setItem('saved_proven_projects', JSON.stringify(updated));
-              } catch (err) {}
+              } catch {}
               return updated;
             });
           };
@@ -304,7 +243,7 @@ export const ProvenProjectsTable: React.FC<ProvenProjectsTableProps> = ({ data, 
           return (
             <div className="flex items-center gap-2.5 max-w-[280px]">
               <div className="flex items-center justify-center size-8 rounded-lg bg-blue-600/10 text-blue-700 text-xs font-bold shadow-xs shrink-0 border border-blue-600/20">
-                {project.name.charAt(0).toUpperCase()}
+                {(project.name?.charAt(0) || '?').toUpperCase()}
               </div>
               <div className="flex flex-col min-w-0">
                 <span className="font-bold text-slate-900 text-sm truncate flex items-center gap-1" title={project.name}>

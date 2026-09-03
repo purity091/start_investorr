@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { BrainCircuit, Activity, Globe, Heart, ShieldAlert, BarChart3, TrendingUp, UserCheck, MessageSquare } from 'lucide-react';
+import { BrainCircuit, Activity, Globe, ShieldAlert, UserCheck, MessageSquare } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الشخصية والسلوك البشري',
@@ -108,6 +108,6 @@ const config: SectorDashboardProps = {
   tags: ['Personality', 'Human Behavior', 'World Worries', 'Psychology', 'Beliefs'],
 };
 
-const PersonalityBehaviorDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PersonalityBehaviorDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PersonalityBehaviorDashboard;

@@ -13,11 +13,18 @@ export const metadata = createMetadata({
   keywords: ["أفكار مشاريع SaaS", "مشاريع برمجية", "SaaS عربي", "نموذج اشتراك", "MRR", "ARR"],
 });
 
-const isSaasIdea = (item: any) => {
-  const cat = (item.category || '').toLowerCase();
-  const bm = (item.company?.business_model || '').toLowerCase();
-  const name = (item.name || '').toLowerCase();
-  const headline = (item.headline || '').toLowerCase();
+interface PublicIndexItem {
+  category?: string;
+  name?: string;
+  headline?: string;
+  company?: { business_model?: string };
+}
+
+const isSaasIdea = (item: PublicIndexItem) => {
+  const cat = (item.category ?? '').toLowerCase();
+  const bm = (item.company?.business_model ?? '').toLowerCase();
+  const name = (item.name ?? '').toLowerCase();
+  const headline = (item.headline ?? '').toLowerCase();
 
   return (
     cat.includes('saas') ||
@@ -31,12 +38,12 @@ const isSaasIdea = (item: any) => {
 
 export default async function SaaSIdeasPage() {
   const [provenList, failedList] = await Promise.all([
-    readPublicJson<any[]>("proven-projects/index.json"),
-    readPublicJson<any[]>("failed-projects/index.json"),
+    readPublicJson<PublicIndexItem[]>("proven-projects/index.json"),
+    readPublicJson<PublicIndexItem[]>("failed-projects/index.json"),
   ]);
   const projects = [
-    ...provenList.map((item) => ({ ...item, sourceStatus: 'proven' })),
-    ...failedList.map((item) => ({ ...item, sourceStatus: 'failed' })),
+    ...provenList.map((item) => ({ ...item, sourceStatus: 'proven' as const })),
+    ...failedList.map((item) => ({ ...item, sourceStatus: 'failed' as const })),
   ].filter(isSaasIdea);
 
   return (

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Stethoscope, Building2, Users, UserCog, Activity, BarChart3, TrendingUp, ShieldPlus } from 'lucide-react';
+import { Stethoscope, Building2, Users, UserCog, Activity, BarChart3, ShieldPlus } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المستشفيات والمهنيين الصحيين',
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            يُعد "عدد الأسرة لكل 1000 نسمة" من أهم المؤشرات التي تقيس مرونة النظام الصحي في أوقات الأزمات. وتبرز اليابان وألمانيا كقادة عالميين في هذا المؤشر.
+            يُعد &quot;عدد الأسرة لكل 1000 نسمة&quot; من أهم المؤشرات التي تقيس مرونة النظام الصحي في أوقات الأزمات. وتبرز اليابان وألمانيا كقادة عالميين في هذا المؤشر.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Hospitals', 'Physicians', 'Nursing', 'Health Workforce', 'Medical Facilities'],
 };
 
-const HospitalsHealthProfessionalsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HospitalsHealthProfessionalsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HospitalsHealthProfessionalsDashboard;

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Settings, Construction, Drill, Globe, BarChart3, TrendingUp, Cpu, Factory } from 'lucide-react';
+import { Settings, Construction, Drill, Globe, BarChart3, Cpu, Factory } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تصنيع الآلات الصناعية',
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            بلغت قيمة سوق معدات البناء العالمي 160.6 مليار دولار في 2021، مع توقعات بنمو مستمر مدفوعاً بمشاريع التحضر الكبرى وبنيات مثل "طريق الحرير الجديد".
+            بلغت قيمة سوق معدات البناء العالمي 160.6 مليار دولار في 2021، مع توقعات بنمو مستمر مدفوعاً بمشاريع التحضر الكبرى وبنيات مثل &quot;طريق الحرير الجديد&quot;.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Industrial Machinery', 'Caterpillar', '3D Printing', 'Construction Equipment', 'Industry 4.0'],
 };
 
-const IndustrialMachineryDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const IndustrialMachineryDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default IndustrialMachineryDashboard;

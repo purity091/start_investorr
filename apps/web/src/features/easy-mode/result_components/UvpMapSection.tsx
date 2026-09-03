@@ -1,10 +1,18 @@
 import React from "react";
 import { Target, Lightbulb } from "lucide-react";
 import { ResponsiveContainer, BarChart, XAxis, YAxis, Tooltip, Bar, Cell } from "recharts";
+import type { TooltipContentProps } from "recharts";
 import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
 
+export interface UvpDataPoint {
+  name: string;
+  you: number;
+  market: number;
+  color: string;
+}
+
 interface UvpMapSectionProps {
-  uvpData: any[];
+  uvpData: UvpDataPoint[];
 }
 
 export const UvpMapSection = ({ uvpData }: UvpMapSectionProps) => {
@@ -32,9 +40,9 @@ export const UvpMapSection = ({ uvpData }: UvpMapSectionProps) => {
                 />
                 <Tooltip 
                    cursor={{ fill: 'transparent' }} 
-                   content={({ active, payload }: any) => {
-                     if (active && payload && payload.length) {
-                       const data = payload[0].payload;
+                   content={({ active, payload }: TooltipContentProps) => {
+                     const data = payload?.[0]?.payload as UvpDataPoint | undefined;
+                     if (active && data) {
                        return (
                          <div style={{ 
                             background: TOKENS.colors.text.title, 
@@ -57,7 +65,7 @@ export const UvpMapSection = ({ uvpData }: UvpMapSectionProps) => {
                 />
                 <Bar dataKey="market" name="معدل السوق" fill="#f1f5f9" radius={[0, 8, 8, 0]} barSize={10} />
                 <Bar dataKey="you" name="مشروعك" radius={[0, 8, 8, 0]} barSize={20}>
-                  {uvpData.map((entry: any, index: number) => (
+                  {uvpData.map((entry, index: number) => (
                      <Cell key={`cell-${index}`} fill={entry.color} fillOpacity={1} />
                   ))}
                 </Bar>
@@ -94,7 +102,7 @@ export const UvpMapSection = ({ uvpData }: UvpMapSectionProps) => {
              <div style={{ flex: 1 }}>
                 <p style={{ fontSize: "14px", color: TOKENS.colors.text.title, fontWeight: 900, marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.03em" }}>الاستنتاج التنافسي (Strategic Insight)</p>
                 <p style={{ fontSize: "13.5px", color: TOKENS.colors.text.muted, lineHeight: 1.7, fontWeight: 600 }}>
-                  أنت تتفوق بوضوح في <span style={{ color: TOKENS.colors.secondary, fontWeight: 900 }}>الجودة وتجربة العميل</span>. هذه هي "المخرجات المتطرفة" التي يجب أن تركز عليها في إعلاناتك. لا تحاول منافسة السوق في السرعة حالياً، بل ركز على العملاء الذين يقدرون "الجودة العالية".
+                  أنت تتفوق بوضوح في <span style={{ color: TOKENS.colors.secondary, fontWeight: 900 }}>الجودة وتجربة العميل</span>. هذه هي &quot;المخرجات المتطرفة&quot; التي يجب أن تركز عليها في إعلاناتك. لا تحاول منافسة السوق في السرعة حالياً، بل ركز على العملاء الذين يقدرون &quot;الجودة العالية&quot;.
                 </p>
              </div>
           </div>

@@ -52,7 +52,7 @@ const config: SectorDashboardProps = {
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Navigation className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-blue-900 leading-tight">هيمنة ثنائي "إيرباص وبويينغ"</p>
+                <p className="font-bold text-blue-900 leading-tight">هيمنة ثنائي &quot;إيرباص وبويينغ&quot;</p>
                 <p className="text-sm text-blue-700/80 mt-2">
                   يشكل عمالقة الصناعة إيرباص وبويينغ احتكاراً واقعياً لسوق طائرات الركاب الكبيرة، مع نماذج ناجحة جداً مثل A320 وB737.
                 </p>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Aerospace', 'Defense', 'Aviation', 'Space Race', 'Boeing', 'Airbus'],
 };
 
-const AerospaceDefenseDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AerospaceDefenseDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default AerospaceDefenseDashboard;

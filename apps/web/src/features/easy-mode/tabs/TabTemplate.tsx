@@ -6,19 +6,12 @@ import * as Renderers from "../components/QuestionRenderer";
 import { Button } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
+import type { AnswerValue, Answers, Question, QuestionOption } from '../types';
 
-export interface TabQuestion {
-  id: string;
-  label: string;
-  sublabel: string;
-  icon: string;
-  type: string;
-  options?: any[];
-  profiles?: any[];
-  items?: any[];
-  goals?: any[];
-  step?: number;
-}
+type IconComponent = React.ComponentType<{ size?: number }>;
+const iconMap = Lucide as unknown as Record<string, IconComponent>;
+
+export type TabQuestion = Question;
 
 export interface TabConfig {
   id: string;
@@ -35,8 +28,8 @@ export interface TabConfig {
 interface TabTemplateProps {
   config: TabConfig;
   isGenerated: boolean;
-  onGenerate: (answers: any) => void;
-  renderResults: (answers: any) => React.ReactNode;
+  onGenerate: (answers: Answers) => void;
+  renderResults: (answers: Answers | null) => React.ReactNode;
 }
 
 export const TabTemplate: React.FC<TabTemplateProps> = ({
@@ -45,9 +38,9 @@ export const TabTemplate: React.FC<TabTemplateProps> = ({
   onGenerate,
   renderResults
 }) => {
-  const [answers, setAnswers] = useState<any>(null);
+  const [answers, setAnswers] = useState<Answers | null>(null);
 
-  const handleGenerate = (vals: any) => {
+  const handleGenerate = (vals: Answers) => {
     setAnswers(vals);
     onGenerate(vals);
   };
@@ -77,12 +70,12 @@ export const TabTemplate: React.FC<TabTemplateProps> = ({
                 </Badge>
               </div>
               <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5">
-                {Object.entries(answers).map(([qId, val]: [string, any]) => {
+                {Object.entries(answers).map(([qId, val]) => {
                   const questionObj = config.questions?.find(q => q.id === qId);
                   const label = questionObj?.label || qId;
                   let displayVal = typeof val === 'object' ? JSON.stringify(val) : String(val);
                   if (questionObj?.options) {
-                    const opt = questionObj.options.find((o: any) => (o.val || o.id) === val);
+                    const opt = questionObj.options.find((o: QuestionOption) => o.val === val);
                     if (opt) displayVal = opt.title || opt.label || displayVal;
                   }
                   return (
@@ -109,10 +102,10 @@ export const TabTemplate: React.FC<TabTemplateProps> = ({
   );
 };
 
-const TabForm = ({ config, onFinish }: { config: TabConfig, onFinish: (vals: any) => void }) => {
+const TabForm = ({ config, onFinish }: { config: TabConfig, onFinish: (vals: Answers) => void }) => {
   const [currentStepNumber, setCurrentStepNumber] = useState(1);
-  const [answers, setAnswers] = useState<any>({});
-  const [tempAnswers, setTempAnswers] = useState<any>({});
+  const [answers, setAnswers] = useState<Answers>({});
+  const [tempAnswers, setTempAnswers] = useState<Answers>({});
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [loadingStep, setLoadingStep] = useState(0);
   const analysisIntervalRef = useRef<ReturnType<typeof setInterval> | null>(null);
@@ -165,7 +158,7 @@ const TabForm = ({ config, onFinish }: { config: TabConfig, onFinish: (vals: any
     }
   }, [currentStepNumber, totalSteps, answers, tempAnswers, config, onFinish]);
 
-  const setSingleAnswer = (id: string, val: any) => {
+  const setSingleAnswer = (id: string, val: AnswerValue) => {
     setTempAnswers(prev => ({ ...prev, [id]: val }));
   };
 
@@ -229,7 +222,7 @@ const TabForm = ({ config, onFinish }: { config: TabConfig, onFinish: (vals: any
                   <div className="flex gap-3.5 items-start justify-between">
                     <div className="flex gap-3.5 items-start flex-1">
                       <div className="size-9 sm:size-10 bg-primary/10 text-primary rounded-xl flex items-center justify-center shrink-0 mt-0.5">
-                        {React.createElement((Lucide as any)[q.icon] || Lucide.Target, { size: 18 })}
+                        {React.createElement(iconMap[q.icon] || Lucide.Target, { size: 18 })}
                       </div>
                       <div className="flex-1 min-w-0">
                         <div className="flex items-center gap-2 flex-wrap">
@@ -303,8 +296,8 @@ const TabForm = ({ config, onFinish }: { config: TabConfig, onFinish: (vals: any
   );
 };
 
-const RenderQuestion = ({ question, answer, onAnswer, themeColor }: { question: TabQuestion, answer: any, onAnswer: (val: any) => void, themeColor: string }) => {
-  const handleSelect = (val: any) => {
+const RenderQuestion = ({ question, answer, onAnswer, themeColor }: { question: TabQuestion, answer: AnswerValue, onAnswer: (val: AnswerValue) => void, themeColor: string }) => {
+  const handleSelect = (val: AnswerValue) => {
     onAnswer(val);
   };
 
@@ -332,7 +325,8 @@ const RenderQuestion = ({ question, answer, onAnswer, themeColor }: { question: 
   }
 };
 
-export const getHintForQuestion = (questionOrId: any, _configId?: string): string => {
+export const getHintForQuestion = (questionOrId: string | Question, _configId?: string): string => {
+  void _configId;
   const qId = typeof questionOrId === 'string' ? questionOrId : questionOrId?.id;
   const qObj = typeof questionOrId === 'object' ? questionOrId : null;
 

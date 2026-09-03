@@ -98,7 +98,7 @@ const config: SectorDashboardProps = {
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Coins className="text-blue-400 mb-3" size={24} />
-                <p className="font-bold text-white mb-2">قطاع "الحلال" و "الكوشر"</p>
+                <p className="font-bold text-white mb-2">قطاع &quot;الحلال&quot; و &quot;الكوشر&quot;</p>
                 <p className="text-sm text-slate-400">ينمو الإنفاق على الغذاء والتمويل المتوافق مع الشريعة بشكل متسارع، مع دخول شركات عالمية كبرى لهذا السوق المربح.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Religion', 'Islam', 'Christianity', 'Hinduism', 'Halal Economy', 'Religious Tourism', 'Demographics'],
 };
 
-const ReligionDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ReligionDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ReligionDashboard;

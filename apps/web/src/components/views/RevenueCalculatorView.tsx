@@ -6,24 +6,9 @@ import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { cn } from '@/lib/utils';
-import {
-  Calculator,
-  TrendingUp,
-  DollarSign,
-  ArrowLeft,
-  Save,
-  Sparkles,
-  CheckCircle2,
-  BarChart3,
-  PieChart,
-  RefreshCw,
-  Target,
-  FileSpreadsheet,
-  ShieldCheck,
-  Info
-} from 'lucide-react';
+import { Calculator, TrendingUp, DollarSign, ArrowLeft, Save, Sparkles, CheckCircle2, PieChart, RefreshCw, Target, FileSpreadsheet, ShieldCheck, Info } from 'lucide-react';
 
-import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
+import { useOptionalProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { WorkspaceFinancialEstimate } from '@/types';
 
 interface RevenueCalculatorViewProps {
@@ -31,12 +16,7 @@ interface RevenueCalculatorViewProps {
 }
 
 export const RevenueCalculatorView: React.FC<RevenueCalculatorViewProps> = ({ setActiveTab }) => {
-  let projectWorkspaceContext: ReturnType<typeof useProjectWorkspace> | null = null;
-  try {
-    projectWorkspaceContext = useProjectWorkspace();
-  } catch {
-    projectWorkspaceContext = null;
-  }
+  const projectWorkspaceContext = useOptionalProjectWorkspace();
 
   // Calculator Model Type
   const [modelType, setModelType] = useState<'saas' | 'sales'>('saas');

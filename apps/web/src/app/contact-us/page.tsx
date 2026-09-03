@@ -3,7 +3,7 @@ import { PublicLayout } from '@/components/layout/PublicLayout';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
 import { createMetadata } from '@/lib/seo';
-import { Mail, MessageSquare, MapPin } from 'lucide-react';
+import { Mail, MessageSquare } from 'lucide-react';
 
 export const metadata = createMetadata({
   title: 'تواصل مع فريق منصة خطة',

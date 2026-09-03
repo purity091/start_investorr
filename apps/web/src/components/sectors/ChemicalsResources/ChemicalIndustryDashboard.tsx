@@ -183,6 +183,6 @@ const config: SectorDashboardProps = {
   sectorId: 'chemical-industry-dashboard',
 };
 
-const ChemicalIndustryDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ChemicalIndustryDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ChemicalIndustryDashboard;

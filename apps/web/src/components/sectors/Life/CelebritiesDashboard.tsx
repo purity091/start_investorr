@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Star, Tv, Music, Trophy, DollarSign, BarChart3, TrendingUp, Users, Crown } from 'lucide-react';
+import { Star, Music, Trophy, DollarSign, BarChart3, TrendingUp, Users, Crown } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المشاهير وعالم الأضواء',
@@ -109,6 +109,6 @@ const config: SectorDashboardProps = {
   tags: ['Celebrities', 'Entertainment', 'Showbiz', 'Influencers', 'Fame History'],
 };
 
-const CelebritiesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const CelebritiesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default CelebritiesDashboard;

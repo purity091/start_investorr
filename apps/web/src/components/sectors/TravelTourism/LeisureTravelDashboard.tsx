@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Leisure Travel', 'Tourism', 'Booking.com', 'Expedia', 'Cruises', 'Online Travel', 'France', 'Vacations'],
 };
 
-const LeisureTravelDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const LeisureTravelDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default LeisureTravelDashboard;

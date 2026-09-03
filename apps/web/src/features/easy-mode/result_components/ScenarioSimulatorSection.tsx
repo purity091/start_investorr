@@ -5,7 +5,20 @@ import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
 interface ScenarioSimulatorSectionProps {
   activeScenario: "optimistic" | "pessimistic";
   setActiveScenario: (val: "optimistic" | "pessimistic") => void;
-  scenarios: any;
+  scenarios: Record<"optimistic" | "pessimistic", ScenarioDetails>;
+}
+
+interface ScenarioDetails {
+  border: string;
+  title: string;
+  icon: React.ReactNode;
+  revenue: string;
+  margin: string;
+  payback: string;
+  risk: string;
+  bg: string;
+  color: string;
+  desc: string;
 }
 
 export const ScenarioSimulatorSection = ({ activeScenario, setActiveScenario, scenarios }: ScenarioSimulatorSectionProps) => {

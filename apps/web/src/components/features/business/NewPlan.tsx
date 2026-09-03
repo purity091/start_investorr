@@ -1,30 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import {
-  CheckCircle2,
-  Clock,
-  Heart,
-  LayoutGrid,
-  Layers,
-  Lightbulb,
-  Pencil,
-  Rocket,
-  Share2,
-  Sparkles,
-  Trash2,
-  Zap,
-  RefreshCcw,
-  Target,
-  BookOpen,
-  Plus,
-  Calendar,
-  Eye,
-  FolderKanban,
-  ExternalLink,
-  Search,
-  Check,
-  Globe,
-  X,
-} from 'lucide-react';
+import { CheckCircle2, Clock, Heart, LayoutGrid, Layers, Lightbulb, Pencil, Rocket, Share2, Sparkles, Trash2, Zap, RefreshCcw, Target, BookOpen, Plus, Calendar, Eye, FolderKanban, Search, Check, Globe, X } from 'lucide-react';
 
 import SmartBeginnerPro from '../../../features/easy-mode/SmartBeginnerPro';
 import { Badge } from '../../ui/Badge';
@@ -1052,7 +1027,7 @@ const EDITABLE_CUSTOMER_TYPES = [
 ];
 
 function ProjectBasicsEditor() {
-  const { workspace, updateProfile, flushWorkspace, syncStatus } = useProjectWorkspace();
+  const { workspace, updateProfile, flushWorkspace } = useProjectWorkspace();
   const profile = workspace.profile;
   const [isOpen, setIsOpen] = useState(false);
   const [draft, setDraft] = useState({
@@ -1088,11 +1063,6 @@ function ProjectBasicsEditor() {
     setIsOpen(false);
   };
 
-  const saveStatus = syncStatus === 'saving' || syncStatus === 'pending'
-    ? 'جاري حفظ البيانات الأساسية...'
-    : syncStatus === 'failed' || syncStatus === 'conflict'
-      ? 'تحقق من الحفظ، التعديلات محفوظة محلياً'
-      : 'البيانات الأساسية محفوظة وتُستخدم في مولد التعليمة';
 
   return (
     <>
@@ -1682,15 +1652,6 @@ function ProjectRow({
   );
 }
 
-function ModelBadge({ label, icon: Icon }: { label: string; icon: React.ElementType }) {
-  return (
-    <Badge variant="outline" className="gap-1.5 bg-background">
-      <Icon className="size-3.5" />
-      {label}
-    </Badge>
-  );
-}
-
 function ProjectStatusBadge({ status }: { status: ProjectStatus }) {
   const meta = STATUS_META[status] || STATUS_META.draft;
   const Icon = meta.icon;
@@ -1730,40 +1691,5 @@ function ProgressSummary({ progress }: { progress: number }) {
         />
       </div>
     </div>
-  );
-}
-
-function GuideCard({ title, text }: { title: string; text: string }) {
-  return (
-    <div className="rounded-xl bg-background/80 p-4">
-      <p className="mb-2 text-sm font-semibold text-foreground">{title}</p>
-      <p className="text-xs leading-6 text-muted-foreground">{text}</p>
-    </div>
-  );
-}
-
-function ExampleCard({ example, onViewExample }: { example: ToolIntro['example']; onViewExample: () => void }) {
-  return (
-    <Card className="h-full border-primary/20 bg-primary/5 shadow-sm relative overflow-hidden flex flex-col">
-      <div className="absolute right-0 top-0 w-1 h-full bg-primary/70" />
-      <CardHeader className="border-b border-primary/10 bg-primary/10 px-4 sm:px-5 py-4">
-        <CardTitle className="text-base text-primary flex items-center gap-2 font-semibold">
-          <Lightbulb className="size-4" />
-          مثال توضيحي للنتيجة
-        </CardTitle>
-      </CardHeader>
-      <CardContent className="space-y-4 p-4 sm:p-5 pt-4 sm:pt-4 flex-1 flex flex-col text-right">
-        <div>
-          <h4 className="font-bold text-foreground text-sm">{example.name}</h4>
-          <Badge variant="outline" className="mt-2 bg-background/50 border-primary/20 text-primary">{example.sector}</Badge>
-        </div>
-        <p className="text-sm leading-6 text-muted-foreground flex-1">{example.description}</p>
-        <div className="pt-3 mt-auto">
-          <Button type="button" variant="outline" className="w-full bg-background/50 shadow-sm hover:bg-primary hover:text-primary-foreground border-primary/20" onClick={onViewExample}>
-            عرض المثال كاملاً
-          </Button>
-        </div>
-      </CardContent>
-    </Card>
   );
 }

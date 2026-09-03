@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Users, Heart, Home, Baby, Smile, BarChart3, TrendingUp, HandHeart, UserCheck } from 'lucide-react';
+import { Users, Heart, Home, Baby, Smile, TrendingUp, HandHeart, UserCheck } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'العائلة والأصدقاء',
@@ -26,7 +26,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            تعتبر علاقاتنا مع عائلاتنا وأصدقائنا من أهم العلاقات التي نبنيها. يميل البشر إلى اللجوء لعائلاتهم وأصدقائهم للحصول على الدعم والحب والقبول، ويمكن لمجموعات الأصدقاء أن تصبح "عائلة ثانية" للكثيرين.
+            تعتبر علاقاتنا مع عائلاتنا وأصدقائنا من أهم العلاقات التي نبنيها. يميل البشر إلى اللجوء لعائلاتهم وأصدقائهم للحصول على الدعم والحب والقبول، ويمكن لمجموعات الأصدقاء أن تصبح &quot;عائلة ثانية&quot; للكثيرين.
           </p>
           <div className="p-6 bg-rose-50 rounded-2xl border border-rose-100 flex items-start gap-4">
              <Heart className="text-rose-600 shrink-0 mt-1" size={24} />
@@ -108,6 +108,6 @@ const config: SectorDashboardProps = {
   tags: ['Family', 'Friendship', 'Parenting', 'Relationships', 'Lifestyle'],
 };
 
-const FamilyFriendsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FamilyFriendsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FamilyFriendsDashboard;

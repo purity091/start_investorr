@@ -1,7 +1,19 @@
 import React from 'react';
-import { Palette, FileEdit, ArrowRight, Globe, Layers, LayoutDashboard } from 'lucide-react';
+import { Palette, FileEdit, ArrowRight, Globe, Layers, LayoutDashboard, type LucideIcon } from 'lucide-react';
 
-const WorkbenchCard = ({ tool, onClick }: any) => {
+interface WorkbenchTool {
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  tab: string;
+  badge: string;
+  badgeBg: string;
+  badgeText: string;
+  badgeBorder: string;
+  cta: string;
+}
+
+const WorkbenchCard = ({ tool, onClick }: { tool: WorkbenchTool; onClick: (tab: string) => void }) => {
   return (
     <div
       onClick={() => onClick(tool.tab)}
@@ -40,7 +52,7 @@ const WorkbenchCard = ({ tool, onClick }: any) => {
   );
 };
 
-export const StrategicLaunchpad = ({ setActiveTab }: any) => {
+export const StrategicLaunchpad = ({ setActiveTab }: { setActiveTab: (tab: string) => void }) => {
   const tools = [
     {
       title: 'رادار اكتشاف الفرص',

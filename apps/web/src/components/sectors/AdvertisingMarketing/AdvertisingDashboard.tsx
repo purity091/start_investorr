@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Megaphone, Globe, BarChart3, TrendingUp, ShieldCheck, Smartphone, Monitor, ShoppingCart } from 'lucide-react';
+import { Megaphone, Globe, BarChart3, TrendingUp, Smartphone, Monitor, ShoppingCart } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الإعلانات',
@@ -130,5 +130,5 @@ const config: SectorDashboardProps = {
   sectorId: 'advertising-dashboard',
 };
 
-const AdvertisingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AdvertisingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default AdvertisingDashboard;

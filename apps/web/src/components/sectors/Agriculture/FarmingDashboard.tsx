@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Sprout, Globe, BarChart3, TrendingUp, ShieldCheck, Zap, Leaf, Truck } from 'lucide-react';
+import { Sprout, Globe, BarChart3, TrendingUp, Zap, Leaf, Truck } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الزراعة',
@@ -131,5 +131,5 @@ const config: SectorDashboardProps = {
   sectorId: 'farming-dashboard',
 };
 
-const FarmingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FarmingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default FarmingDashboard;

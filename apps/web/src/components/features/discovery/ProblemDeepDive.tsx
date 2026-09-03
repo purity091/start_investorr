@@ -2,46 +2,7 @@ import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
-import {
-  ArrowRight,
-  CheckCircle2,
-  DollarSign,
-  Users,
-  Globe,
-  ExternalLink,
-  Lightbulb,
-  Rocket,
-  Settings,
-  Building2,
-  Code,
-  ShieldCheck,
-  FileText,
-  Check,
-  TrendingUp,
-  Search,
-  Database,
-  Cloud,
-  Bot,
-  CreditCard,
-  Layout,
-  MonitorPlay,
-  Mails,
-  Boxes,
-  Zap,
-  BookOpen,
-  Fingerprint,
-  AlertCircle,
-  BadgeAlert,
-  BarChart3,
-  Compass,
-  Target,
-  Layers3,
-  Globe2,
-  ShieldAlert,
-  PieChart,
-  Cpu,
-  Layers,
-} from 'lucide-react';
+import { ArrowRight, Users, Lightbulb, Rocket, Building2, Code, FileText, Check, Search, Database, Cloud, Bot, CreditCard, Layout, MonitorPlay, Mails, Boxes, Zap, BookOpen, Fingerprint, AlertCircle, Target, ShieldAlert, PieChart } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { MARKET_PROBLEM_STORAGE_KEY, type SavedMarketRecord } from './problemDetailStorage';
 
@@ -103,6 +64,17 @@ const easeLabels: Record<SavedMarketRecord['easeBand'], string> = {
   easy: 'سهل السريع',
 };
 
+const readSavedMarketRecord = (): SavedMarketRecord | null => {
+  if (typeof window === 'undefined') return null;
+
+  try {
+    const raw = localStorage.getItem(MARKET_PROBLEM_STORAGE_KEY);
+    return raw ? (JSON.parse(raw) as SavedMarketRecord) : null;
+  } catch {
+    return null;
+  }
+};
+
 const profitLabels: Record<SavedMarketRecord['profitBand'], string> = {
   low: 'ربحية محدودة',
   medium: 'ربحية متوسطة',
@@ -120,24 +92,10 @@ interface ProblemDeepDiveProps {
 }
 
 export const ProblemDeepDive: React.FC<ProblemDeepDiveProps> = ({ onBack }) => {
-  const [record, setRecord] = useState<SavedMarketRecord | null>(null);
+  const [record] = useState<SavedMarketRecord | null>(readSavedMarketRecord);
   const [activeId, setActiveId] = useState<string>('facts');
   const containerRef = useRef<HTMLDivElement>(null);
   const tocRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    try {
-      const raw = localStorage.getItem(MARKET_PROBLEM_STORAGE_KEY);
-      if (!raw) {
-        setRecord(null);
-        return;
-      }
-      const parsed = JSON.parse(raw) as SavedMarketRecord;
-      setRecord(parsed || null);
-    } catch {
-      setRecord(null);
-    }
-  }, []);
 
   // Sticky scroll spy handler
   useEffect(() => {
@@ -201,8 +159,6 @@ export const ProblemDeepDive: React.FC<ProblemDeepDiveProps> = ({ onBack }) => {
   // Dynamic rich fallback details when specific record arrays are absent
   const structuredData = useMemo(() => {
     if (!record) return null;
-
-    const isProblem = record.kind === 'problem';
 
     return {
       rootCauses: [

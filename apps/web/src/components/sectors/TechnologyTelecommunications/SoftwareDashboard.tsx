@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Terminal, Database, Code, BarChart3, TrendingUp, Globe, Sparkles, Layout } from 'lucide-react';
+import { Terminal, Database, Code, TrendingUp, Globe, Sparkles, Layout } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'صناعة البرمجيات',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Software', 'Enterprise Software', 'SaaS', 'Microsoft', 'Generative AI', 'SaaS', 'ERP'],
 };
 
-const SoftwareDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SoftwareDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default SoftwareDashboard;

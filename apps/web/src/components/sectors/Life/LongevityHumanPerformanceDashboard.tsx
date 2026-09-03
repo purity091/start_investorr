@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Longevity', 'HumanPerformance', 'Biotech', 'Aging', 'Healthspan', 'Genetics', 'FutureOfHealth']
 };
 
-const LongevityHumanPerformanceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const LongevityHumanPerformanceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default LongevityHumanPerformanceDashboard;

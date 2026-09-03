@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Train, Radio, Navigation, Globe, BarChart3, TrendingUp, Zap, Clock, Factory } from 'lucide-react';
+import { Train, Radio, Globe, BarChart3, TrendingUp, Zap, Clock, Factory } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تصنيع القطارات والسكك الحديدية',
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            واجه القطاع اضطرابات كبيرة بسبب الجائحة والتوترات الجيوسياسية، مما دفع نحو ابتكار حلول لوجستية جديدة لمرحلة "الميل الأخير" (Last-mile).
+            واجه القطاع اضطرابات كبيرة بسبب الجائحة والتوترات الجيوسياسية، مما دفع نحو ابتكار حلول لوجستية جديدة لمرحلة &quot;الميل الأخير&quot; (Last-mile).
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Rolling Stock', 'Railway', 'High-speed Rail', 'CRRC', 'Alstom', 'Logistics'],
 };
 
-const RollingStockDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const RollingStockDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default RollingStockDashboard;

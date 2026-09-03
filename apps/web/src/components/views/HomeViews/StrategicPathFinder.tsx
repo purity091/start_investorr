@@ -8,6 +8,7 @@ import {
   Activity, 
   ArrowRight,
   CheckCircle2
+  , type LucideIcon
 } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════
@@ -44,7 +45,15 @@ const STEPS_DATA = [
   }
 ];
 
-const DecisionCard = ({ icon: Icon, title, sub, hint, onClick, isSelected }: any) => (
+interface DecisionCardProps {
+  icon: LucideIcon;
+  title: string;
+  sub: string;
+  onClick: () => void;
+  isSelected: boolean;
+}
+
+const DecisionCard = ({ icon: Icon, title, sub, onClick, isSelected }: DecisionCardProps) => (
   <div 
     onClick={onClick}
     className={`group relative p-5 bg-white border rounded-2xl cursor-pointer transition-all duration-300 hover:-translate-y-1 active:scale-95 text-right
@@ -69,9 +78,9 @@ const DecisionCard = ({ icon: Icon, title, sub, hint, onClick, isSelected }: any
   </div>
 );
 
-export const StrategicPathFinder = ({ setActiveTab }: any) => {
+export const StrategicPathFinder = ({ setActiveTab }: { setActiveTab: (tab: string) => void }) => {
   const [step, setStep] = useState(1);
-  const [selections, setSelections] = useState<any>({});
+  const [selections, setSelections] = useState<Record<number, string>>({});
 
   const currentStepData = STEPS_DATA.find(s => s.step === step) || STEPS_DATA[0];
   const progress = (step / 3) * 100;
@@ -143,7 +152,6 @@ export const StrategicPathFinder = ({ setActiveTab }: any) => {
                           icon={opt.icon}
                           title={opt.title}
                           sub={opt.sub}
-                          hint={opt.hint}
                           onClick={() => handleSelection(opt.id)}
                           isSelected={selections[step] === opt.id}
                         />

@@ -1,13 +1,24 @@
 import React from 'react';
 import * as Lucide from 'lucide-react';
 import { cn } from '@/lib/utils';
+import type { AnswerValue, Question, QuestionItem, QuestionOption } from '../types';
+
+type AnswerObject = Record<string, AnswerValue>;
+
+const asAnswerObject = (value: AnswerValue): AnswerObject =>
+  value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+
+const asStringArray = (value: AnswerValue): string[] =>
+  Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : [];
+
+const answerText = (value: AnswerValue | undefined): string => (typeof value === 'string' ? value : '');
 
 interface RendererProps {
-  question: any;
-  onSelect: (val: any) => void;
-  selected: any;
-  tempAnswer: any;
-  setTempAnswer: (val: any) => void;
+  question: Question;
+  onSelect: (val: AnswerValue) => void;
+  selected: AnswerValue;
+  tempAnswer: AnswerValue;
+  setTempAnswer: (val: AnswerValue) => void;
   themeColor?: string;
 }
 
@@ -16,20 +27,9 @@ const LucideIcon: React.FC<{ name: string; size?: number; className?: string }> 
   size = 20,
   className = '',
 }) => {
-  const IconComponent = (Lucide as any)[name] || Lucide.HelpCircle;
+  const iconComponents = Lucide as unknown as Record<string, React.ComponentType<{ size?: number; className?: string; strokeWidth?: number }>>;
+  const IconComponent = iconComponents[name] || Lucide.HelpCircle;
   return <IconComponent size={size} className={className} strokeWidth={2.25} />;
-};
-
-const getDynamicStyles = (active: boolean, themeColor: string) => {
-  if (active) {
-    return {
-      background: themeColor,
-      color: '#fff',
-      boxShadow: `0 4px 12px ${themeColor}20`,
-    };
-  }
-
-  return {};
 };
 
 export const QuestionCards: React.FC<RendererProps> = ({
@@ -38,17 +38,17 @@ export const QuestionCards: React.FC<RendererProps> = ({
   selected,
   tempAnswer,
   setTempAnswer,
-  themeColor = '#6366f1',
 }) => {
   const isMulti = question.multi;
-  const currentSelection = isMulti ? tempAnswer || [] : selected;
+  const currentSelection = isMulti ? asStringArray(tempAnswer) : selected;
+  const selectedValues = asStringArray(currentSelection);
 
   const handleToggle = (val: string) => {
     if (isMulti) {
-      if (currentSelection?.includes(val)) {
-        setTempAnswer(currentSelection.filter((v: string) => v !== val));
+      if (selectedValues.includes(val)) {
+        setTempAnswer(selectedValues.filter((v: string) => v !== val));
       } else {
-        setTempAnswer([...(currentSelection || []), val]);
+        setTempAnswer([...selectedValues, val]);
       }
       return;
     }
@@ -64,9 +64,9 @@ export const QuestionCards: React.FC<RendererProps> = ({
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 md:grid-cols-4">
-        {question.options?.map((opt: any) => {
-          const val = opt.val || opt.id;
-          const active = isMulti ? currentSelection?.includes(val) : selected === val;
+        {question.options?.map((opt: QuestionOption) => {
+          const val = opt.val;
+          const active = isMulti ? selectedValues.includes(val) : selected === val;
 
           return (
             <button
@@ -118,7 +118,7 @@ export const EmpathyMapRenderer: React.FC<RendererProps> = ({
   tempAnswer,
   setTempAnswer,
 }) => {
-  const current = tempAnswer || {};
+  const current = asAnswerObject(tempAnswer);
   const icons = ['Eye', 'AlertTriangle', 'Volume2', 'TrendingDown'];
 
   const placeholders: Record<string, string> = {
@@ -131,7 +131,7 @@ export const EmpathyMapRenderer: React.FC<RendererProps> = ({
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 gap-2.5 md:grid-cols-2">
-        {question.options?.map((opt: any, i: number) => (
+        {question.options?.map((opt: QuestionOption, i: number) => (
           <div
             key={opt.val}
             className={cn(
@@ -150,7 +150,7 @@ export const EmpathyMapRenderer: React.FC<RendererProps> = ({
 
             <textarea
               placeholder={placeholders[opt.val] || "اكتب التحليل والملاحظة هنا..."}
-              value={current[opt.val] || ''}
+              value={answerText(current[opt.val])}
               onChange={(e) => setTempAnswer({ ...current, [opt.val]: e.target.value })}
               className="h-18 w-full resize-none rounded-lg bg-background border border-input p-2.5 text-xs font-medium text-foreground transition-all placeholder:text-muted-foreground/60 focus:outline-none focus:ring-1 focus:ring-ring"
             />
@@ -167,6 +167,7 @@ export const QuestionTextAreaChoice: React.FC<RendererProps> = ({
   setTempAnswer,
 }) => {
   const [focused, setFocused] = React.useState(false);
+  const current = asAnswerObject(tempAnswer);
   const defaultPlaceholder = "مثال تطبيقي: تعاني المتاجر المحلية من صعوبة تتبع التكاليف غير المباشرة يدوياً، مما يؤدي إلى انخفاض هامش الربح بقدر 20%...";
 
   return (
@@ -174,8 +175,8 @@ export const QuestionTextAreaChoice: React.FC<RendererProps> = ({
       <div className={`relative transition-all duration-300 ${focused ? 'scale-[1.001]' : 'scale-100'}`}>
         <textarea
           placeholder={question.placeholder || defaultPlaceholder}
-          value={tempAnswer?.text || ''}
-          onChange={(e) => setTempAnswer({ ...tempAnswer, text: e.target.value })}
+          value={typeof current.text === 'string' ? current.text : ''}
+          onChange={(e) => setTempAnswer({ ...current, text: e.target.value })}
           rows={3}
           onFocus={() => setFocused(true)}
           onBlur={() => setFocused(false)}
@@ -188,14 +189,14 @@ export const QuestionTextAreaChoice: React.FC<RendererProps> = ({
       </div>
 
       <div className="grid grid-cols-1 gap-2 sm:grid-cols-2 md:grid-cols-3">
-        {question.options?.map((opt: any) => {
-          const active = (tempAnswer || {}).type === opt.val;
+        {question.options?.map((opt: QuestionOption) => {
+          const active = current.type === opt.val;
 
           return (
             <button
               key={opt.val}
               type="button"
-              onClick={() => setTempAnswer({ ...(tempAnswer || {}), type: active ? null : opt.val })}
+              onClick={() => setTempAnswer({ ...current, type: active ? null : opt.val })}
               className={cn(
                 "flex items-center justify-between rounded-xl p-2.5 transition-all text-right border cursor-pointer",
                 active 
@@ -223,8 +224,9 @@ export const QuestionTextAreaChoice: React.FC<RendererProps> = ({
 };
 
 export const MultiSelectionRenderer: React.FC<
-  RendererProps & { items: any[]; fieldPrefix: string }
+  RendererProps & { items: QuestionItem[]; fieldPrefix: string }
 > = ({ items, tempAnswer, setTempAnswer }) => {
+  const current = asAnswerObject(tempAnswer);
   return (
     <div className="space-y-3">
       {items.map((item) => (
@@ -236,13 +238,13 @@ export const MultiSelectionRenderer: React.FC<
 
           <div className="flex flex-wrap gap-1.5">
             {item.options.map((opt: string) => {
-              const active = (tempAnswer || {})[item.id] === opt;
+              const active = current[item.id] === opt;
 
               return (
                 <button
                   key={opt}
                   type="button"
-                  onClick={() => setTempAnswer({ ...(tempAnswer || {}), [item.id]: active ? null : opt })}
+                  onClick={() => setTempAnswer({ ...current, [item.id]: active ? null : opt })}
                   className={cn(
                     "rounded-lg px-3 py-1.5 text-xs font-medium transition-all border cursor-pointer",
                     active
@@ -268,15 +270,15 @@ export const CompetitionMap: React.FC<RendererProps> = ({
 }) => (
   <div className="space-y-3">
     <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-      {question.options?.map((opt: any) => {
-        const active = (tempAnswer || {}).competition === opt.val;
+        {question.options?.map((opt: QuestionOption) => {
+          const active = asAnswerObject(tempAnswer).competition === opt.val;
 
         return (
           <button
             key={opt.val}
             type="button"
             onClick={() =>
-              setTempAnswer({ ...(tempAnswer || {}), competition: active ? null : opt.val })
+              setTempAnswer({ ...asAnswerObject(tempAnswer), competition: active ? null : opt.val })
             }
             className={cn(
               "flex flex-col items-start rounded-xl p-3 text-right transition-all border cursor-pointer",
@@ -310,7 +312,7 @@ export const ValidationScale: React.FC<RendererProps> = ({
   selected,
 }) => (
   <div className="space-y-2">
-    {question.options?.map((opt: any) => {
+    {question.options?.map((opt: QuestionOption) => {
       const active = selected === opt.val;
 
       return (
@@ -363,12 +365,12 @@ export const ValidationScale: React.FC<RendererProps> = ({
 );
 
 export const FearSelect: React.FC<RendererProps> = ({ question, tempAnswer, setTempAnswer }) => {
-  const selectedList = tempAnswer || [];
+  const selectedList = asStringArray(tempAnswer);
 
   return (
     <div className="space-y-3">
       <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-        {question.options?.map((opt: any) => {
+        {question.options?.map((opt: QuestionOption) => {
           const active = selectedList.includes(opt.val);
 
           return (
@@ -377,7 +379,7 @@ export const FearSelect: React.FC<RendererProps> = ({ question, tempAnswer, setT
               type="button"
               onClick={() => {
                 if (active) {
-                  setTempAnswer(selectedList.filter((v: any) => v !== opt.val));
+                   setTempAnswer(selectedList.filter((v: string) => v !== opt.val));
                   return;
                 }
                 setTempAnswer([...selectedList, opt.val]);

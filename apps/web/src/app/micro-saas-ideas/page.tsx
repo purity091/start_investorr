@@ -27,24 +27,31 @@ const MICRO_SAAS_SLUGS = new Set([
   'scalefactor',
 ]);
 
-const isMicroSaasIdea = (item: any) => {
+interface PublicIndexItem {
+  slug?: string;
+  id?: string;
+  category?: string;
+  company?: { business_model?: string };
+}
+
+const isMicroSaasIdea = (item: PublicIndexItem) => {
   const id = item.slug || item.id;
   if (MICRO_SAAS_SLUGS.has(id)) return true;
 
-  const cat = (item.category || '').toLowerCase();
-  const bm = (item.company?.business_model || '').toLowerCase();
+  const cat = (item.category ?? '').toLowerCase();
+  const bm = (item.company?.business_model ?? '').toLowerCase();
 
   return cat.includes('micro-saas') || bm.includes('micro-saas') || cat.includes('micro saas');
 };
 
 export default async function MicroSaaSIdeasPage() {
   const [provenList, failedList] = await Promise.all([
-    readPublicJson<any[]>("proven-projects/index.json"),
-    readPublicJson<any[]>("failed-projects/index.json"),
+    readPublicJson<PublicIndexItem[]>("proven-projects/index.json"),
+    readPublicJson<PublicIndexItem[]>("failed-projects/index.json"),
   ]);
   const projects = [
-    ...provenList.map((item) => ({ ...item, sourceStatus: 'proven' })),
-    ...failedList.map((item) => ({ ...item, sourceStatus: 'failed' })),
+    ...provenList.map((item) => ({ ...item, sourceStatus: 'proven' as const })),
+    ...failedList.map((item) => ({ ...item, sourceStatus: 'failed' as const })),
   ].filter(isMicroSaasIdea);
 
   return (

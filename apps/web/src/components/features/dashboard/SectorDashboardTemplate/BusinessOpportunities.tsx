@@ -1,26 +1,28 @@
 import React, { type FC } from 'react';
 import * as LucideIcons from 'lucide-react';
-import { Lightbulb, Sparkles, Rocket } from 'lucide-react';
+import { Lightbulb, Sparkles, Rocket, type LucideIcon } from 'lucide-react';
 import { BusinessOpportunity } from './types';
-import { Card, CardContent } from '../../../ui/Card';
+import { Card } from '../../../ui/Card';
 import { Badge } from '../../../ui/Badge';
 
-const renderOpportunityIcon = (iconProp: any) => {
+type IconValue = LucideIcon | string | { name?: string; iconName?: string } | null | undefined;
+
+const renderOpportunityIcon = (iconProp: IconValue) => {
   if (!iconProp) return <Lightbulb size={22} strokeWidth={2.5} />;
 
-  if (typeof iconProp === 'function' || (typeof iconProp === 'object' && (iconProp.$$typeof || iconProp.render))) {
-    const Component = iconProp;
+  if (typeof iconProp === 'function') {
+    const Component = iconProp as LucideIcon;
     return <Component size={22} strokeWidth={2.5} />;
   }
 
   if (typeof iconProp === 'string' && iconProp.trim().length > 0) {
-    const IconComponent = (LucideIcons as any)[iconProp] || Lightbulb;
+    const IconComponent = (LucideIcons as unknown as Record<string, LucideIcon>)[iconProp] || Lightbulb;
     return <IconComponent size={22} strokeWidth={2.5} />;
   }
 
   if (typeof iconProp === 'object' && (iconProp.name || iconProp.iconName)) {
     const iconName = iconProp.name || iconProp.iconName;
-    const IconComponent = (LucideIcons as any)[iconName] || Lightbulb;
+    const IconComponent = (LucideIcons as unknown as Record<string, LucideIcon>)[iconName || ''] || Lightbulb;
     return <IconComponent size={22} strokeWidth={2.5} />;
   }
 

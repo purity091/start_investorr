@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تظل "سيارات الركاب" هي الجزء الأكبر في صناعة تصنيع المركبات، حيث يتم إنتاج ثلاثة أضعاف عدد سيارات الركاب مقارنة بالمركبات التجارية الخفيفة.
+            تظل &quot;سيارات الركاب&quot; هي الجزء الأكبر في صناعة تصنيع المركبات، حيث يتم إنتاج ثلاثة أضعاف عدد سيارات الركاب مقارنة بالمركبات التجارية الخفيفة.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Vehicle Manufacturing', 'Automotive', 'Electric Vehicles', 'Autonomous Driving', 'Toyota', 'Volkswagen'],
 };
 
-const VehicleManufacturingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const VehicleManufacturingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default VehicleManufacturingDashboard;

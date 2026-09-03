@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Terminal, Activity, Radio, Search, ShieldAlert, Cpu } from 'lucide-react';
+import { Terminal, Radio, Cpu } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════
    SOVEREIGN COMMAND CENTER — "Live Intel Simulation"
@@ -45,7 +45,7 @@ export const CommandCenter = () => {
              مختبر رصد الفجوات الحي
           </h2>
           <p className="text-slate-400 font-bold text-sm sm:text-base max-w-2xl leading-relaxed">
-             شاهد "عقل" المنصة وهو يحلل مليارات البيانات في الوقت الفعلي لاقتناص الفرص الكبرى قبل تحولها لتيار عام.
+             شاهد &quot;عقل&quot; المنصة وهو يحلل مليارات البيانات في الوقت الفعلي لاقتناص الفرص الكبرى قبل تحولها لتيار عام.
           </p>
         </div>
 

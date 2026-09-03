@@ -118,18 +118,6 @@ const GENERAL_BRIEF_FIELDS: Array<{
   { key: 'goal', label: 'الهدف من بناء النموذج', placeholder: 'تحقق من الفكرة / دراسة جدوى / جذب مستثمرين...' },
 ];
 
-const BLOCK_ORDER: CanvasKey[] = [
-  'customerSegments',
-  'customerRelationships',
-  'valuePropositions',
-  'keyActivities',
-  'keyPartners',
-  'channels',
-  'keyResources',
-  'revenueStreams',
-  'costStructure',
-];
-
 const BLOCK_META: Record<CanvasKey, BlockMeta> = {
   customerSegments: {
     title: 'شرائح العملاء',
@@ -371,14 +359,6 @@ function countAnswered(data: BmcData) {
     (sum, questions) => sum + questions.filter((item) => item.answer.trim().length > 0).length,
     0
   );
-}
-
-function formatDate(value: string) {
-  return new Date(value).toLocaleDateString('ar-SA-u-nu-latn', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-  });
 }
 
 function getProjectHealth(project: BmcProject) {

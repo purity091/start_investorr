@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Gamepad2, Smartphone, Monitor, Trophy, Globe, BarChart3, TrendingUp, Zap, Users } from 'lucide-react';
+import { Gamepad2, Smartphone, Trophy, Globe, BarChart3, TrendingUp, Zap, Users } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'ألعاب الفيديو والرياضات الإلكترونية',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Gaming Industry', 'eSports', 'Mobile Gaming', 'Twitch', 'Tencent', 'Nintendo'],
 };
 
-const VideoGamingESportsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const VideoGamingESportsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default VideoGamingESportsDashboard;

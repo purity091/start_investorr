@@ -47,7 +47,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            وصل استهلاك الهاتف المحمول إلى مستويات غير مسبوقة. بينما بدأت النمو المندفع خلال جائحة كورونا في الاستقرار، يظل الاتصال "أثناء التنقل" هو المعيار الجديد حتى خارج الأسواق التي كانت تعتمد على المحمول أولاً.
+            وصل استهلاك الهاتف المحمول إلى مستويات غير مسبوقة. بينما بدأت النمو المندفع خلال جائحة كورونا في الاستقرار، يظل الاتصال &quot;أثناء التنقل&quot; هو المعيار الجديد حتى خارج الأسواق التي كانت تعتمد على المحمول أولاً.
           </p>
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <TrendingUp className="text-blue-600 shrink-0 mt-1" size={24} />
@@ -104,7 +104,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <ShieldCheck className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">الأمن الذكي</p>
-                <p className="text-sm text-slate-400">تتصاعد مخاطر "التصيد الاحتيالي عبر الرسائل" (Smishing)، حيث استهدفت 76% من المنظمات في السنوات الأخيرة.</p>
+                <p className="text-sm text-slate-400">تتصاعد مخاطر &quot;التصيد الاحتيالي عبر الرسائل&quot; (Smishing)، حيث استهدفت 76% من المنظمات في السنوات الأخيرة.</p>
              </div>
           </div>
         </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Mobile Internet', 'App Downloads', 'Android', 'iOS', 'In-App Spending'],
 };
 
-const MobileInternetAppsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const MobileInternetAppsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default MobileInternetAppsDashboard;

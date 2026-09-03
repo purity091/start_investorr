@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { ShieldAlert, Lock, Globe, DollarSign, Activity, BarChart3, TrendingUp, Fingerprint } from 'lucide-react';
+import { ShieldAlert, Lock, Globe, DollarSign, Activity, TrendingUp, Fingerprint } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الأمن السيبراني والجرائم الإلكترونية',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Cybersecurity', 'Data Breach', 'GDPR', 'Ransomware', 'Privacy'],
 };
 
-const CyberCrimeSecurityDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const CyberCrimeSecurityDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default CyberCrimeSecurityDashboard;

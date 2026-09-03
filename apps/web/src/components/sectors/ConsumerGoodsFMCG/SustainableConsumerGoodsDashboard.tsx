@@ -22,5 +22,5 @@ const config: SectorDashboardProps = {
   tags: ['SustainableConsumerGoods', 'NEW']
 };
 
-const SustainableConsumerGoodsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SustainableConsumerGoodsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SustainableConsumerGoodsDashboard;

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { GraduationCap, ShieldCheck, Palette, Lightbulb, BarChart3, TrendingUp, Users, BookOpen } from 'lucide-react';
+import { GraduationCap, ShieldCheck, Palette, Lightbulb, BarChart3, TrendingUp, Users } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'العمالة الماهرة والمهن التخصصية',
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            يقدم المهنيون القانونيون خبرات في مجالات متنوعة من قانون الأسرة إلى قانون الشركات والضرائب. يتوزع السوق بين شركات المحاماة الكبرى والشاملة، وبين "مكاتب البوتيك" المتخصصة في مجالات حصرية ضيقة.
+            يقدم المهنيون القانونيون خبرات في مجالات متنوعة من قانون الأسرة إلى قانون الشركات والضرائب. يتوزع السوق بين شركات المحاماة الكبرى والشاملة، وبين &quot;مكاتب البوتيك&quot; المتخصصة في مجالات حصرية ضيقة.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            تطور الأمن من الحراسة البدنية إلى الأمن السيبراني المتقدم (IT Security). وفي الهندسة المعمارية، أصبحت "المباني الخضراء" والمستدامة هي المعيار الجديد لتقليل التأثير البيئي.
+            تطور الأمن من الحراسة البدنية إلى الأمن السيبراني المتقدم (IT Security). وفي الهندسة المعمارية، أصبحت &quot;المباني الخضراء&quot; والمستدامة هي المعيار الجديد لتقليل التأثير البيئي.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Skilled Labor', 'Legal Services', 'Architecture', 'Professional Training', 'Security Services', 'Green Building'],
 };
 
-const SkilledLaborDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SkilledLaborDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default SkilledLaborDashboard;

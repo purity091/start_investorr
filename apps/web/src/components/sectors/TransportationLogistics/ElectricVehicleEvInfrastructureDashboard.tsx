@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { BatteryCharging, Globe, TrendingUp, Zap, MapPin, Shield, Wind } from 'lucide-react';
+import { BatteryCharging, Globe, TrendingUp, Zap, MapPin, Wind } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'البنية التحتية للمركبات الكهربائية',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['ElectricVehicles', 'EVInfrastructure', 'CleanEnergy', 'SmartGrid', 'ChargingStations', 'SustainableTransport', 'EnergyTransition']
 };
 
-const ElectricVehicleEvInfrastructureDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ElectricVehicleEvInfrastructureDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default ElectricVehicleEvInfrastructureDashboard;

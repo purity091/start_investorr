@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Box, Truck, Zap, Globe, BarChart3, TrendingUp, LayoutGrid, DollarSign } from 'lucide-react';
+import { Box, Truck, Globe, BarChart3, TrendingUp, LayoutGrid, DollarSign } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع تجارة الجملة والتوزيع',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Wholesale', 'Distribution', 'Costco', 'Supply Chain', 'Merchant Wholesalers', 'Global Trade'],
 };
 
-const WholesaleDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const WholesaleDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default WholesaleDashboard;

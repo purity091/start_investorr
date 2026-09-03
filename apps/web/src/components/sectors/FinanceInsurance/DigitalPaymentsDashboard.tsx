@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Smartphone, Globe, TrendingUp, Zap, CreditCard, Shield, MousePointer } from 'lucide-react';
+import { Smartphone, Globe, TrendingUp, Zap, CreditCard } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المدفوعات الرقمية',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['DigitalPayments', 'FinTech', 'CashlessSociety', 'MobilePayments', 'Ecommerce', 'InstantPayments', 'DigitalWallets']
 };
 
-const DigitalPaymentsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const DigitalPaymentsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default DigitalPaymentsDashboard;

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Cpu, Server, Monitor, BarChart3, TrendingUp, Globe, Zap, ShieldCheck } from 'lucide-react';
+import { Cpu, Server, Monitor, TrendingUp, Globe, Zap, ShieldCheck } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الأجهزة والعتاد',
@@ -79,7 +79,7 @@ const config: SectorDashboardProps = {
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <ShieldCheck className="text-blue-600 mb-2" size={20} />
                 <p className="font-black text-slate-900">أمن الرقائق</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">تزايد التركيز على "جذر الثقة" في العتاد لحماية البيانات الحساسة من الاختراقات المادية.</p>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">تزايد التركيز على &quot;جذر الثقة&quot; في العتاد لحماية البيانات الحساسة من الاختراقات المادية.</p>
             </div>
           </div>
         </div>
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            أصبحت أشباه الموصلات "النفط الجديد" للاقتصاد الرقمي. تشتد المنافسة بين الدول لتأمين سلاسل التوريد وبناء مسابك محلية (Foundries) لضمان الاستقرار الاستراتيجي والتقني.
+            أصبحت أشباه الموصلات &quot;النفط الجديد&quot; للاقتصاد الرقمي. تشتد المنافسة بين الدول لتأمين سلاسل التوريد وبناء مسابك محلية (Foundries) لضمان الاستقرار الاستراتيجي والتقني.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Hardware', 'Semiconductors', 'AI Chips', 'Nvidia', 'Data Centers', 'PCs', 'Servers'],
 };
 
-const HardwareDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HardwareDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HardwareDashboard;

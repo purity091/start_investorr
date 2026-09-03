@@ -1,18 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Building2, ChevronLeft, Target, AlertCircle, ArrowLeft, Check } from 'lucide-react';
-import { B2X_MODELS, DATA } from '../constants';
-import { Problem } from '../types';
-import { ScoreBadge, getPainTag, CountryTag, CountryList } from '../SubComponents';
+import { ChevronLeft, Check } from 'lucide-react';
+import { B2X_MODELS } from '../constants';
+import { Problem, Sector } from '../types';
+import '../SubComponents';
 import { MinimalistCard } from '../MinimalistCard';
 
 interface B2XViewProps {
   view: string;
   selectedB2X: string | null;
-  setView: (v: any) => void;
-  setSelectedB2X: (v: any) => void;
-  distributedData: any[];
-  goToOpportunity: (prob: Problem, fromView: any) => void;
+  setView: (v: string) => void;
+  setSelectedB2X: (v: string | null) => void;
+  distributedData: Sector[];
+  goToOpportunity: (prob: Problem, fromView: string) => void;
 }
 
 export const B2XView: React.FC<B2XViewProps> = ({
@@ -25,14 +25,14 @@ export const B2XView: React.FC<B2XViewProps> = ({
 }) => {
   const b2xProblems = React.useMemo(() => {
     if (!selectedB2X) return [];
-    const all: any[] = [];
-    distributedData.forEach(sec => sec.subs.forEach((sub: any) => sub.problems.forEach((p: any) => {
+    const all: Array<Problem & { sectorColor: string; subName: string }> = [];
+    distributedData.forEach(sec => sec.subs.forEach(sub => sub.problems.forEach(p => {
       if (p.b2x === selectedB2X) {
         all.push({ ...p, sectorName: sec.name, sectorColor: sec.color, subName: sub.name });
       }
     })));
     return all;
-  }, [selectedB2X]);
+  }, [distributedData, selectedB2X]);
 
   const activeModel = B2X_MODELS.find(m => m.id === selectedB2X);
 

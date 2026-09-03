@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Shirt, Gem, ShoppingBag, Globe, BarChart3, TrendingUp, Sparkles, Recycle } from 'lucide-react';
+import { Shirt, Gem, Globe, BarChart3, TrendingUp, Sparkles, Recycle } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الأزياء والإكسسوارات',
@@ -52,7 +52,7 @@ const config: SectorDashboardProps = {
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Sparkles className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-blue-900 leading-tight">عالم "الموضة السريعة"</p>
+                <p className="font-bold text-blue-900 leading-tight">عالم &quot;الموضة السريعة&quot;</p>
                 <p className="text-sm text-blue-700/80 mt-2">
                   يقود المشهد الحالي العلامات التجارية التي توفر منتجات متاحة بكميات ضخمة وبسرعة عالية، مع تحول ملحوظ نحو المبيعات عبر الإنترنت (أكثر من خمس المبيعات في أمريكا).
                 </p>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Fashion', 'Luxury Goods', 'Apparel', 'Secondhand Retail', 'Nike', 'Zara', 'LVMH'],
 };
 
-const FashionAccessoriesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FashionAccessoriesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FashionAccessoriesDashboard;

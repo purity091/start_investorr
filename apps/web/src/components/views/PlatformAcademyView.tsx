@@ -1,43 +1,7 @@
 "use client";
 
 import React, { useState, useEffect, useMemo } from 'react';
-import { 
-  BookOpen, 
-  Search, 
-  Tag, 
-  Clock, 
-  CheckCircle2, 
-  Lightbulb, 
-  Bookmark, 
-  BookmarkCheck, 
-  Sparkles,
-  TrendingUp,
-  DollarSign,
-  Zap,
-  Target,
-  ChevronLeft,
-  ChevronRight,
-  ChevronDown,
-  X,
-  Compass,
-  FileText,
-  List,
-  Menu,
-  HelpCircle,
-  Loader2,
-  FolderOpen,
-  Folder,
-  ArrowRight,
-  LayoutGrid,
-  PanelLeftClose,
-  PanelLeftOpen,
-  PanelRightClose,
-  PanelRightOpen,
-  Type,
-  AlertTriangle,
-  Info,
-  GraduationCap
-} from 'lucide-react';
+import { BookOpen, Search, Tag, Clock, CheckCircle2, Lightbulb, Bookmark, BookmarkCheck, Sparkles, TrendingUp, DollarSign, Zap, Target, ChevronLeft, ChevronRight, ChevronDown, X, Compass, FileText, List, Menu, HelpCircle, Loader2, FolderOpen, Folder, LayoutGrid, PanelLeftClose, PanelLeftOpen, PanelRightClose, PanelRightOpen, Type, AlertTriangle, Info } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Card } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';

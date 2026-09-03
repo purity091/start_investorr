@@ -98,7 +98,7 @@ const config: SectorDashboardProps = {
                 زاد الطلب على الهياكل ذات الانبعاثات المنخفضة من غازات الاحتباس الحراري مع استمرار نمو المخاوف بشأن تغير المناخ. بلغت قيمة سوق كفاءة البناء حوالي <strong>391 مليار دولار أمريكي</strong> في عام 2022.
               </p>
               <p className="mt-4 italic font-bold text-blue-800">
-                "بالإضافة إلى تقليل البصمة الكربونية، تساعد المباني الخضراء أيضاً في تقليل تكاليف التشغيل طويلة الأمد."
+                &quot;بالإضافة إلى تقليل البصمة الكربونية، تساعد المباني الخضراء أيضاً في تقليل تكاليف التشغيل طويلة الأمد.&quot;
               </p>
             </div>
             <div className="p-8 bg-blue-50 rounded-2xl border border-blue-100 flex flex-col items-center">
@@ -149,6 +149,6 @@ const config: SectorDashboardProps = {
   tags: ['Residential', 'Commercial', 'Green Building', 'Real Estate', 'HVAC', 'BIM', 'Sustainable Construction'],
 };
 
-const BuildingConstructionDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const BuildingConstructionDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default BuildingConstructionDashboard;

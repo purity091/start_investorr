@@ -54,7 +54,7 @@ const config: SectorDashboardProps = {
              <div>
                 <p className="font-bold text-blue-900 leading-tight">تكامل القنوات (Omnichannel)</p>
                 <p className="text-sm text-blue-700/80 mt-2">
-                  تندمج قنوات البيع عبر الإنترنت والميدانية بشكل متزايد، حيث تتحول المتاجر التقليدية في المناطق الحضرية إلى مرافق "تلبية صغيرة" (Micro-fulfillment) لتقريب المنتج من العميل.
+                  تندمج قنوات البيع عبر الإنترنت والميدانية بشكل متزايد، حيث تتحول المتاجر التقليدية في المناطق الحضرية إلى مرافق &quot;تلبية صغيرة&quot; (Micro-fulfillment) لتقريب المنتج من العميل.
                 </p>
              </div>
           </div>
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-             تنتج شركات "الموضة السريعة" مليارات القطع سنوياً بتكاليف منخفضة وسرعة توريد مذهلة، لكن هذا يثير مخاوف بيئية كبيرة بسبب حجم النفايات والبصمة الكربونية.
+             تنتج شركات &quot;الموضة السريعة&quot; مليارات القطع سنوياً بتكاليف منخفضة وسرعة توريد مذهلة، لكن هذا يثير مخاوف بيئية كبيرة بسبب حجم النفايات والبصمة الكربونية.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Supply Chain', 'Logistics', 'Warehouse Automation', 'Inventory Management', 'Omnichannel', 'Sustainability'],
 };
 
-const SupplyChainDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SupplyChainDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default SupplyChainDashboard;

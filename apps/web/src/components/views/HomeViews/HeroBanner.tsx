@@ -1,5 +1,5 @@
-import React, { useState, useEffect } from 'react';
-import { Network, Search, Zap, Crosshair, ChevronLeft, Shield } from 'lucide-react';
+import React from 'react';
+import { Zap, ChevronLeft, Shield } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════
    HERO BANNER — "Cinematic Intelligence Hub"

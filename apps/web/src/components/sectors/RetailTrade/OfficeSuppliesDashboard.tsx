@@ -47,7 +47,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            أصبح العمل من المنزل جزءاً من "الواقع الجديد" عالمياً. وفي حين تراجع الطلب على المنتجات الورقية التقليدية مثل الأقلام والورق بسبب التحول الرقمي، زاد الطلب بشكل كبير على تجهيزات المكاتب المنزلية، السماعات، الشاشات، والأثاث المكتبي المتخصص.
+            أصبح العمل من المنزل جزءاً من &quot;الواقع الجديد&quot; عالمياً. وفي حين تراجع الطلب على المنتجات الورقية التقليدية مثل الأقلام والورق بسبب التحول الرقمي، زاد الطلب بشكل كبير على تجهيزات المكاتب المنزلية، السماعات، الشاشات، والأثاث المكتبي المتخصص.
           </p>
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Monitor className="text-blue-600 shrink-0 mt-1" size={24} />
@@ -99,7 +99,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Layout className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">تجزئة الفضاء المكتبي</p>
-                <p className="text-sm text-slate-400">تحول تركيز تجار التجزئة من توريد الشركات الضخمة إلى استهداف الأفراد بمجموعات "تصميم المكتب المنزلي" المتكاملة.</p>
+                <p className="text-sm text-slate-400">تحول تركيز تجار التجزئة من توريد الشركات الضخمة إلى استهداف الأفراد بمجموعات &quot;تصميم المكتب المنزلي&quot; المتكاملة.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Laptop className="text-blue-400 mb-3" size={24} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Office Supplies', 'Stationery', 'Home Office', 'Flying Tiger', 'Remote Work', 'School Supplies'],
 };
 
-const OfficeSuppliesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const OfficeSuppliesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default OfficeSuppliesDashboard;

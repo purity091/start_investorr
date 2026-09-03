@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Heart, Globe, TrendingUp, Zap, Smartphone, Shield, Smile } from 'lucide-react';
+import { Heart, Globe, TrendingUp, Smartphone, Shield } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'اقتصاد الصحة النفسية والرفاهية',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['MentalHealth', 'Wellbeing', 'DigitalHealth', 'Therapy', 'WorkplaceWellness', 'Mindfulness', 'HealthTech']
 };
 
-const MentalHealthWellbeingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const MentalHealthWellbeingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default MentalHealthWellbeingDashboard;

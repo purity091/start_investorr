@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-             تصل نفقات المستهلكين إلى ذروتها خلال مواسم مثل "البلاك فرايدي" و"سايبر مونداي" وفصل الشتاء، حيث يتم التحضير المكثف للهدايا والاحتفالات.
+             تصل نفقات المستهلكين إلى ذروتها خلال مواسم مثل &quot;البلاك فرايدي&quot; و&quot;سايبر مونداي&quot; وفصل الشتاء، حيث يتم التحضير المكثف للهدايا والاحتفالات.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -104,7 +104,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Users className="text-indigo-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">تحولات جيل Gen Z</p>
-                <p className="text-sm text-slate-400">بدأ جيل Z في الابتعاد عن "الموضة السريعة" بنسبة 13% لصالح الملابس المستعملة، تعبيراً عن مواقفهم البيئية.</p>
+                <p className="text-sm text-slate-400">بدأ جيل Z في الابتعاد عن &quot;الموضة السريعة&quot; بنسبة 13% لصالح الملابس المستعملة، تعبيراً عن مواقفهم البيئية.</p>
              </div>
           </div>
         </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Consumer Behavior', 'Shopping Trends', 'Inflation', 'Gen Z', 'Black Friday', 'Ecommerce Habits'],
 };
 
-const ShoppingBehaviorDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ShoppingBehaviorDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ShoppingBehaviorDashboard;

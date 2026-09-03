@@ -1,5 +1,5 @@
 import { TOKENS } from "./result_components/CardDesignSystem";
-import { QUESTIONS } from "./constants";
+import "./constants";
 
 export const TAB_CONFIGS = {
   strategic_pulse: {

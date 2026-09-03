@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['International Trade', 'Export', 'Import', 'China Trade', 'Global Economy', 'WTO'],
 };
 
-const InternationalTradeDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const InternationalTradeDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default InternationalTradeDashboard;

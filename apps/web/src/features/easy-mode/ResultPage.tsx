@@ -8,7 +8,8 @@ import { GrowthPlanTab } from "./tabs/GrowthPlanTab";
 import { RevenueAccelerationTab } from "./tabs/RevenueAccelerationTab";
 import { FinalDecisionTab } from "./tabs/FinalDecisionTab";
 import { Badge } from "@/components/ui/Badge";
-import { Button } from "@/components/ui/Button";
+import "@/components/ui/Button";
+import type { Answers } from './types';
 
 const CHECKLIST_DATA = {
   setup: {
@@ -47,13 +48,13 @@ const CHECKLIST_DATA = {
 export default function ResultPage() {
   const [activeTab, setActiveTab] = useState<number>(0);
   const [activeScenario, setActiveScenario] = useState<"optimistic" | "pessimistic">("optimistic");
-  const [answers, setAnswers] = useState<any>(null);
+  const [answers, setAnswers] = useState<Answers | null>(null);
   const [checklistStep, setChecklistStep] = useState<"setup" | "marketing" | "launch">("setup");
   const [completedItems, setCompletedItems] = useState<Record<string, boolean>>({});
   const [isActivating, setIsActivating] = useState(false);
   const [generatedLabs, setGeneratedLabs] = useState<Record<string, boolean>>({});
 
-  const handleGenerate = (vals: any) => {
+  const handleGenerate = (vals: Answers) => {
     const labIds = ["strategic_pulse", "financial_viability", "execution_path", "growth_plan", "revenue_acceleration", "final_decision"];
     const currentLabId = labIds[activeTab];
     setAnswers(vals);

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Waves, Globe, BarChart3, TrendingUp, ShieldCheck, Anchor, Fish, Ship } from 'lucide-react';
+import { Waves, Globe, TrendingUp, Anchor, Fish, Ship } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الثروة السمكية والاستزراع',
@@ -131,5 +131,5 @@ const config: SectorDashboardProps = {
   sectorId: 'fisheries-aquaculture-dashboard',
 };
 
-const FisheriesAquacultureDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FisheriesAquacultureDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default FisheriesAquacultureDashboard;

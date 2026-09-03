@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { Button } from '@/components/ui/Button';
 import { createMetadata } from '@/lib/seo';
-import { ArrowLeft, Search, MessageSquare } from 'lucide-react';
+import { ArrowLeft, MessageSquare } from 'lucide-react';
 
 export const metadata = createMetadata({
   title: 'الأسئلة الشائعة حول منصة خطة ودراسات الجدوى',

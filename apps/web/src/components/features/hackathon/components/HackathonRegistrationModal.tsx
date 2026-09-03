@@ -1,11 +1,12 @@
 import React, { useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Smartphone, Briefcase, Globe, CheckCircle2, ChevronDown } from 'lucide-react';
+import type { HackathonState } from '../types';
 
 interface RegistrationModalProps {
   isOpen: boolean;
   onClose: () => void;
-  onComplete: (data: any) => void;
+  onComplete: (data: NonNullable<HackathonState['registrationData']>) => void;
 }
 
 export const HackathonRegistrationModal: React.FC<RegistrationModalProps> = ({ isOpen, onClose, onComplete }) => {

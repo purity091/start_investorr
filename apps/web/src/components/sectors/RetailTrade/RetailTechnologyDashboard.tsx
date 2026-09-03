@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Cpu, Zap, Globe, BarChart3, TrendingUp, Smartphone, BrainCircuit, Box } from 'lucide-react';
+import { Cpu, Zap, Globe, TrendingUp, Smartphone, BrainCircuit, Box } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تقنيات التجزئة والتحول الرقمي',
@@ -79,7 +79,7 @@ const config: SectorDashboardProps = {
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <Globe className="text-blue-600 mb-2" size={20} />
                 <p className="font-black text-slate-900">التمويل والاستثمار</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">جذبت الشركات الناشئة في مجال "تكنولوجيا التجزئة" تمويلات قياسية بفضل الطلب المتزايد على الرقمنة الشاملة.</p>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">جذبت الشركات الناشئة في مجال &quot;تكنولوجيا التجزئة&quot; تمويلات قياسية بفضل الطلب المتزايد على الرقمنة الشاملة.</p>
             </div>
           </div>
         </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Retail Tech', 'AI in Retail', 'Automation', 'Warehouse Robotics', 'AR Shopping', 'Digital Transformation'],
 };
 
-const RetailTechnologyDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const RetailTechnologyDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default RetailTechnologyDashboard;

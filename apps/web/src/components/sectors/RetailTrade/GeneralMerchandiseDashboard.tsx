@@ -47,12 +47,12 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            يواجه قطاع السلع العامة تحدي "نهاية التجزئة التقليدية" بسبب نمو التجارة الإلكترونية وإغلاق الموالات الكبرى. ومع ذلك، تظل المتاجر الفعلية اللاعب الأكبر عالمياً، حيث تركز حالياً على تحويل مساحاتها إلى "فضاءات اختبارية" لجذب العملاء مجدداً.
+            يواجه قطاع السلع العامة تحدي &quot;نهاية التجزئة التقليدية&quot; بسبب نمو التجارة الإلكترونية وإغلاق الموالات الكبرى. ومع ذلك، تظل المتاجر الفعلية اللاعب الأكبر عالمياً، حيث تركز حالياً على تحويل مساحاتها إلى &quot;فضاءات اختبارية&quot; لجذب العملاء مجدداً.
           </p>
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Zap className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-blue-900 leading-tight">مرونة "متاجر الدولار"</p>
+                <p className="font-bold text-blue-900 leading-tight">مرونة &quot;متاجر الدولار&quot;</p>
                 <p className="text-sm text-blue-700/80 mt-2">
                   أثبتت سلاسل مثل Dollar General صموداً استثنائياً، حيث لجأ إليها المستهلكون بشكل متزايد لتوفير النفقات في ظل الظروف الاقتصادية الصعبة عامي 2022 و2023.
                 </p>
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            لا يزال البيع داخل المتاجر يمثل الحصة الكبرى من مبيعات التجزئة عالمياً. شهدت متاجر "الراحة" نمواً ثابتاً، بينما تراجعت المتاجر متعددة الأقسام (Department Stores) بنسبة حادة منذ بداية الألفية.
+            لا يزال البيع داخل المتاجر يمثل الحصة الكبرى من مبيعات التجزئة عالمياً. شهدت متاجر &quot;الراحة&quot; نمواً ثابتاً، بينما تراجعت المتاجر متعددة الأقسام (Department Stores) بنسبة حادة منذ بداية الألفية.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['General Merchandise', 'Walmart', 'Costco', 'Retail Apocalypse', 'Discount Stores', 'Omnichannel'],
 };
 
-const GeneralMerchandiseDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const GeneralMerchandiseDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default GeneralMerchandiseDashboard;

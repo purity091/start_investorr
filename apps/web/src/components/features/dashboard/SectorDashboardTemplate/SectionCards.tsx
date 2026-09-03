@@ -1,9 +1,9 @@
 import React, { type FC } from 'react';
 import { SectorKPI, SectorSection, SectorMarket } from './types';
 import { Card, CardContent, CardHeader, CardTitle } from '../../../ui/Card';
-import { cn } from '../../../../lib/utils';
+import '../../../../lib/utils';
 
-const parseContent = (content: string, dark: boolean): React.ReactNode => {
+const parseContent = (content: string): React.ReactNode => {
   return (
     <div className="flex flex-col gap-3">
       {content.split('\n').map((line, i) => {
@@ -39,7 +39,7 @@ export const LightCard: FC<{ section: SectorSection }> = ({ section }) => (
       </div>
     </CardHeader>
     <CardContent className="pt-4 dir-rtl">
-      {typeof section.content === 'string' ? parseContent(section.content, false) : section.content}
+      {typeof section.content === 'string' ? parseContent(section.content) : section.content}
     </CardContent>
   </Card>
 );
@@ -61,17 +61,14 @@ export const DarkCard: FC<{ section: SectorSection }> = ({ section }) => (
         </div>
       </CardHeader>
       <CardContent className="p-0 pt-4 dir-rtl">
-        {typeof section.content === 'string' ? parseContent(section.content, true) : section.content}
+        {typeof section.content === 'string' ? parseContent(section.content) : section.content}
       </CardContent>
     </div>
   </Card>
 );
 
 export const KpiCard: FC<{ kpi: SectorKPI }> = ({ kpi }) => {
-  const IconComponent =
-    typeof kpi.icon === 'function' || (typeof kpi.icon === 'object' && kpi.icon && (kpi.icon as any).$$typeof)
-      ? kpi.icon
-      : null;
+  const IconComponent = kpi.icon ?? null;
 
   return (
     <Card className="flex flex-col justify-between border-border bg-card p-3.5 shadow-2xs transition-all duration-200 hover:border-primary/30 hover:shadow-xs cursor-default rounded-xl">
@@ -92,10 +89,7 @@ export const KpiCard: FC<{ kpi: SectorKPI }> = ({ kpi }) => {
 };
 
 export const MarketCard: FC<{ market: SectorMarket }> = ({ market }) => {
-  const IconComponent =
-    typeof market.icon === 'function' || (typeof market.icon === 'object' && market.icon && (market.icon as any).$$typeof)
-      ? market.icon
-      : null;
+  const IconComponent = market.icon ?? null;
 
   return (
     <div className="flex cursor-default items-start gap-3 rounded-xl border border-border bg-card p-3.5 shadow-2xs transition-all duration-200 hover:border-primary/30 hover:shadow-xs">

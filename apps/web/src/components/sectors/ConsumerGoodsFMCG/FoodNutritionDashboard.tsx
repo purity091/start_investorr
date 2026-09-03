@@ -116,7 +116,7 @@ const config: SectorDashboardProps = {
             <div>
               <p className="font-bold text-emerald-900">طفرة الأغذية العضوية</p>
               <p className="text-slate-700 text-sm leading-relaxed">
-                الأغذية العضوية، التي كانت ذات يوم ميزة متخصصة في متاجر الأغذية الصحية الصغيرة، وصلت الآن إلى جاذبية واسعة النطاق وتمثل قمة اتجاه "Better-for-you" في تجارة التجزئة الغذائية.
+                الأغذية العضوية، التي كانت ذات يوم ميزة متخصصة في متاجر الأغذية الصحية الصغيرة، وصلت الآن إلى جاذبية واسعة النطاق وتمثل قمة اتجاه &quot;Better-for-you&quot; في تجارة التجزئة الغذائية.
               </p>
             </div>
           </div>
@@ -146,6 +146,6 @@ const config: SectorDashboardProps = {
   tags: ['Organic Food', 'Dairy & Eggs', 'Sustainability', 'FMCG', 'Meat Industry', 'Health & Wellness'],
 };
 
-const FoodNutritionDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FoodNutritionDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FoodNutritionDashboard;

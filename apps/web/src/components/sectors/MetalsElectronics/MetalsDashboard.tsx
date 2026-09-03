@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Hammer, Factory, Pickaxe, Globe, BarChart3, TrendingUp, Droplets, Leaf } from 'lucide-react';
+import { Hammer, Factory, Globe, BarChart3, TrendingUp, Droplets, Leaf } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع المعادن والصلب',
@@ -99,7 +99,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Leaf className="text-slate-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">إعادة التدوير</p>
-                <p className="text-sm text-slate-400">يمكن تحقيق الاستدامة عبر إعادة تدوير "خردة الصلب" (Steel Scrap)، حيث استخدمت الأسواق الرئيسية 469 مليون طن في 2022.</p>
+                <p className="text-sm text-slate-400">يمكن تحقيق الاستدامة عبر إعادة تدوير &quot;خردة الصلب&quot; (Steel Scrap)، حيث استخدمت الأسواق الرئيسية 469 مليون طن في 2022.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Droplets className="text-slate-400 mb-3" size={24} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Metals', 'Steel', 'Mining', 'Recycling', 'Sustainability', 'Critical Minerals'],
 };
 
-const MetalsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const MetalsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default MetalsDashboard;

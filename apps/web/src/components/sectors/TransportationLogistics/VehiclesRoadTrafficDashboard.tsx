@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Car, Globe, BarChart3, TrendingUp, ShieldCheck, Zap, Battery, Cpu } from 'lucide-react';
+import { Car, Globe, TrendingUp, ShieldCheck, Zap, Battery, Cpu } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المركبات وحركة المرور',
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            يمهد الذكاء الاصطناعي الطريق لجيل جديد من "المركبات المتصلة". تزيد استثمارات البحث والتطوير (R&D) بشكل مطرد لتعزيز ميزات السلامة المتقدمة وتحقيق استقلال كامل للقيادة في ظروف الطريق المعقدة.
+            يمهد الذكاء الاصطناعي الطريق لجيل جديد من &quot;المركبات المتصلة&quot;. تزيد استثمارات البحث والتطوير (R&D) بشكل مطرد لتعزيز ميزات السلامة المتقدمة وتحقيق استقلال كامل للقيادة في ظروف الطريق المعقدة.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Automotive', 'Electric Vehicles', 'Tesla', 'Toyota', 'Autonomous Driving', 'SUVs', 'AI'],
 };
 
-const VehiclesRoadTrafficDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const VehiclesRoadTrafficDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default VehiclesRoadTrafficDashboard;

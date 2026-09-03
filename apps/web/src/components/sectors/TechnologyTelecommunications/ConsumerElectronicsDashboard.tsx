@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Consumer Electronics', 'Smartphones', 'Wearables', 'Apple', 'Samsung', 'Recycling', 'XR'],
 };
 
-const ConsumerElectronicsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ConsumerElectronicsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ConsumerElectronicsDashboard;

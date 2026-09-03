@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Pill, Heart, Sparkles, Globe, BarChart3, TrendingUp, ShoppingBag, Stethoscope } from 'lucide-react';
+import { Pill, Heart, Sparkles, Globe, BarChart3, TrendingUp, Stethoscope } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تجارة الصحة والنظافة الشخصية',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Health Retail', 'Pharmacy', 'Hygiene', 'Cosmetics', 'OTC Drugs', 'Walgreens', 'CVS'],
 };
 
-const HealthHygieneDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HealthHygieneDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HealthHygieneDashboard;

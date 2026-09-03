@@ -47,14 +47,14 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            يواجه قطاع الإقامة تحولاً عميقاً مدفوعاً بالابتكار الرقمي وتغير تفضيلات المسافرين. بعد تجاوز أزمة الجائحة، برزت معايير جديدة تركز على "Staycations" (السياحة الداخلية) والمعايير الصحية الصارمة، مع نمو هائل في الاعتماد على التكنولوجيا لإنهاء إجراءات الوصول والخدمات الذكية.
+            يواجه قطاع الإقامة تحولاً عميقاً مدفوعاً بالابتكار الرقمي وتغير تفضيلات المسافرين. بعد تجاوز أزمة الجائحة، برزت معايير جديدة تركز على &quot;Staycations&quot; (السياحة الداخلية) والمعايير الصحية الصارمة، مع نمو هائل في الاعتماد على التكنولوجيا لإنهاء إجراءات الوصول والخدمات الذكية.
           </p>
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Smartphone className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
                 <p className="font-bold text-blue-900 leading-tight">الرقمنة المتسارعة</p>
                 <p className="text-sm text-blue-700/80 mt-2">
-                  أصبح المسافرون يفضلون الخدمات "اللاتلامسية" عبر التطبيقات، من حجز الغرف إلى التحكم في الإضاءة ودرجة الحرارة عبر الهواتف الذكية.
+                  أصبح المسافرون يفضلون الخدمات &quot;اللاتلامسية&quot; عبر التطبيقات، من حجز الغرف إلى التحكم في الإضاءة ودرجة الحرارة عبر الهواتف الذكية.
                 </p>
              </div>
           </div>
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            أصبحت الاستدامة ضرورة وليست خياراً؛ حيث يفضل المسافرون العلامات التي تعمل بمسؤولية لتقليل انبعاثات الكربون وهدر الموارد. تسعى الفنادق حالياً للحصول على شهادات "الأبنية الخضراء" وتقليل استخدام المواد البلاستيكية لمرة واحدة.
+            أصبحت الاستدامة ضرورة وليست خياراً؛ حيث يفضل المسافرون العلامات التي تعمل بمسؤولية لتقليل انبعاثات الكربون وهدر الموارد. تسعى الفنادق حالياً للحصول على شهادات &quot;الأبنية الخضراء&quot; وتقليل استخدام المواد البلاستيكية لمرة واحدة.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -104,7 +104,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <TrendingUp className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">الأصالة الثقافية</p>
-                <p className="text-sm text-slate-400">يتزايد الطلب على التجارب التي تحترم التراث المحلي والمجتمعات المستضيفة لتجنب آثار "السياحة المفرطة".</p>
+                <p className="text-sm text-slate-400">يتزايد الطلب على التجارب التي تحترم التراث المحلي والمجتمعات المستضيفة لتجنب آثار &quot;السياحة المفرطة&quot;.</p>
              </div>
           </div>
         </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Accommodation', 'Hotels', 'Airbnb', 'Marriott', 'Sustainability', 'Hospitality', 'Digitalization'],
 };
 
-const AccommodationDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AccommodationDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default AccommodationDashboard;

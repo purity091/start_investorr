@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { Clock, Mail, MapPin, MessageCircle, Send, ShieldCheck } from 'lucide-react';
 import FAQ from './FAQ';
-import { Badge } from '@/components/ui/Badge';
+import '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';

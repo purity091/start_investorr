@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Trophy, Gamepad2, Dog, Globe, BarChart3, TrendingUp, Armchair, ShoppingBag } from 'lucide-react';
+import { Trophy, Gamepad2, Dog, Globe, BarChart3, TrendingUp } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الرياضة، الترفيه والحيوانات الأليفة',
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            يشمل "متجر الهوايات" متاجر الآلات الموسيقية، أدوات الصيد، نماذج الطائرات، والقطع المجمّعة. يلبي هذا القطاع الاحتياجات الترفيهية العميقة للهواة، مع مبيعات شهرية قوية تسجل دائماً في أمريكا وكندا.
+            يشمل &quot;متجر الهوايات&quot; متاجر الآلات الموسيقية، أدوات الصيد، نماذج الطائرات، والقطع المجمّعة. يلبي هذا القطاع الاحتياجات الترفيهية العميقة للهواة، مع مبيعات شهرية قوية تسجل دائماً في أمريكا وكندا.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Sports Retail', 'Leisure', 'Pet Care', 'Nike', 'Hobby Stores', 'Fitness Equipment'],
 };
 
-const SportsLeisureRetailDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SportsLeisureRetailDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default SportsLeisureRetailDashboard;

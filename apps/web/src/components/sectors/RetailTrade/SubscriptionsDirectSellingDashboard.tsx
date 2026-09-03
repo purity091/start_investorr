@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { RefreshCw, UserCheck, Zap, Globe, BarChart3, TrendingUp, Box, ShoppingCart } from 'lucide-react';
+import { RefreshCw, UserCheck, Zap, Globe, BarChart3, TrendingUp, Box } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الاشتراكات والبيع المباشر',
@@ -99,7 +99,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Box className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">صناديق المفاجآت (Loot Boxes)</p>
-                <p className="text-sm text-slate-400">تنمو اشتراكات "صناديق الهوايات" في اليابان وأمريكا كطريقة مفضلة لاكتشاف المنتجات الجديدة دورياً.</p>
+                <p className="text-sm text-slate-400">تنمو اشتراكات &quot;صناديق الهوايات&quot; في اليابان وأمريكا كطريقة مفضلة لاكتشاف المنتجات الجديدة دورياً.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <TrendingUp className="text-blue-400 mb-3" size={24} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Subscriptions', 'Direct Selling', 'Amway', 'HelloFresh', 'Subscription Box', 'MLM'],
 };
 
-const SubscriptionsDirectSellingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SubscriptionsDirectSellingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default SubscriptionsDirectSellingDashboard;

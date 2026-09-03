@@ -32,7 +32,7 @@ export const ExecutionResults = () => {
         />
         <CardBody>
           <div style={{ marginBottom: "20px" }}>
-             أنت لست في مرحلة "إطلاق مشروع" تقليدي، بل في مرحلة "اختبار صلاحية الفكرة" (Validation).
+             أنت لست في مرحلة &quot;إطلاق مشروع&quot; تقليدي، بل في مرحلة &quot;اختبار صلاحية الفكرة&quot; (Validation).
           </div>
           <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: "12px", marginBottom: "20px" }}>
              <StartBadge icon={<CoinsSmall />} label="رأس مال محدد" />
@@ -107,7 +107,7 @@ export const ExecutionResults = () => {
 
           <div style={{ textAlign: "center", padding: "16px", background: "#f8fafc", borderRadius: "12px", border: `2px dashed ${TOKENS.colors.border}` }}>
              <div style={{ fontSize: "13px", fontWeight: 800, color: TOKENS.colors.text.muted }}>الهدف النهائي من الـ 48 ساعة:</div>
-             <div style={{ fontSize: "18px", fontWeight: 900, color: TOKENS.colors.primary }}>تحويل "التوقعات" ⟵ "أرقام واقعية"</div>
+             <div style={{ fontSize: "18px", fontWeight: 900, color: TOKENS.colors.primary }}>تحويل &quot;التوقعات&quot; ⟵ &quot;أرقام واقعية&quot;</div>
           </div>
         </CardBody>
       </BaseCard>
@@ -245,7 +245,7 @@ export const ExecutionResults = () => {
 
           <div style={{ padding: "20px", background: "linear-gradient(135deg, #0f172a, #1e293b)", borderRadius: "20px", color: "#fff", textAlign: "center" }}>
              <div style={{ fontSize: "13px", opacity: 0.7, fontWeight: 700, marginBottom: "8px" }}>الخلاصة الذكية</div>
-             <div style={{ fontSize: "16px", fontWeight: 900, marginBottom: "12px" }}>أنت لا تبني "مطعم"، أنت تبني "آلة اختبار سوق".</div>
+             <div style={{ fontSize: "16px", fontWeight: 900, marginBottom: "12px" }}>أنت لا تبني &quot;مطعم&quot;، أنت تبني &quot;آلة اختبار سوق&quot;.</div>
              <div style={{ fontSize: "14px", fontWeight: 600 }}>إذا نجحت → توسع بقوة. إذا فشلت → عدل واتخذ قراراً ذكياً بتغيير الاتجاه.</div>
           </div>
         </CardBody>
@@ -257,7 +257,7 @@ export const ExecutionResults = () => {
 
 // --- HELPER COMPONENTS ---
 
-const StartBadge = ({ icon, label }: any) => (
+const StartBadge = ({ icon, label }: { icon: React.ReactNode; label: string }) => (
   <div style={{ padding: "10px", background: "#f8fafc", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "12px", display: "flex", alignItems: "center", gap: 8, fontSize: "12px", fontWeight: 800, color: TOKENS.colors.text.title }}>
      {icon}
      {label}
@@ -268,7 +268,7 @@ const CoinsSmall = () => (
   <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round"><circle cx="8" cy="8" r="6"/><path d="M18.09 10.37A6 6 0 1 1 10.34 18.1"/><path d="M7 6h1v4"/><path d="m16.71 13.88.7.71-2.82 2.82"/></svg>
 );
 
-const CompareCard = ({ title, risk, cost, isBad }: any) => (
+const CompareCard = ({ title, risk, cost, isBad }: { title: string; risk: string; cost: string; isBad: boolean }) => (
   <div style={{ padding: "16px", borderRadius: "16px", background: isBad ? "#fff1f2" : "#f0fdf4", border: `1px solid ${isBad ? "rgba(225,29,72,0.1)" : "rgba(16,185,129,0.1)"}` }}>
      <div style={{ fontSize: "14px", fontWeight: 900, marginBottom: "8px", color: isBad ? TOKENS.colors.danger : TOKENS.colors.secondary }}>{title}</div>
      <div style={{ fontSize: "12px", fontWeight: 700, opacity: 0.8 }}>{risk}</div>
@@ -276,21 +276,21 @@ const CompareCard = ({ title, risk, cost, isBad }: any) => (
   </div>
 );
 
-const CheckItem = ({ text }: any) => (
+const CheckItem = ({ text }: { text: string }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "14px", fontWeight: 600 }}>
      <CheckCircle2 size={16} color={TOKENS.colors.secondary} />
      {text}
   </div>
 );
 
-const ActionBox = ({ title, desc }: any) => (
+const ActionBox = ({ title, desc }: { title: string; desc: string }) => (
   <div style={{ padding: "12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "12px", textAlign: "center" }}>
      <div style={{ fontSize: "13px", fontWeight: 800, color: TOKENS.colors.text.title, marginBottom: "2px" }}>{title}</div>
      <div style={{ fontSize: "10px", color: TOKENS.colors.text.muted, fontWeight: 600 }}>{desc}</div>
   </div>
 );
 
-const SetupItem = ({ icon, title, desc }: any) => (
+const SetupItem = ({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) => (
   <div style={{ padding: "16px", background: "#f8fafc", borderRadius: "16px", border: `1px solid ${TOKENS.colors.border}`, textAlign: "center" }}>
      <div style={{ color: TOKENS.colors.primary, marginBottom: "8px", display: "flex", justifyContent: "center" }}>{icon}</div>
      <div style={{ fontSize: "13.5px", fontWeight: 800, color: TOKENS.colors.text.title, marginBottom: "4px" }}>{title}</div>
@@ -298,7 +298,7 @@ const SetupItem = ({ icon, title, desc }: any) => (
   </div>
 );
 
-const AlertBox = ({ type, title, text }: any) => {
+const AlertBox = ({ type, title, text }: { type: string; title: string; text: string }) => {
   const isWarning = type === "warning";
   const bg = isWarning ? "#fffbeb" : "#eff6ff";
   const color = isWarning ? "#92400e" : "#1e40af";
@@ -310,7 +310,7 @@ const AlertBox = ({ type, title, text }: any) => {
   );
 };
 
-const StepItem = ({ step, title }: any) => (
+const StepItem = ({ step, title }: { step: React.ReactNode; title: string }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
      <div style={{ fontSize: "11px", fontWeight: 900, color: TOKENS.colors.primary, background: TOKENS.colors.primaryGlow, width: "32px", height: "30px", borderRadius: "8px", display: "flex", alignItems: "center", justifyContent: "center" }}>
         {step}
@@ -319,14 +319,14 @@ const StepItem = ({ step, title }: any) => (
   </div>
 );
 
-const MonitorCard = ({ label, val }: any) => (
+const MonitorCard = ({ label, val }: { label: string; val: React.ReactNode }) => (
   <div style={{ padding: "12px", background: "#f8fafc", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "12px", textAlign: "center" }}>
      <div style={{ fontSize: "11px", fontWeight: 800, color: TOKENS.colors.text.muted, marginBottom: "2px" }}>{label}</div>
      <div style={{ fontSize: "12px", fontWeight: 900 }}>{val}</div>
   </div>
 );
 
-const MetricCircle = ({ label, value, icon }: any) => (
+const MetricCircle = ({ label, value, icon }: { label: string; value: React.ReactNode; icon: React.ReactNode }) => (
   <div style={{ textAlign: "center" }}>
      <div style={{ width: "64px", height: "64px", borderRadius: "50%", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, margin: "0 auto 12px", display: "flex", alignItems: "center", justifyContent: "center", color: TOKENS.colors.primary, boxShadow: TOKENS.shadows.soft }}>
         {icon}
@@ -336,14 +336,14 @@ const MetricCircle = ({ label, value, icon }: any) => (
   </div>
 );
 
-const IterationBox = ({ icon, title }: any) => (
+const IterationBox = ({ icon, title }: { icon: React.ReactNode; title: string }) => (
   <div style={{ flex: 1, padding: "16px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "16px", textAlign: "center", display: "flex", flexDirection: "column", alignItems: "center", gap: 8 }}>
      <div style={{ color: TOKENS.colors.primary }}>{icon}</div>
      <div style={{ fontSize: "14px", fontWeight: 800 }}>{title}</div>
   </div>
 );
 
-const DecisionPath = ({ title, icon, items }: any) => (
+const DecisionPath = ({ title, icon, items }: { title: string; icon: React.ReactNode; items: string[] }) => (
   <div style={{ padding: "16px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "20px" }}>
      <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: "16px" }}>
         {icon}

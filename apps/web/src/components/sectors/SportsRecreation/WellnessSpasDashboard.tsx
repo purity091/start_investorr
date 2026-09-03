@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Wellness', 'Spas', 'Corporate Wellness', 'Massage', 'Healthy Life', 'Mental Health'],
 };
 
-const WellnessSpasDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const WellnessSpasDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default WellnessSpasDashboard;

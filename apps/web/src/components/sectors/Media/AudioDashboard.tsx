@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Mic2, Music, Radio, Podcast, Headphones, BarChart3, TrendingUp, Users, DollarSign, Globe } from 'lucide-react';
+import { Mic2, Music, Podcast, Headphones, BarChart3, TrendingUp, Users, DollarSign, Globe } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الصوتيات والموسيقى',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Audio Industry', 'Spotify', 'Music Streaming', 'Podcasts', 'Live Concerts'],
 };
 
-const AudioDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AudioDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default AudioDashboard;

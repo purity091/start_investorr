@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Dice5, Smartphone, Globe, BarChart3, TrendingUp, ShieldCheck, Zap, DollarSign } from 'lucide-react';
+import { Dice5, Smartphone, Globe, BarChart3, ShieldCheck, Zap, DollarSign } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المقامرة والألعاب',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Gambling', 'Sports Betting', 'Casinos', 'Online Gaming', 'Betting Law', 'Crypto Gambling'],
 };
 
-const GamblingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const GamblingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default GamblingDashboard;

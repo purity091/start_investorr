@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Globe, AlertTriangle, TrendingUp, Activity } from 'lucide-react';
+import { Globe } from 'lucide-react';
 import { COUNTRIES } from './constants';
 
 export const ScoreBadge = ({ label, score, colorClass }: { label: string, score: number, colorClass: string }) => {
@@ -27,7 +27,12 @@ export const getPainTag = (pain: number) => {
   return { label: 'متوسط', color: 'bg-amber-500 text-white', class: 'bg-amber-50 text-amber-600 border-amber-100', icon: 'Activity' };
 };
 
-export const CountryList = ({ countryIds }: { countryIds: any[] }) => {
+interface CountryRef {
+  name: string;
+  flag: string;
+}
+
+export const CountryList = ({ countryIds }: { countryIds: Array<string | CountryRef> }) => {
   if (!countryIds || countryIds.length === 0 || countryIds.includes('ALL')) {
      return <span className="text-[10px] font-black text-slate-400 flex items-center gap-1.5 bg-slate-50/50 px-3 py-1.5 rounded-lg border border-slate-100/50"><Globe size={13} className="text-slate-400" /> عالمي</span>;
   }

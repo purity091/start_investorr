@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Demographics', 'PopulationData', 'Analytics', 'BigData', 'EconomicForecasting', 'UrbanPlanning', 'AIAnalytics']
 };
 
-const PopulationAnalyticsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PopulationAnalyticsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default PopulationAnalyticsDashboard;

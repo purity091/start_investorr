@@ -51,7 +51,7 @@ export const ProgressDots: React.FC<StepWizardProps> = ({ steps, current, onStep
       {steps.map((s, i) => {
         const isCompleted = i < current;
         const isActive = i === current;
-        const IconComp = (Lucide as any)[s.icon] || Lucide.Circle;
+        const IconComp = (Lucide as unknown as Record<string, React.ElementType>)[s.icon] || Lucide.Circle;
 
         return (
           <React.Fragment key={s.id}>

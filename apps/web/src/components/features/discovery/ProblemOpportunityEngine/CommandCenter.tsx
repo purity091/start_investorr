@@ -2,6 +2,7 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Search, Globe, Target, ArrowLeft, X } from 'lucide-react';
+import type { Problem } from './types';
 
 interface CommandCenterProps {
   isCommandOpen: boolean;
@@ -9,8 +10,8 @@ interface CommandCenterProps {
   cmdQuery: string;
   setCmdQuery: (q: string) => void;
   commandInputRef: React.RefObject<HTMLInputElement | null>;
-  cmdResults: any[];
-  goToOpportunity: (prob: any, fromView: string) => void;
+  cmdResults: Problem[];
+  goToOpportunity: (prob: Problem, fromView: string) => void;
 }
 
 export const CommandCenter: React.FC<CommandCenterProps> = ({
@@ -90,7 +91,7 @@ export const CommandCenter: React.FC<CommandCenterProps> = ({
                     <div className="w-16 h-16 bg-rose-50 rounded-full flex items-center justify-center mx-auto text-rose-300">
                        <Target size={32} />
                     </div>
-                    <p className="text-sm font-black text-slate-600">عذراً، لم نجد نتائج تطابق "{cmdQuery}"</p>
+                    <p className="text-sm font-black text-slate-600">عذراً، لم نجد نتائج تطابق &quot;{cmdQuery}&quot;</p>
                  </div>
                ) : (
                  <div className="p-4 space-y-2">

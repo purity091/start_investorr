@@ -1,31 +1,11 @@
 import React, { useState } from 'react';
-import {
-  Dialog,
-  DialogContent,
-  DialogHeader,
-  DialogTitle,
-  DialogDescription,
-  DialogFooter,
-} from '@/components/ui/dialog';
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Button } from '@/components/ui/Button';
 import { Textarea } from '@/components/ui/textarea';
 import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
-import {
-  Sparkles,
-  Copy,
-  Check,
-  ExternalLink,
-  ClipboardPaste,
-  Bot,
-  AlertCircle,
-  Lightbulb,
-  ShieldAlert,
-  Maximize2,
-  Minimize2,
-  X,
-} from 'lucide-react';
+import { Sparkles, Copy, Check, ClipboardPaste, AlertCircle, Maximize2, Minimize2, X } from 'lucide-react';
 
 export function ChatGPTLogo({ className = 'size-4' }: { className?: string }) {
   return (
@@ -462,4 +442,3 @@ ${serializedProjectContext}
     </div>
   );
 };
-

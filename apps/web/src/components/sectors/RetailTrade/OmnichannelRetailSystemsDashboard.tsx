@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { ShoppingBag, Globe, TrendingUp, Zap, Smartphone, Shield, Store } from 'lucide-react';
+import { ShoppingBag, Globe, TrendingUp, Zap, Smartphone, Store } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'أنظمة التجزئة متعددة القنوات (Omnichannel)',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Omnichannel', 'Retail', 'Ecommerce', 'CustomerExperience', 'DigitalRetail', 'UnifiedCommerce', 'AIinRetail']
 };
 
-const OmnichannelRetailSystemsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const OmnichannelRetailSystemsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default OmnichannelRetailSystemsDashboard;

@@ -78,7 +78,7 @@ const config: SectorDashboardProps = {
             </div>
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <TrendingUp className="text-blue-600 mb-2" size={20} />
-                <p className="font-black text-slate-900">سفر "الترفيه والعمل" (Bleisure)</p>
+                <p className="font-black text-slate-900">سفر &quot;الترفيه والعمل&quot; (Bleisure)</p>
                 <p className="text-xs text-slate-500 mt-1 leading-relaxed">توجه متنامي حيث يقوم مسافرو الأعمال بدمج أيام إضافية من السياحة الترفيهية مع رحلاتهم المهنية.</p>
             </div>
           </div>
@@ -104,7 +104,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Coffee className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">الاستدامة في سفر الأعمال</p>
-                <p className="text-sm text-slate-400">يتزايد الضغط على الشركات لتقليل بصمتها الكربونية عبر اختيار خيارات نقل وإقامة "خضراء" معتمدة.</p>
+                <p className="text-sm text-slate-400">يتزايد الضغط على الشركات لتقليل بصمتها الكربونية عبر اختيار خيارات نقل وإقامة &quot;خضراء&quot; معتمدة.</p>
              </div>
           </div>
         </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Business Travel', 'MICE', 'Meetings', 'Convention', 'Corporate Travel', 'Amex GBT', 'Bleisure'],
 };
 
-const BusinessTravelDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const BusinessTravelDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default BusinessTravelDashboard;

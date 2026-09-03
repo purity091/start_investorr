@@ -5,18 +5,19 @@ import { CompanyViewPage } from '@/components/company/CompanyViewPage';
 import { mapProjectToCompany } from '@/components/views/ProvenProjectsGallery';
 import { ProvenProjectsTable } from '@/components/features/business/ProvenProjectsTable';
 import { fetchPublicJson } from '@/lib/publicData';
+import type { PublicProject } from '@/types/publicProject';
 import { CheckCircle2, TrendingDown, Loader2, Layers } from 'lucide-react';
 
 interface SaaSIdeasGalleryProps {
   setSubTabLabel?: (label: string | null) => void;
-  initialProjects?: any[];
+  initialProjects?: PublicProject[];
 }
 
 export const SaaSIdeasGallery: React.FC<SaaSIdeasGalleryProps> = ({ setSubTabLabel, initialProjects }) => {
-  const [projectsList, setProjectsList] = useState<any[]>(initialProjects || []);
+  const [projectsList, setProjectsList] = useState<PublicProject[]>(initialProjects || []);
   const [isLoading, setIsLoading] = useState(!initialProjects);
-  const [selectedProject, setSelectedProject] = useState<any | null>(null);
-  const [selectedProjectSource, setSelectedProjectSource] = useState<'proven-projects' | 'failed-projects'>('proven-projects');
+  const [selectedProject, setSelectedProject] = useState<PublicProject | null>(null);
+  const [, setSelectedProjectSource] = useState<'proven-projects' | 'failed-projects'>('proven-projects');
 
   useEffect(() => {
     if (selectedProject) {
@@ -51,12 +52,12 @@ export const SaaSIdeasGallery: React.FC<SaaSIdeasGalleryProps> = ({ setSubTabLab
 
         if (!saasOnly) {
           const [provenListResult, failedListResult] = await Promise.allSettled([
-            fetchPublicJson<any[]>('/api/public-data/proven-projects'),
-            fetchPublicJson<any[]>('/api/public-data/failed-projects'),
+            fetchPublicJson<PublicProject[]>('/api/public-data/proven-projects'),
+            fetchPublicJson<PublicProject[]>('/api/public-data/failed-projects'),
           ]);
 
-          let provenList: any[] = [];
-          let failedList: any[] = [];
+          let provenList: PublicProject[] = [];
+          let failedList: PublicProject[] = [];
 
           if (provenListResult.status === 'fulfilled') {
             provenList = provenListResult.value.map((item) => ({ ...item, sourceStatus: 'proven' }));
@@ -92,7 +93,7 @@ export const SaaSIdeasGallery: React.FC<SaaSIdeasGalleryProps> = ({ setSubTabLab
         if (projectId) {
           const matchedItem = saasOnly.find((p) => (p.slug || p.id) === projectId);
           const folder = matchedItem?.sourceStatus === 'failed' ? 'failed-projects' : 'proven-projects';
-          const projectDetails = await fetchPublicJson<any>(`/data/${folder}/${projectId}.json`);
+          const projectDetails = await fetchPublicJson<PublicProject>(`/data/${folder}/${projectId}.json`);
           setSelectedProject(projectDetails);
           setSelectedProjectSource(folder);
         }
@@ -109,7 +110,7 @@ export const SaaSIdeasGallery: React.FC<SaaSIdeasGalleryProps> = ({ setSubTabLab
   const provenCount = useMemo(() => projectsList.filter((p) => p.sourceStatus === 'proven').length, [projectsList]);
   const failedCount = useMemo(() => projectsList.filter((p) => p.sourceStatus === 'failed').length, [projectsList]);
 
-  const handleProjectSelect = async (project: any | null) => {
+  const handleProjectSelect = async (project: PublicProject | null) => {
     if (!project) {
       setSelectedProject(null);
       const url = new URL(window.location.href);
@@ -121,7 +122,7 @@ export const SaaSIdeasGallery: React.FC<SaaSIdeasGalleryProps> = ({ setSubTabLab
     try {
       const projectId = project.slug || project.id;
       const folder = project.sourceStatus === 'failed' ? 'failed-projects' : 'proven-projects';
-      const fullProject = await fetchPublicJson<any>(`/data/${folder}/${projectId}.json`);
+      const fullProject = await fetchPublicJson<PublicProject>(`/data/${folder}/${projectId}.json`);
       setSelectedProject(fullProject);
       setSelectedProjectSource(folder);
 

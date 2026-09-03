@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['Paid Content', 'Streaming', 'Netflix', 'Spotify', 'Digital Media', 'Subscriptions', 'VOD'],
 };
 
-const PaidContentDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PaidContentDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PaidContentDashboard;

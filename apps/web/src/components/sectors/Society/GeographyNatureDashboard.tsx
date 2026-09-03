@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Mountain, Waves, TreePine, Map, BarChart3, TrendingUp, Globe, AlertCircle } from 'lucide-react';
+import { Mountain, Waves, TreePine, Map, TrendingUp, Globe, AlertCircle } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الجغرافيا والطبيعة',
@@ -99,7 +99,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Globe className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">المدن العملاقة (Megacities)</p>
-                <p className="text-sm text-slate-400">تنمو المدن في منطقة آسيا والمحيط الهادئ لتصبح "ميغالوبوليس" تضم أكثر من 80 مليون نسمة، مما يضغط على الموارد الطبيعية.</p>
+                <p className="text-sm text-slate-400">تنمو المدن في منطقة آسيا والمحيط الهادئ لتصبح &quot;ميغالوبوليس&quot; تضم أكثر من 80 مليون نسمة، مما يضغط على الموارد الطبيعية.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <TrendingUp className="text-blue-400 mb-3" size={24} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Geography', 'Nature', 'Environment', 'Climate Change', 'Wildlife', 'Biodiversity'],
 };
 
-const GeographyNatureDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const GeographyNatureDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default GeographyNatureDashboard;

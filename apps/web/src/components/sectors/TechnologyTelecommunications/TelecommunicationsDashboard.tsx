@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Radio, Signal, Wifi, BarChart3, TrendingUp, Globe, Smartphone, Network } from 'lucide-react';
+import { Radio, Signal, Wifi, BarChart3, Globe, Smartphone, Network } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الاتصالات',
@@ -103,7 +103,7 @@ const config: SectorDashboardProps = {
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Signal className="text-blue-400 mb-3" size={24} />
-                <p className="font-bold text-white mb-2">مساهمة "بيج تك"</p>
+                <p className="font-bold text-white mb-2">مساهمة &quot;بيج تك&quot;</p>
                 <p className="text-sm text-slate-400">هناك نقاشات عالمية لمطالبة شركات التكنولوجيا الكبرى بالمساهمة في تكاليف الشبكات نظراً لاستهلاكها العالي للبيانات.</p>
              </div>
           </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Telecommunications', '5G', '6G', 'Mobile Data', 'T-Mobile', 'Broadband', 'Network Infrastructure'],
 };
 
-const TelecommunicationsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const TelecommunicationsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default TelecommunicationsDashboard;

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Factory, Globe, TrendingUp, Zap, Box, Shield, FastForward } from 'lucide-react';
+import { Factory, Globe, TrendingUp, Zap, Box, FastForward } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'البناء المعياري والمسبق الصنع',
@@ -100,5 +100,5 @@ const config: SectorDashboardProps = {
   tags: ['ModularConstruction', 'Prefabrication', 'ConstructionTech', 'IndustrialConstruction', 'Housing', 'SmartBuilding', 'Innovation']
 };
 
-const ModularPrefabConstructionDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ModularPrefabConstructionDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default ModularPrefabConstructionDashboard;

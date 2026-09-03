@@ -74,7 +74,7 @@ const config: SectorDashboardProps = {
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <BarChart3 className="text-blue-600 mb-2" size={20} />
                 <p className="font-black text-slate-900">دوريات كرة القدم الأوربية</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">تحقق الدوريات "الخمسة الكبرى" في أوروبا إيرادات بمليارات اليورو سنوياً، مع هيمنة الدوري الإنجليزي.</p>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">تحقق الدوريات &quot;الخمسة الكبرى&quot; في أوروبا إيرادات بمليارات اليورو سنوياً، مع هيمنة الدوري الإنجليزي.</p>
             </div>
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <Users className="text-blue-600 mb-2" size={20} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Professional Sports', 'NFL', 'Premier League', 'Broadcasting Rights', 'Sponsorship', 'Athlete Earning'],
 };
 
-const ProfessionalSportsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ProfessionalSportsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ProfessionalSportsDashboard;

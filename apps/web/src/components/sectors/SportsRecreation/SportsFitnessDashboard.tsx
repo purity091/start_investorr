@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Activity, Watch, Smartphone, BarChart3, TrendingUp, Globe, ShoppingBag, Heart } from 'lucide-react';
+import { Activity, Watch, Smartphone, BarChart3, Globe, ShoppingBag, Heart } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الرياضة واللياقة البدنية',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Sports', 'Fitness', 'Gym', 'Wearables', 'Smartwatch', 'Nike', 'Fitness Apps'],
 };
 
-const SportsFitnessDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SportsFitnessDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default SportsFitnessDashboard;

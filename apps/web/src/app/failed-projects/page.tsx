@@ -2,6 +2,7 @@ import { PublicLayout } from "@/components/layout/PublicLayout";
 import { FailedProjectsGallery } from "@/components/views/FailedProjectsGallery";
 import { readPublicJson } from "@/lib/public-data-cache";
 import { createMetadata } from "@/lib/seo";
+import type { PublicProject } from "@/types/publicProject";
 
 export const revalidate = 3600;
 
@@ -14,7 +15,7 @@ export const metadata = createMetadata({
 });
 
 export default async function FailedProjectsPage() {
-  const projects = await readPublicJson<any[]>("failed-projects/index.json");
+  const projects = await readPublicJson<PublicProject[]>("failed-projects/index.json");
 
   return (
     <PublicLayout>

@@ -30,7 +30,7 @@ export const DecisionMemoCard = () => {
                 </div>
 
                 <h2 style={{ fontSize: "28px", fontWeight: 900, marginBottom: 16, color: TOKENS.colors.text.title, lineHeight: 1.2 }}>
-                  "توسع حذر بنموذج (Cloud Kitchen) لتفادي أزمة السيولة"
+                  &quot;توسع حذر بنموذج (Cloud Kitchen) لتفادي أزمة السيولة&quot;
                 </h2>
                 
                 <p style={{ marginBottom: 24 }}>
@@ -45,7 +45,7 @@ export const DecisionMemoCard = () => {
                   boxShadow: "0 4px 6px -1px rgba(225,29,72,0.02)"
                 }}>
                    <p style={{ fontSize: TOKENS.typography.label.size, fontWeight: 900, color: TOKENS.colors.danger, marginBottom: 8, textTransform: "uppercase", letterSpacing: "0.05em" }}>الشرط الجوهري للنجاح (Critical Condition)</p>
-                   <p style={{ fontSize: "15px", fontWeight: 700, color: "#9f1239", lineHeight: 1.6 }}>"ابدأ بنموذج التجهيز والتوصيل فقط، وقم بتقليل التكاليف الثابتة (الإيجار والديكور) بنسبة 40% قبل الشهر الثالث."</p>
+                   <p style={{ fontSize: "15px", fontWeight: 700, color: "#9f1239", lineHeight: 1.6 }}>&quot;ابدأ بنموذج التجهيز والتوصيل فقط، وقم بتقليل التكاليف الثابتة (الإيجار والديكور) بنسبة 40% قبل الشهر الثالث.&quot;</p>
                 </div>
              </div>
 

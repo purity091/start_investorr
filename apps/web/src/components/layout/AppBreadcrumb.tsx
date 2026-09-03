@@ -8,7 +8,7 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../ui/breadcrumb';
-import { getTabPath } from '../../utils/routes';
+import '../../utils/routes';
 import { DISCOVERY_DATA } from '../features/discovery/DiscoveryCenter';
 
 const SECTOR_BREADCRUMB_MAP: Record<string, { label: string; groupTitle: string }> = {};

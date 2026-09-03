@@ -64,7 +64,7 @@ export const ExecutionPathCard = () => {
                 }}>
                    <Lightbulb size={16} color={TOKENS.colors.warning} />
                    <p style={{ fontSize: "13px", color: TOKENS.colors.text.muted, fontWeight: 600 }}>
-                      <span style={{ color: TOKENS.colors.text.title }}>نصيحة التنفيذ:</span> "ابدأ بالتعاقد مع (The Kitchen-Co) أو منصات مشابهة في الرياض لتقليل عمولة التأسيس."
+                      <span style={{ color: TOKENS.colors.text.title }}>نصيحة التنفيذ:</span> &quot;ابدأ بالتعاقد مع (The Kitchen-Co) أو منصات مشابهة في الرياض لتقليل عمولة التأسيس.&quot;
                    </p>
                 </div>
              </div>

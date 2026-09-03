@@ -6,8 +6,8 @@ import { SprintTask } from '../types';
 interface HackathonTaskItemProps {
   task: SprintTask;
   isDone: boolean;
-  answer: any;
-  onUpdate: (val: any) => void;
+  answer: unknown;
+  onUpdate: (val: unknown) => void;
   onCompleteDossier?: () => void;
   canCompleteDossier?: boolean;
 }
@@ -66,8 +66,8 @@ export const HackathonTaskItem: React.FC<HackathonTaskItemProps> = ({ task, isDo
                 <textarea
                   className="h-44 w-full resize-none rounded-3xl border-2 border-slate-100 bg-slate-50/50 p-6 pt-12 text-base font-bold text-slate-900 transition-all focus:bg-white focus:border-indigo-500 focus:outline-none focus:shadow-2xl focus:shadow-indigo-100/50 sm:p-8 sm:pt-12"
                   placeholder="وثق تحليلك هنا..."
-                  value={answer?.[label] || ''}
-                  onChange={(e) => onUpdate({ ...answer, [label]: e.target.value })}
+                  value={typeof answer === 'object' && answer !== null && label in answer ? String((answer as Record<string, unknown>)[label] || '') : ''}
+                  onChange={(e) => onUpdate({ ...(typeof answer === 'object' && answer !== null ? answer : {}), [label]: e.target.value })}
                 />
               </div>
             ))}
@@ -77,7 +77,7 @@ export const HackathonTaskItem: React.FC<HackathonTaskItemProps> = ({ task, isDo
             <textarea
               className="min-h-[200px] w-full rounded-3xl border-2 border-slate-100 bg-slate-50/50 p-6 text-base font-bold leading-relaxed text-slate-900 transition-all placeholder:text-slate-300 focus:bg-white focus:border-indigo-500 focus:outline-none focus:shadow-2xl focus:shadow-indigo-100/50 sm:min-h-[250px] sm:p-8"
               placeholder={task.placeholder}
-              value={answer || ''}
+              value={typeof answer === 'string' ? answer : ''}
               onChange={(e) => onUpdate(e.target.value)}
             />
             <div className="absolute left-6 bottom-6 opacity-0 group-focus-within/field:opacity-100 transition-opacity">

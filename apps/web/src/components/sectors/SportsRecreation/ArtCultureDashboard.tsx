@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Art', 'Culture', 'Museums', 'Auctions', 'NFTs', 'Broadway', 'Digital Art'],
 };
 
-const ArtCultureDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ArtCultureDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ArtCultureDashboard;

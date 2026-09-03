@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Plane, Globe, TrendingUp, Zap, Laptop, Shield, Map } from 'lucide-react';
+import { Plane, Globe, TrendingUp, Zap, Laptop, Map } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تكنولوجيا السفر (Travel Tech)',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['TravelTech', 'Tourism', 'OnlineBooking', 'Airlines', 'Hotels', 'DigitalTravel', 'SmartTravel']
 };
 
-const TravelTechnologyDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const TravelTechnologyDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default TravelTechnologyDashboard;

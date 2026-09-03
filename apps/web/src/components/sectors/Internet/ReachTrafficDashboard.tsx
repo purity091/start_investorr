@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Web Traffic', 'Reach', 'Mobile Traffic', 'Google Sites', 'Digital Engagement'],
 };
 
-const ReachTrafficDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ReachTrafficDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ReachTrafficDashboard;

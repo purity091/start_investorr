@@ -12,31 +12,11 @@ import {
 } from '@tanstack/react-table';
 import { cn } from '@/lib/utils';
 import { VENTURE_FIRMS, VentureFirm } from '@/data/startupFinancingFirms';
-import {
-  Building2,
-  Search,
-  ExternalLink,
-  Filter,
-  RotateCcw,
-  Sparkles,
-  Globe2,
-  TrendingUp,
-  Coins,
-  ChevronDown,
-  ChevronUp,
-  ChevronsUpDown,
-  Copy,
-  Check,
-  Share2,
-  Info,
-  ShieldCheck,
-  Landmark,
-  Zap,
-} from 'lucide-react';
+import { Search, ExternalLink, RotateCcw, Sparkles, Globe2, TrendingUp, Coins, ChevronDown, ChevronUp, ChevronsUpDown, Copy, Check } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Input } from '@/components/ui/Input';
-import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card, CardContent } from '@/components/ui/Card';
 import {
   Table,
   TableBody,
@@ -76,11 +56,13 @@ const STAGE_LABELS: Record<string, string> = {
   sme: 'المشاريع الصغيرة',
 };
 
+type FundingStage = VentureFirm['stages'][number];
+
 export function StartupFinancingView() {
   const [searchTerm, setSearchTerm] = useState('');
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
   const [selectedTypeCategory, setSelectedTypeCategory] = useState<string>('all');
-  const [selectedStage, setSelectedStage] = useState<string>('all');
+  const [selectedStage, setSelectedStage] = useState<FundingStage | 'all'>('all');
   const [sorting, setSorting] = useState<SortingState>([]);
   const [selectedFirm, setSelectedFirm] = useState<VentureFirm | null>(null);
   const [copiedId, setCopiedId] = useState<string | null>(null);
@@ -110,7 +92,7 @@ export function StartupFinancingView() {
 
       // Stage filter
       const matchesStage =
-        selectedStage === 'all' || firm.stages.includes(selectedStage as any);
+        selectedStage === 'all' || firm.stages.includes(selectedStage);
 
       return matchesSearch && matchesCountry && matchesType && matchesStage;
     });
@@ -398,7 +380,7 @@ export function StartupFinancingView() {
             <div>
               <select
                 value={selectedStage}
-                onChange={(e) => setSelectedStage(e.target.value)}
+                onChange={(e) => setSelectedStage(e.target.value as FundingStage | 'all')}
                 className="w-full h-8 sm:h-9 rounded-lg text-xs font-medium px-2.5 border-0 bg-muted/50 text-foreground focus:ring-2 focus:ring-primary focus:outline-none"
               >
                 <option value="all">كافة مراحل الاستثمار</option>

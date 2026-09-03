@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تسيطر شركات عملاقة على الأسطول العالمي للحاويات. تعد شركة "Maersk" الدنماركية أحد أكبر المشغلين بحصة تبلغ 16% من الأسطول العالمي، وهي تسعى مع شركائها لتحسين السيطرة على التكاليف وكفاءة السعة عبر تحالفات كبرى.
+            تسيطر شركات عملاقة على الأسطول العالمي للحاويات. تعد شركة &quot;Maersk&quot; الدنماركية أحد أكبر المشغلين بحصة تبلغ 16% من الأسطول العالمي، وهي تسعى مع شركائها لتحسين السيطرة على التكاليف وكفاءة السعة عبر تحالفات كبرى.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Water Transport', 'Shipping', 'Maersk', 'Container Port', 'IMO 2020', 'Seaborne Trade', 'Kuehne + Nagel'],
 };
 
-const WaterTransportDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const WaterTransportDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default WaterTransportDashboard;

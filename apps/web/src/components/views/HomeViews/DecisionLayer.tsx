@@ -1,11 +1,21 @@
 import React from 'react';
-import { Compass, Rocket, TrendingUp, ChevronLeft } from 'lucide-react';
+import { Compass, Rocket, TrendingUp, ChevronLeft, type LucideIcon } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════
    DECISION LAYER — "Strategic Navigation Hub"
    ═══════════════════════════════════════════════════════════════ */
 
-const DecisionCard = ({ icon: Icon, title, desc, action, color, step, onClick }: any) => (
+interface DecisionCardProps {
+  icon: LucideIcon;
+  title: string;
+  desc: string;
+  action: string;
+  color: string;
+  step: string;
+  onClick: () => void;
+}
+
+const DecisionCard = ({ icon: Icon, title, desc, action, color, step, onClick }: DecisionCardProps) => (
   <div 
     onClick={onClick}
     className="group relative cursor-pointer h-full hover:-translate-y-1.5 transition-all duration-300"
@@ -36,7 +46,7 @@ const DecisionCard = ({ icon: Icon, title, desc, action, color, step, onClick }:
   </div>
 );
 
-export const DecisionLayer = ({ setActiveTab }: any) => {
+export const DecisionLayer = ({ setActiveTab }: { setActiveTab: (tab: string) => void }) => {
   return (
     <section className="px-5 sm:px-10 lg:px-14 py-10 sm:py-14 bg-slate-50/30 border-b border-slate-100">
       <div className="max-w-7xl mx-auto">

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, memo, useMemo, useRef } from 'react';
 import { ComposableMap, Geographies, Geography, ZoomableGroup } from 'react-simple-maps';
 import { cn } from '@/lib/utils';
-import { MapPin, Users, Globe2, TrendingUp, Info, ZoomIn, ZoomOut, RotateCcw, Coins, Search, Award, BarChart3 } from 'lucide-react';
+import { MapPin, Users, Globe2, TrendingUp, Info, ZoomIn, ZoomOut, RotateCcw, Coins, Search, Award } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -111,11 +111,13 @@ export function ArabWorldMapsView() {
   
   // Dynamic Mouse Cursor Position for Floating Tooltip
   const [mousePos, setMousePos] = useState<{ x: number; y: number }>({ x: 0, y: 0 });
+  const [mapWidth, setMapWidth] = useState(0);
   const mapContainerRef = useRef<HTMLDivElement>(null);
 
   const handleMouseMove = (e: React.MouseEvent<HTMLDivElement>) => {
     if (!mapContainerRef.current) return;
     const rect = mapContainerRef.current.getBoundingClientRect();
+    setMapWidth(rect.width);
     setMousePos({
       x: e.clientX - rect.left,
       y: e.clientY - rect.top,
@@ -246,8 +248,8 @@ export function ArabWorldMapsView() {
             {hoveredCountry && (
               <div
                 style={{
-                  left: mapContainerRef.current 
-                    ? Math.min(Math.max(mousePos.x, 105), mapContainerRef.current.clientWidth - 105) 
+                  left: mapWidth
+                    ? Math.min(Math.max(mousePos.x, 105), mapWidth - 105)
                     : mousePos.x,
                   top: mousePos.y < 140 ? mousePos.y + 15 : mousePos.y - 15,
                   transform: mousePos.y < 140 ? 'translate(-50%, 0%)' : 'translate(-50%, -100%)',

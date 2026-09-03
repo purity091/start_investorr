@@ -5,8 +5,8 @@ import React, {
   useMemo,
   type FC,
 } from 'react';
-import { Rocket, ArrowRight, Layers } from 'lucide-react';
-import { SectorDashboardProps } from './types';
+import { Rocket, Layers } from 'lucide-react';
+import { BusinessOpportunity, SectorDashboardProps, SwotAnalysis } from './types';
 import { Button } from '../../../ui/Button';
 import { Badge } from '../../../ui/Badge';
 import { cn } from '../../../../lib/utils';
@@ -39,7 +39,6 @@ const SectorDashboardTemplate: FC<SectorDashboardProps> = ({
   industryInsights = [],
   tags = [],
   businessOpportunities: manualOpportunities = [],
-  onBack,
   onBuildPlan,
   parentCategory = 'استكشاف قطاعات السوق',
   sectorId,
@@ -48,9 +47,8 @@ const SectorDashboardTemplate: FC<SectorDashboardProps> = ({
   useAccentVars(accent, accentHex);
 
   const reportRef = useRef<HTMLDivElement>(null);
-  const [registryOpportunities, setRegistryOpportunities] = useState<any[]>([]);
-  const [registrySwot, setRegistrySwot] = useState<any | undefined>(undefined);
-  const [isDataLoading, setIsDataLoading] = useState(false);
+  const [registryOpportunities, setRegistryOpportunities] = useState<BusinessOpportunity[]>([]);
+  const [registrySwot, setRegistrySwot] = useState<SwotAnalysis | undefined>(undefined);
 
   const hasManualOpportunities = Boolean(manualOpportunities && manualOpportunities.length > 0);
   const hasManualSwot = Boolean(manualSwot);
@@ -59,21 +57,19 @@ const SectorDashboardTemplate: FC<SectorDashboardProps> = ({
     if (!sectorId) return;
 
     const fetchSectorData = async () => {
-      setIsDataLoading(true);
       try {
         if (!hasManualOpportunities) {
-          const oppData = await fetchPublicJson<any[]>(`/data/opportunities/${sectorId}.json`);
+          const oppData = await fetchPublicJson<BusinessOpportunity[]>(`/data/opportunities/${sectorId}.json`);
           setRegistryOpportunities(oppData);
         }
 
         if (!hasManualSwot) {
-          const swotData = await fetchPublicJson<any>(`/data/swot/${sectorId}.json`);
+          const swotData = await fetchPublicJson<SwotAnalysis>(`/data/swot/${sectorId}.json`);
           setRegistrySwot(swotData);
         }
       } catch (err) {
         console.error("Failed to fetch sector data", err);
       } finally {
-        setIsDataLoading(false);
       }
     };
 
@@ -190,7 +186,7 @@ const SectorDashboardTemplate: FC<SectorDashboardProps> = ({
 
         {/* Mobile Horizontal TOC Pills Bar */}
         <div className="lg:hidden sticky top-0 z-30 bg-background/95 backdrop-blur border-b border-border px-4 py-2 overflow-x-auto scrollbar-none flex gap-2">
-          {nav.map((item, idx) => (
+          {nav.map((item) => (
             <button
               key={item}
               onClick={() => handleNavClick(item)}

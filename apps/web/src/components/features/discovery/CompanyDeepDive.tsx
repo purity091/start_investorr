@@ -1,29 +1,6 @@
 
-import React, { useState, useEffect } from 'react';
-import { 
-  ArrowRight, 
-  ChevronRight, 
-  Zap, 
-  Target, 
-  Users, 
-  Globe, 
-  BarChart3, 
-  Shield, 
-  Rocket, 
-  Lightbulb,
-  CheckCircle2,
-  TrendingUp,
-  MessageSquare,
-  Share2,
-  Bookmark,
-  Award,
-  Sparkles,
-  ArrowLeft,
-  Download,
-  Info,
-  ExternalLink,
-  AlertCircle
-} from 'lucide-react';
+import React, { useState, useEffect, useMemo } from 'react';
+import { Zap, Target, BarChart3, Rocket, Lightbulb, CheckCircle2, Share2, Award, Sparkles, ArrowLeft, AlertCircle } from 'lucide-react';
 import { companyDeepDives, CompanyDeepDive as CompanyDeepDiveType } from '../../../data/companyDeepDives';
 
 interface CompanyDeepDiveProps {
@@ -32,18 +9,14 @@ interface CompanyDeepDiveProps {
 }
 
 export const CompanyDeepDive: React.FC<CompanyDeepDiveProps> = ({ companyId, onBack }) => {
-  const [company, setCompany] = useState<CompanyDeepDiveType | null>(null);
+  const company = useMemo<CompanyDeepDiveType | null>(
+    () => (companyId ? companyDeepDives.find(c => c.id === companyId) : companyDeepDives[0]) ?? null,
+    [companyId],
+  );
   const [activeSection, setActiveSection] = useState('problem');
   const [scrollProgress, setScrollProgress] = useState(0);
 
   useEffect(() => {
-    if (companyId) {
-      const found = companyDeepDives.find(c => c.id === companyId);
-      setCompany(found || companyDeepDives[0]);
-    } else {
-      setCompany(companyDeepDives[0]);
-    }
-
     const handleScroll = () => {
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
       const progress = (window.scrollY / totalHeight) * 100;
@@ -67,8 +40,6 @@ export const CompanyDeepDive: React.FC<CompanyDeepDiveProps> = ({ companyId, onB
   }, [companyId]);
 
   if (!company) return null;
-
-  const Icon = company.icon;
 
   const sections = [
     { id: 'problem', label: 'المشكلة', icon: Target },

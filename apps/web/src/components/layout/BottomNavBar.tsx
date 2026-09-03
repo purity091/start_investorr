@@ -29,7 +29,7 @@ import {
 
 interface BottomNavBarProps {
   activeTab?: string;
-  setActiveTab?: (tab: any) => void;
+  setActiveTab?: (tab: string) => void;
   onMenuClick?: () => void;
 }
 
@@ -90,7 +90,7 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({ activeTab, setActive
     if (setActiveTab) {
       setActiveTab(optionId);
     } else {
-      window.location.href = getTabPath(optionId);
+      window.location.assign(getTabPath(optionId));
     }
   };
 
@@ -349,4 +349,3 @@ export const BottomNavBar: React.FC<BottomNavBarProps> = ({ activeTab, setActive
     </>
   );
 };
-

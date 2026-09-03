@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Briefcase, BarChart3, Users, Globe, TrendingUp, ShieldCheck, Search, Building2 } from 'lucide-react';
+import { Briefcase, BarChart3, Users, Globe, TrendingUp, Search, Building2 } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'خدمات الأعمال والاستشارات',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Business Services', 'Consulting', 'Market Research', 'Outsourcing', 'B2B', 'Big Four'],
 };
 
-const BusinessServicesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const BusinessServicesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default BusinessServicesDashboard;

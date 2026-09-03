@@ -1,13 +1,5 @@
 import React from 'react';
-import { 
-  AlertCircle, 
-  ArrowLeft, 
-  ArrowRight, 
-  Zap, 
-  Radio, 
-  Network, 
-  Activity as PulseIcon 
-} from 'lucide-react';
+import { ArrowLeft, Zap, Radio } from 'lucide-react';
 import { MinimalistCard } from '../../features/discovery/ProblemOpportunityEngine/MinimalistCard';
 
 
@@ -16,7 +8,7 @@ import { MinimalistCard } from '../../features/discovery/ProblemOpportunityEngin
    ═══════════════════════════════════════════════════════════════ */
 
 /* Advanced Heatmap Bar */
-const HeatmapBar = ({ label, percentage, color, trend }: any) => (
+const HeatmapBar = ({ label, percentage, color, trend }: { label: string; percentage: number; color: string; trend: number }) => (
   <div className="group/bar space-y-2">
     <div className="flex items-center justify-between">
       <div className="flex items-center gap-2">
@@ -39,7 +31,7 @@ const HeatmapBar = ({ label, percentage, color, trend }: any) => (
   </div>
 );
 
-export const IntelligenceStream = ({ setActiveTab }: any) => {
+export const IntelligenceStream = ({ setActiveTab }: { setActiveTab: (tab: string) => void }) => {
   const streamItems = [
     {
       title: 'نقص حلول سلاسل التوريد المعتمدة على الـ Blockchain',
@@ -144,4 +136,3 @@ export const IntelligenceStream = ({ setActiveTab }: any) => {
     </section>
   );
 };
-

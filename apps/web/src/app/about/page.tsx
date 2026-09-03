@@ -19,7 +19,7 @@ export default function AboutPage() {
         
         <div className="prose prose-slate dark:prose-invert max-w-none prose-lg">
           <p className="text-xl text-muted-foreground leading-relaxed mb-12">
-            في "خطة"، نؤمن بأن كل فكرة عظيمة تستحق فرصة حقيقية للنجاح. لقد بنينا هذه المنصة لتكون الجيل الجديد من دراسات الجدوى، حيث تندمج خبرات الأعمال مع قوة الذكاء الاصطناعي لتقديم خطط تنفيذية واقعية، سريعة، وقابلة للاستثمار.
+            في &quot;خطة&quot;، نؤمن بأن كل فكرة عظيمة تستحق فرصة حقيقية للنجاح. لقد بنينا هذه المنصة لتكون الجيل الجديد من دراسات الجدوى، حيث تندمج خبرات الأعمال مع قوة الذكاء الاصطناعي لتقديم خطط تنفيذية واقعية، سريعة، وقابلة للاستثمار.
           </p>
 
           <div className="grid md:grid-cols-2 gap-8 mb-16 not-prose">

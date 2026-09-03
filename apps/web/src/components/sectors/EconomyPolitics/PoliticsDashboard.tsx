@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Landmark, Users, Shield, Globe, Award, TrendingUp, Scale } from 'lucide-react';
+import { Landmark, Users, Shield, Globe, Scale } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'السياسة والحكومة',
@@ -50,7 +50,7 @@ const config: SectorDashboardProps = {
             في العقود الأولى من القرن الحادي والعشرين، تم تعريف السياسة والحكومات في جميع أنحاء العالم وتحديها من خلال عدة تطورات رئيسية. أدى نمو الوصول إلى الإنترنت، وخاصة وسائل التواصل الاجتماعي، إلى خلق منتديات جديدة تماماً للمناقشة والمناظرة.
           </p>
           <p>
-            شهدت العديد من المجموعات والأيديولوجيات السياسية الراسخة تراجعاً في سلطتها، مع صعود "الغرباء السياسيين" على موجة من السخط تجاه النظام الحالي. بينما يسعى هؤلاء القادة الجدد غالباً إلى تغيير مسار العولمة، فمن المرجح أن تكون التهديدات القادمة عالمية بطبيعتها وتتطلب استجابة منسقة.
+            شهدت العديد من المجموعات والأيديولوجيات السياسية الراسخة تراجعاً في سلطتها، مع صعود &quot;الغرباء السياسيين&quot; على موجة من السخط تجاه النظام الحالي. بينما يسعى هؤلاء القادة الجدد غالباً إلى تغيير مسار العولمة، فمن المرجح أن تكون التهديدات القادمة عالمية بطبيعتها وتتطلب استجابة منسقة.
           </p>
         </div>
       ),
@@ -67,7 +67,7 @@ const config: SectorDashboardProps = {
           <div className="flex flex-col md:flex-row items-center gap-6 mt-6">
             <div className="flex-1 space-y-4">
               <p>
-                تبدو آفاق التعاون بين الحزبين ضئيلة في المستقبل القريب. قد تكون الانتخابات الرئاسية القادمة بمثابة "مباراة إعادة" لانتخابات عام 2020، حيث يبرز جو بايدن ودونالد ترامب كمرشحين محتملين.
+                تبدو آفاق التعاون بين الحزبين ضئيلة في المستقبل القريب. قد تكون الانتخابات الرئاسية القادمة بمثابة &quot;مباراة إعادة&quot; لانتخابات عام 2020، حيث يبرز جو بايدن ودونالد ترامب كمرشحين محتملين.
               </p>
             </div>
             <div className="p-6 bg-slate-50 rounded-2xl border border-slate-100 shrink-0 w-full md:w-64">
@@ -147,6 +147,6 @@ const config: SectorDashboardProps = {
   tags: ['Politics', 'Government', 'Elections', 'EU', 'NATO', 'Public Finance', 'Global Policy'],
 };
 
-const PoliticsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PoliticsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PoliticsDashboard;

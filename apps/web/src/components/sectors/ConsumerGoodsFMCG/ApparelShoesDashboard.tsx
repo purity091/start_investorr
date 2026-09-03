@@ -67,7 +67,7 @@ const config: SectorDashboardProps = {
                 يُقدر حجم سوق الملابس العالمي بحوالي <strong>1.5 تريليون دولار أمريكي</strong>، ومن المتوقع أن يستمر في النمو مدفوعاً بزيادة الطلب في الأسواق الآسيوية والاقتصاديات الناشئة.
               </p>
               <p>
-                تمثل الملابس النسائية الجزء الأكبر من هذا السوق، تليها ملابس الرجال ثم ملابس الأطفال. أما قطاع الأحذية، فيشهد نمواً انفجارياً في فئة "الأحذية الرياضية" (Sneakers) التي تحولت من مجرد أداة رياضية إلى أيقونة للموضة اليومية.
+                تمثل الملابس النسائية الجزء الأكبر من هذا السوق، تليها ملابس الرجال ثم ملابس الأطفال. أما قطاع الأحذية، فيشهد نمواً انفجارياً في فئة &quot;الأحذية الرياضية&quot; (Sneakers) التي تحولت من مجرد أداة رياضية إلى أيقونة للموضة اليومية.
               </p>
             </div>
             <div className="p-8 bg-rose-50 rounded-2xl border border-rose-100 flex flex-col items-center shrink-0 w-full md:w-64">
@@ -92,7 +92,7 @@ const config: SectorDashboardProps = {
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
               <p className="text-xl font-black text-rose-400">الملابس الرياضية</p>
-              <p className="text-sm text-slate-300 mt-2">قطاع "Athleisure" يدمج بين الراحة والأناقة وهو المحرك الأقوى لنمو مبيعات الشباب.</p>
+              <p className="text-sm text-slate-300 mt-2">قطاع &quot;Athleisure&quot; يدمج بين الراحة والأناقة وهو المحرك الأقوى لنمو مبيعات الشباب.</p>
             </div>
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
               <p className="text-xl font-black text-rose-400">التجارة الإلكترونية</p>
@@ -116,7 +116,7 @@ const config: SectorDashboardProps = {
             <div>
               <p className="font-bold text-rose-900">سوق إعادة البيع</p>
               <p className="text-slate-700 text-sm leading-relaxed">
-                شهدت "الموضة المستعملة" نمواً يفوق نمو التجزئة التقليدية بـ 11 ضعفاً، مما يعكس تحولاً في عادات الاستهلاك نحو "الاقتصاد الدائري".
+                شهدت &quot;الموضة المستعملة&quot; نمواً يفوق نمو التجزئة التقليدية بـ 11 ضعفاً، مما يعكس تحولاً في عادات الاستهلاك نحو &quot;الاقتصاد الدائري&quot;.
               </p>
             </div>
           </div>
@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['Fashion', 'Apparel', 'Shoes', 'Luxury', 'Retail', 'Fast Fashion', 'Sustainability'],
 };
 
-const ApparelShoesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ApparelShoesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ApparelShoesDashboard;

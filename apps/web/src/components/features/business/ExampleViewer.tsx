@@ -1,9 +1,9 @@
 import React, { useEffect } from 'react';
-import { ArrowRight, BarChart3, BriefcaseBusiness, CheckCircle2, Gauge, LayoutGrid, Lightbulb, LineChart, PieChart, Rocket, ShieldAlert, Target, Users, Zap } from 'lucide-react';
-import { Button } from '../../ui/Button';
+import { BarChart3, BriefcaseBusiness, CheckCircle2, Gauge, Lightbulb, LineChart, Rocket, ShieldAlert, Target, Users, Zap } from 'lucide-react';
+import '../../ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../../ui/Card';
 import { Badge } from '../../ui/Badge';
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../ui/table';
+import '../../ui/table';
 
 export type IntroMode = 'family' | 'easy' | 'bmc' | 'mit24' | 'lean';
 
@@ -12,7 +12,7 @@ interface ExampleViewerProps {
   onBack: () => void;
 }
 
-export const ExampleViewer: React.FC<ExampleViewerProps> = ({ mode, onBack }) => {
+export const ExampleViewer: React.FC<ExampleViewerProps> = ({ mode }) => {
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
     const mainContainer = document.querySelector('main');
@@ -339,7 +339,7 @@ function Mit24Example() {
                   <Badge variant="outline" className="text-[10px]">الخطوة 5</Badge>
                   <h4 className="font-bold text-sm text-foreground">خريطة العميل (Customer Persona Profile)</h4>
                 </div>
-                <p className="text-xs text-muted-foreground leading-5">يعتمد على موظف استقبال واحد، يكره البرمجيات الطبية المعقدة التي تتطلب تدريباً طويلاً، ويبحث عن حل يعمل في الخلفية "Plug-and-Play".</p>
+                <p className="text-xs text-muted-foreground leading-5">يعتمد على موظف استقبال واحد، يكره البرمجيات الطبية المعقدة التي تتطلب تدريباً طويلاً، ويبحث عن حل يعمل في الخلفية &quot;Plug-and-Play&quot;.</p>
               </div>
             </div>
           </CardContent>

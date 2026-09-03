@@ -100,5 +100,5 @@ const config: SectorDashboardProps = {
   tags: ['WealthManagement', 'Investing', 'AssetManagement', 'PrivateBanking', 'HNWIs', 'ESG', 'FinancialMarkets']
 };
 
-const WealthManagementDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const WealthManagementDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default WealthManagementDashboard;

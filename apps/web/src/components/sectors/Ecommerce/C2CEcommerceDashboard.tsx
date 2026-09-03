@@ -67,7 +67,7 @@ const config: SectorDashboardProps = {
                 على الرغم من كونه قطاعاً أصغر مقارنة بالـ B2C، إلا أن الـ C2C يتمتع بقاعدة مستخدمين ضخمة. في أبريل 2023، استقبل موقع <strong>eBay</strong> وحده أكثر من 1.2 مليار زائر.
               </p>
               <p>
-                يبرز "اقتصاد إعادة البيع" (Recommerce) كقوة اقتصادية هائلة، حيث وصلت قيمته في الولايات المتحدة إلى <strong>207.4 مليار دولار</strong>، مما يعكس توجهاً عالمياً نحو الاستدامة وتوفير التكاليف.
+                يبرز &quot;اقتصاد إعادة البيع&quot; (Recommerce) كقوة اقتصادية هائلة، حيث وصلت قيمته في الولايات المتحدة إلى <strong>207.4 مليار دولار</strong>، مما يعكس توجهاً عالمياً نحو الاستدامة وتوفير التكاليف.
               </p>
             </div>
             <div className="p-8 bg-teal-50 rounded-2xl border border-teal-100 flex flex-col items-center shrink-0 w-full md:w-64">
@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['C2C', 'Recommerce', 'eBay', 'Fashion Resale', 'P2P', 'Sustainability', 'Marketplace'],
 };
 
-const C2CEcommerceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const C2CEcommerceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default C2CEcommerceDashboard;

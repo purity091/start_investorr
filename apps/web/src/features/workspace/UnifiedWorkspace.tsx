@@ -34,7 +34,6 @@ export const UnifiedWorkspace: React.FC<{ setActiveTab: (tab: string) => void }>
   const sections = workspace.planSections || [];
   const completedSections = sections.filter((s) => s.content && s.content.trim().length > 30).length;
   const totalSections = sections.length || 10;
-  const realReadinessScore = Math.round((completedSections / (totalSections || 1)) * 100);
 
   const financialEstimates = workspace.financialEstimates || [];
   const activeEstimate = financialEstimates[0];

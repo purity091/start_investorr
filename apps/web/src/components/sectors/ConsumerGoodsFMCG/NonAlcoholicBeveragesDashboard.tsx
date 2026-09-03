@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Coffee, Globe, TrendingUp, Zap, Award } from 'lucide-react';
+import { Coffee, Globe, TrendingUp, Zap } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المشروبات غير الكحولية',
@@ -50,7 +50,7 @@ const config: SectorDashboardProps = {
             يعد قطاع المشروبات غير الكحولية واحداً من أكثر الصناعات استهلاكاً وحيوية في العالم. وهو يغطي مجموعة ضخمة من المنتجات التي تشمل المشروبات الغازية، مياه الشرب المعبأة، القهوة، الشاي، مشروبات الطاقة، والعصائر الطبيعية.
           </p>
           <p>
-            تتأثر هذه الصناعة بشكل كبير بالوعي الصحي المتزايد للمستهلكين، مما أدى لموجة من الابتكار في المشروبات "الخالية من السكر"، والمشروبات الوظيفية التي تقدم فوائد صحية إضافية، والمشروبات العضوية.
+            تتأثر هذه الصناعة بشكل كبير بالوعي الصحي المتزايد للمستهلكين، مما أدى لموجة من الابتكار في المشروبات &quot;الخالية من السكر&quot;، والمشروبات الوظيفية التي تقدم فوائد صحية إضافية، والمشروبات العضوية.
           </p>
         </div>
       ),
@@ -67,7 +67,7 @@ const config: SectorDashboardProps = {
                 يُقدر حجم سوق المشروبات الغازية العالمي وحده بأكثر من <strong>447 مليار دولار</strong>، بينما يتجاوز سوق القهوة العالمي حاجز الـ <strong>495 مليار دولار</strong>، مما يوضح القوة الشرائية الهائلة لهذا القطاع.
               </p>
               <p>
-                تعد <strong>مشروبات الطاقة</strong> و <strong>المياه المنكهة</strong> من أسرع القطاعات نمواً، حيث يبحث المستهلكون عن بدائل "منعشة ومنشطة" تتناسب مع نمط الحياة السريع والوعي الرياضي والبدني.
+                تعد <strong>مشروبات الطاقة</strong> و <strong>المياه المنكهة</strong> من أسرع القطاعات نمواً، حيث يبحث المستهلكون عن بدائل &quot;منعشة ومنشطة&quot; تتناسب مع نمط الحياة السريع والوعي الرياضي والبدني.
               </p>
             </div>
             <div className="p-8 bg-blue-50 rounded-2xl border border-blue-100 flex flex-col items-center shrink-0 w-full md:w-64">
@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['Beverages', 'Soft Drinks', 'Coffee', 'Tea', 'FMCG', 'Energy Drinks', 'Retail'],
 };
 
-const NonAlcoholicBeveragesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const NonAlcoholicBeveragesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default NonAlcoholicBeveragesDashboard;

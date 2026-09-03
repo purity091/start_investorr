@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useState } from 'react';
 import { motion } from 'framer-motion';
 import {
   ArrowLeft,
@@ -58,15 +58,13 @@ const steps = [
 ];
 
 export const LeadershipOnboarding: React.FC<LeadershipOnboardingProps> = ({ step, onNext, onSkip }) => {
-  const [joinedGroup, setJoinedGroup] = useState(false);
+  const [joinedGroup, setJoinedGroup] = useState(
+    () => typeof window !== 'undefined' && localStorage.getItem(GROUP_JOIN_KEY) === 'true',
+  );
   const current = steps[step] ?? steps[0];
   const Icon = current.icon;
   const isLast = step === steps.length - 1;
   const isGroupStep = step === 0;
-
-  useEffect(() => {
-    setJoinedGroup(localStorage.getItem(GROUP_JOIN_KEY) === 'true');
-  }, []);
 
   const joinGroup = () => {
     localStorage.setItem(GROUP_JOIN_KEY, 'true');

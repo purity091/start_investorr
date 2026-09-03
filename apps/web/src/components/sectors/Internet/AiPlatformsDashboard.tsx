@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Cpu, Globe, TrendingUp, Zap, Database, Shield, BrainCircuit } from 'lucide-react';
+import { Cpu, Globe, TrendingUp, Zap, Database, BrainCircuit } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'منصات الذكاء الاصطناعي',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['AI', 'ArtificialIntelligence', 'LLM', 'GenerativeAI', 'AIPlatforms', 'MachineLearning', 'AIInfrastructure']
 };
 
-const AiPlatformsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AiPlatformsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default AiPlatformsDashboard;

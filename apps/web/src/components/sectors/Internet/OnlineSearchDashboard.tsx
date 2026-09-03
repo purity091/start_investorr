@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Search, Globe, MessageSquare, BarChart3, TrendingUp, Cpu, ShieldCheck, DollarSign } from 'lucide-react';
+import { Search, Globe, MessageSquare, BarChart3, Cpu, ShieldCheck, DollarSign } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'محركات البحث عبر الإنترنت',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Search Engines', 'Google', 'SEO', 'SEM', 'AI Search', 'Privacy'],
 };
 
-const OnlineSearchDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const OnlineSearchDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default OnlineSearchDashboard;

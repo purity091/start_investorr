@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { CloudSun, Thermometer, Waves, CloudRain, Leaf, Zap, Globe, AlertTriangle, TrendingUp, DollarSign } from 'lucide-react';
+import { CloudSun, Thermometer, Waves, Leaf, Zap, Globe, AlertTriangle, TrendingUp, DollarSign } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المناخ والطقس',
@@ -255,6 +255,6 @@ const config: SectorDashboardProps = {
   tags: ['Climate Change', 'Weather', 'Natural Disasters', 'Green Finance', 'COP28', 'Sustainability', 'Emissions'],
 };
 
-const ClimateDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ClimateDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ClimateDashboard;

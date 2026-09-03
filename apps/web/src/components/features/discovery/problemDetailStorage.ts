@@ -152,7 +152,7 @@ export const saveCloudBookmarks = async (userId: string, bookmarkedIds: string[]
       .from('profiles')
       .update({ bookmarked_ids: bookmarkedIds })
       .eq('id', userId);
-  } catch (err) {
+  } catch {
     // Gracefully handle if column is not present or offline
   }
 };

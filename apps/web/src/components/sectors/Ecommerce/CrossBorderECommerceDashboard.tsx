@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Plane, Globe, TrendingUp, Zap, ShoppingCart, Shield, Ship } from 'lucide-react';
+import { Plane, Globe, TrendingUp, Zap, ShoppingCart, Ship } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'التجارة العابرة للحدود',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['CrossBorder', 'GlobalTrade', 'DigitalCommerce', 'SupplyChain', 'Ecommerce', 'InternationalTrade', 'D2C']
 };
 
-const CrossBorderEcommerceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const CrossBorderEcommerceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default CrossBorderEcommerceDashboard;

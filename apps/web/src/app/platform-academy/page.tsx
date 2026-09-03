@@ -1,5 +1,5 @@
 import { PublicLayout } from "@/components/layout/PublicLayout";
-import { PlatformAcademyView } from "@/components/views/PlatformAcademyView";
+import { PlatformAcademyView, type AcademyArticleIndexItem, type AcademyCategory } from "@/components/views/PlatformAcademyView";
 import { readPublicJson } from "@/lib/public-data-cache";
 import { createMetadata } from "@/lib/seo";
 
@@ -14,7 +14,7 @@ export const metadata = createMetadata({
 });
 
 export default async function PlatformAcademyPage() {
-  const academyIndex = await readPublicJson<{ categories?: any[]; articles?: any[] }>("academy/index.json");
+  const academyIndex = await readPublicJson<{ categories?: AcademyCategory[]; articles?: AcademyArticleIndexItem[] }>("academy/index.json");
 
   return (
     <PublicLayout>

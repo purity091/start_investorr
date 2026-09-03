@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['News Industry', 'Digital News', 'Media Trust', 'Fake News', 'Journalism'],
 };
 
-const NewsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const NewsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default NewsDashboard;

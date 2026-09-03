@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { ShieldPlus, HeartPulse, Activity, Globe, Users, Building2, BarChart3, Clock, Zap, Microscope } from 'lucide-react';
+import { ShieldPlus, HeartPulse, Activity, Globe, Users, Building2, BarChart3, Zap } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'نظام الرعاية الصحية والمستشفيات',
@@ -66,7 +66,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            يتحول مفهوم المستشفيات التقليدية إلى "المستشفيات الذكية" التي تعتمد على الربط الكامل للبيانات والتحكم الآلي لتحسين جودة الرعاية.
+            يتحول مفهوم المستشفيات التقليدية إلى &quot;المستشفيات الذكية&quot; التي تعتمد على الربط الكامل للبيانات والتحكم الآلي لتحسين جودة الرعاية.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -153,6 +153,6 @@ const config: SectorDashboardProps = {
   tags: ['Healthcare', 'Hospitals', 'Digital Health', 'Medical workforce', 'Life Expectancy', 'Public Health', 'Telemedicine'],
 };
 
-const HealthCareDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HealthCareDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HealthCareDashboard;

@@ -1,25 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  AlertTriangle,
-  ArrowRight,
-  BarChart3,
-  BookOpen,
-  BriefcaseBusiness,
-  CheckCircle2,
-  ChevronLeft,
-  ClipboardList,
-  FileText,
-  Gauge,
-  Layers,
-  Lightbulb,
-  LineChart,
-  Loader2,
-  ShieldAlert,
-  Share2,
-  Target,
-  Users,
-  XCircle,
-} from 'lucide-react';
+import { AlertTriangle, ArrowRight, BarChart3, BriefcaseBusiness, CheckCircle2, ChevronLeft, Gauge, Layers, Lightbulb, LineChart, Loader2, ShieldAlert, Share2, Target, Users, XCircle } from 'lucide-react';
 
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
@@ -757,15 +737,6 @@ function ProjectDashboard({
   );
 }
 
-function SummaryBlock({ label, value }: { label: string; value: string | string[] | undefined }) {
-  return (
-    <div className="rounded-xl bg-background p-4">
-      <div className="text-xs font-medium text-muted-foreground">{label}</div>
-      <p className="mt-2 line-clamp-4 text-sm leading-7">{getAnswerText(value)}</p>
-    </div>
-  );
-}
-
 function PrototypeCard({ title, value }: { title: string; value: string | string[] | undefined }) {
   const hasValue = getAnswerText(value) !== EMPTY_MESSAGE;
 
@@ -937,7 +908,6 @@ export default function SmartBeginnerPro() {
   const readiness = useMemo(() => inferReadiness(answers), [answers]);
   const isLastStep = stepIndex === PRO_STEPS.length - 1;
   const currentOptions = answers[`${currentStep.id}.options`];
-  const StepIcon = currentStep.icon;
 
   // Keep the in-memory workspace current; the provider debounces database writes.
   useEffect(() => {

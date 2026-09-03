@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Globe, TrendingUp, Zap, Shield, Ship, BarChart, AlertTriangle } from 'lucide-react';
+import { Globe, Shield, Ship, BarChart, AlertTriangle } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المخاطر الجيوسياسية والتجارة العالمية',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Geopolitics', 'GlobalTrade', 'SupplyChain', 'RiskAnalysis', 'EconomicSanctions', 'InternationalRelations', 'GlobalEconomy']
 };
 
-const GeopoliticalRiskTradeAnalysisDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const GeopoliticalRiskTradeAnalysisDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default GeopoliticalRiskTradeAnalysisDashboard;

@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Gamepad2, Hammer, Music, TreePine, BarChart3, TrendingUp, ShoppingCart, Globe } from 'lucide-react';
+import { Gamepad2, Hammer, Music, TreePine, BarChart3, ShoppingCart, Globe } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الهوايات والترفيه',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Hobbies', 'DIY', 'Music Instruments', 'Tabletop Games', 'Gardening', 'Etsy', 'Crafts'],
 };
 
-const HobbiesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HobbiesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HobbiesDashboard;

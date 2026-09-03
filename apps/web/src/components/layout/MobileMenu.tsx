@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import Link from 'next/link';
+import 'next/link';
 import {
   Activity,
   AreaChart,
@@ -35,7 +35,7 @@ interface MobileMenuProps {
   isOpen: boolean;
   onClose: () => void;
   activeTab: string;
-  setActiveTab: (tab: any) => void;
+  setActiveTab: (tab: string) => void;
   isAdminMode: boolean;
 }
 

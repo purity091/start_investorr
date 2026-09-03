@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { ShieldAlert, Users, Scale, AlertTriangle, BarChart3, TrendingUp, Search, Lock } from 'lucide-react';
+import { ShieldAlert, Users, Scale, AlertTriangle, BarChart3, Search, Lock } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الجريمة وإنفاذ القانون',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Crime', 'Law Enforcement', 'Justice', 'Security', 'Cybercrime', 'Terrorism'],
 };
 
-const CrimeLawEnforcementDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const CrimeLawEnforcementDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default CrimeLawEnforcementDashboard;

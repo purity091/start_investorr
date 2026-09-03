@@ -7,14 +7,12 @@ import { Badge } from "@/components/ui/Badge";
 interface WizardGuidanceProps {
   currentStep: number;
   totalSteps: number;
-  themeColor: string;
   configId: string;
 }
 
 export const WizardGuidance: React.FC<WizardGuidanceProps> = ({ 
   currentStep, 
   totalSteps,
-  themeColor,
   configId
 }) => {
   const tabContent = WIZARD_GUIDANCE_DATA[configId] || [];

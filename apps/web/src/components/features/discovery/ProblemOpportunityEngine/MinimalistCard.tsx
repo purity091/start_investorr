@@ -1,10 +1,20 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { ArrowLeft, Target, Activity, Globe } from 'lucide-react';
+import { ArrowLeft, Activity } from 'lucide-react';
 import { CountryList } from './SubComponents';
 
+interface ProblemCardData {
+  title: string;
+  desc: string;
+  sectorName?: string;
+  countries: Array<string | { name: string; flag: string }>;
+  money: string | number;
+  pain?: number | string;
+  b2x?: string;
+}
+
 interface MinimalistCardProps {
-  problem: any;
+  problem: ProblemCardData;
   onNavigate: () => void;
 }
 

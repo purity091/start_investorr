@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Plane, Globe, BarChart3, TrendingUp, ShieldCheck, Zap, Fuel, Building2 } from 'lucide-react';
+import { Plane, Globe, BarChart3, TrendingUp, ShieldCheck, Zap, Fuel } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الطيران',
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            شهد العقد الأخير صعوداً لافتاً لشركات الطيران منخفضة التكلفة (LCCs)، خاصة في جنوب شرق آسيا حيث تجاوزت حصتها 50%. كما شكل الشحن الجوي "أوكسجين" القطاع أثناء الأزمات العالمية الأخيرة.
+            شهد العقد الأخير صعوداً لافتاً لشركات الطيران منخفضة التكلفة (LCCs)، خاصة في جنوب شرق آسيا حيث تجاوزت حصتها 50%. كما شكل الشحن الجوي &quot;أوكسجين&quot; القطاع أثناء الأزمات العالمية الأخيرة.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Aviation', 'Air Cargo', 'LCC', 'Net Zero 2050', 'Delta', 'Airports', 'SAF'],
 };
 
-const AviationDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AviationDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default AviationDashboard;

@@ -171,6 +171,6 @@ const config: SectorDashboardProps = {
   tags: ['Energy', 'Electricity', 'Renewables', 'Solar', 'Wind', 'Battery Storage', 'Oil & Gas', 'Nuclear Power'],
 };
 
-const EnergyDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const EnergyDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default EnergyDashboard;

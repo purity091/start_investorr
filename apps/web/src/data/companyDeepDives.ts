@@ -1,5 +1,5 @@
 
-import { DollarSign, Box, TrendingUp, Zap, Target, Users, Globe, BarChart3, Shield, Rocket, Mails } from 'lucide-react';
+import { DollarSign, Box, TrendingUp, Mails, type LucideIcon } from 'lucide-react';
 
 export interface CompanyDeepDive {
   id: string;
@@ -9,7 +9,7 @@ export interface CompanyDeepDive {
   logo: string;
   color: string;
   gradient: string;
-  icon: any;
+  icon: LucideIcon;
   problem: {
     title: string;
     description: string;

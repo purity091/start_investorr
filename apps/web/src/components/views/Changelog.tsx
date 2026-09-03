@@ -1,10 +1,11 @@
 import React, { useState, useMemo } from 'react';
-import { Calendar, CheckCircle2, History, Sparkles, Wrench, Zap, Check, Radio, Search, Filter, Activity, Layers } from 'lucide-react';
+import { Calendar, CheckCircle2, Sparkles, Wrench, Zap, Check, Radio, Search, Filter, Layers } from 'lucide-react';
 
 import { Badge } from '../ui/Badge';
 import { Card } from '../ui/Card';
 import { Input } from '../ui/Input';
 import { cn } from '@/lib/utils';
+import { latestRelease } from '@/data/latestRelease';
 
 type CategoryFilter = 'all' | 'feature' | 'fix' | 'improvement';
 
@@ -22,6 +23,32 @@ interface ReleaseItem {
 }
 
 const RELEASES: ReleaseItem[] = [
+  {
+    id: latestRelease.version,
+    version: latestRelease.version,
+    date: latestRelease.date,
+    title: latestRelease.title,
+    summary: latestRelease.summary,
+    category: 'feature',
+    features: [
+      'جدول المشاريع يوضح حالة الخطة، مع فتح الخطة الموجودة بدلاً من إنشاء خطة جديدة.',
+      'رابط مستقر لكل مشروع يحافظ على الخطة عند تحديث الصفحة، وفتح تفاصيل المهمة في نفس نافذة التعديل.',
+      'خطة تمتد من الشهر 1 إلى 12 وتضم 48 مهمة تغطي الإطلاق والنمو والتشغيل والتمويل.',
+      'Kanban حسب الحالة أو الشهر مع طي وتوسيع الأعمدة وإظهار أو إخفاء تفاصيل البطاقات.',
+      'حفظ مستقل لكل مشروع، والتحقق من ملكية المشروع قبل الحفظ السحابي، مع مسودة محلية آمنة.'
+    ],
+    fixes: [
+      'إصلاح فتح خطة جديدة بشكل افتراضي عند وجود خطة محفوظة لمشروع معين.',
+      'إصلاح فقدان سياق المشروع عند تحديث الصفحة أو العودة إلى الخطة من رابط مباشر.',
+      'إصلاح خلط المهام والروابط بين مشاريع المستخدم المختلفة.'
+    ],
+    improvements: [
+      'تقليل طلبات الحفظ المتكررة عبر اعتماد زر حفظ موحد للتعديلات.',
+      'تحسين وضوح اختيار المشروع عبر مؤشرات الجاهزية والتحقق والتنفيذ وآخر تحديث للخطة.',
+      'تحسين تجربة الشاشات الصغيرة بالتمرير الأفقي للجداول ومخططات التخطيط.'
+    ],
+    tags: ['خطة 90 يوماً', 'إدارة المشاريع', 'Kanban', 'Gantt', 'روابط مستقرة', 'حوكمة البيانات']
+  },
   {
     id: 'v2.7.0',
     version: 'v2.7.0',
@@ -152,7 +179,7 @@ export const Changelog: React.FC = () => {
                 <Radio className="size-3 text-emerald-400 animate-pulse" />
                 <span>سجل التحديثات والإصدارات</span>
               </Badge>
-              <span className="text-xs text-muted-foreground font-mono">v2.7.0</span>
+              <span className="text-xs text-muted-foreground font-mono">{latestRelease.version}</span>
             </div>
             <h1 className="text-lg font-bold text-foreground">تطور المنصة والميزات الجديدة</h1>
             <p className="text-xs text-muted-foreground font-normal">

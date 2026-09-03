@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Landmark, Globe, Activity, Heart, ShieldEllipsis, Users, TrendingUp, DollarSign } from 'lucide-react';
+import { Landmark, Globe, Heart, ShieldEllipsis, Users, TrendingUp, DollarSign } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'النظام الصحي العالمي',
@@ -129,6 +129,6 @@ const config: SectorDashboardProps = {
   tags: ['Healthcare System', 'Public Health', 'Health Economics', 'Policy', 'Insurance'],
 };
 
-const HealthSystemDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HealthSystemDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HealthSystemDashboard;

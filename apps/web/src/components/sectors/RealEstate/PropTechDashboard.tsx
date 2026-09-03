@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['PropTech', 'RealEstate', 'DigitalRealEstate', 'SmartCities', 'AI', 'PropertyManagement', 'RealEstateTech']
 };
 
-const PropTechDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PropTechDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default PropTechDashboard;

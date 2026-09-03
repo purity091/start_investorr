@@ -52,7 +52,7 @@ const config: SectorDashboardProps = {
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <MousePointer2 className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-blue-900 leading-tight">مفهوم "المكان كخدمة"</p>
+                <p className="font-bold text-blue-900 leading-tight">مفهوم &quot;المكان كخدمة&quot;</p>
                 <p className="text-sm text-blue-700/80 mt-2">
                   مع صعود العمل المشترك (Coworking) والعيش المشترك (Coliving)، تغير مفهوم الفضاء ليصبح خدمة مرنة تلبي متطلبات الحياة والأعمال الحديثة.
                 </p>
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            تسيطر شركات تطوير عملاقة ومنصات رقمية على المشهد. في الصين، تعد "China Resources Land" الأكبر من حيث القيمة السوقية، بينما تتصدر Zillow المواقع الإلكترونية.
+            تسيطر شركات تطوير عملاقة ومنصات رقمية على المشهد. في الصين، تعد &quot;China Resources Land&quot; الأكبر من حيث القيمة السوقية، بينما تتصدر Zillow المواقع الإلكترونية.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Property Services', 'Proptech', 'Zillow', 'Real Estate Tech', 'Asset Management', 'Brokerage'],
 };
 
-const PropertyServicesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PropertyServicesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PropertyServicesDashboard;

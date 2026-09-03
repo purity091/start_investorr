@@ -6,15 +6,18 @@ import { TOKENS, BaseCard } from "../result_components/CardDesignSystem";
 import { ProgressDots } from "../components/CommonUI";
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@/components/ui/tooltip";
 import { getHintForQuestion } from "./TabTemplate";
+import type { AnswerValue } from '../types';
+type IconComponent = React.ComponentType<{ size?: number }>;
+const iconMap = Lucide as unknown as Record<string, IconComponent>;
 
 interface StrategicPulseFormProps {
-  onGenerate: (answers: any) => void;
+  onGenerate: (answers: Record<string, AnswerValue>) => void;
 }
 
 export const StrategicPulseForm = ({ onGenerate }: StrategicPulseFormProps) => {
   const [qIndex, setQIndex] = useState(0);
-  const [answers, setAnswers] = useState<any>({});
-  const [tempAnswer, setTempAnswer] = useState<any>(null);
+  const [answers, setAnswers] = useState<Record<string, AnswerValue>>({});
+  const [tempAnswer, setTempAnswer] = useState<AnswerValue>(null);
   const [error] = useState("");
   const [isAnalyzing, setIsAnalyzing] = useState(false);
   const [loadingStep, setLoadingStep] = useState(0);
@@ -38,12 +41,14 @@ export const StrategicPulseForm = ({ onGenerate }: StrategicPulseFormProps) => {
     };
   }, []);
 
-  const handleAnswer = useCallback((val: any) => {
+  const handleAnswer = useCallback((val: AnswerValue) => {
     let newAnswers = { ...answers };
     const q = QUESTIONS[qIndex];
     
     if (["profile_builder", "resources_check", "goal_matrix", "empathy_map"].includes(q.type)) {
-       newAnswers = { ...answers, ...val };
+       newAnswers = val && typeof val === 'object' && !Array.isArray(val)
+         ? { ...answers, ...val }
+         : answers;
     } else {
        newAnswers[q.id] = val;
     }
@@ -72,7 +77,7 @@ export const StrategicPulseForm = ({ onGenerate }: StrategicPulseFormProps) => {
         }
       }, 1200);
     }
-  }, [qIndex, answers, onGenerate]);
+  }, [qIndex, answers, loadingMessages.length, onGenerate]);
 
   if (isAnalyzing) {
     return (
@@ -92,7 +97,7 @@ export const StrategicPulseForm = ({ onGenerate }: StrategicPulseFormProps) => {
             <div style={{ position: "absolute", inset: -15, background: "rgba(99, 102, 241, 0.2)", borderRadius: "50%", filter: "blur(15px)" }} />
             <Lucide.Cpu size={48} className="animate-spin-slow" style={{ color: "#818cf8" }} />
          </div>
-         <h2 style={{ fontSize: "20px", fontWeight: 900, marginBottom: "12px" }}>جاري استخراج "الوعي الاستراتيجي"...</h2>
+         <h2 style={{ fontSize: "20px", fontWeight: 900, marginBottom: "12px" }}>جاري استخراج &quot;الوعي الاستراتيجي&quot;...</h2>
          <div style={{ padding: "12px 24px", background: "rgba(255,255,255,0.05)", borderRadius: "100px", border: "1px solid rgba(255,255,255,0.1)" }}>
             <p style={{ fontSize: "12px", color: "#818cf8", fontWeight: 800 }}>{loadingMessages[loadingStep]}</p>
          </div>
@@ -147,7 +152,7 @@ export const StrategicPulseForm = ({ onGenerate }: StrategicPulseFormProps) => {
             {/* Question Header */}
             <div style={{ display: "flex", gap: "12px", marginBottom: "32px" }}>
               <div style={{ width: "42px", height: "42px", background: "#0f172a", borderRadius: "12px", display: "flex", alignItems: "center", justifyContent: "center", color: "#fff", flexShrink: 0 }}>
-                {React.createElement((Lucide as any)[currentQ.icon] || Lucide.Target, { size: 22 })}
+                {React.createElement(iconMap[currentQ.icon] || Lucide.Target, { size: 22 })}
               </div>
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
@@ -177,15 +182,15 @@ export const StrategicPulseForm = ({ onGenerate }: StrategicPulseFormProps) => {
             {/* Question Content Component */}
             <div style={{ minHeight: "280px" }}>
               <div key={qIndex} className="animate-in fade-in slide-in-from-bottom-4 duration-500">
-                {currentQ.type === 'cards' && <Renderers.QuestionCards question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'textarea_choice' && <Renderers.QuestionTextAreaChoice question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'empathy_map' && <Renderers.EmpathyMapRenderer question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'profile_builder' && <Renderers.MultiSelectionRenderer question={currentQ} items={currentQ.profiles!} fieldPrefix="customer" onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'competition_map' && <Renderers.CompetitionMap question={currentQ} onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'resources_check' && <Renderers.MultiSelectionRenderer question={currentQ} items={currentQ.items!} fieldPrefix="" onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'validation_scale' && <Renderers.ValidationScale question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'goal_matrix' && <Renderers.MultiSelectionRenderer question={currentQ} items={currentQ.goals!} fieldPrefix="" onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
-                {currentQ.type === 'fear_select' && <Renderers.FearSelect question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={setTempAnswer} />}
+                {currentQ.type === 'cards' && <Renderers.QuestionCards question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'textarea_choice' && <Renderers.QuestionTextAreaChoice question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'empathy_map' && <Renderers.EmpathyMapRenderer question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'profile_builder' && <Renderers.MultiSelectionRenderer question={currentQ} items={currentQ.profiles!} fieldPrefix="customer" onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'competition_map' && <Renderers.CompetitionMap question={currentQ} onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'resources_check' && <Renderers.MultiSelectionRenderer question={currentQ} items={currentQ.items!} fieldPrefix="" onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'validation_scale' && <Renderers.ValidationScale question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'goal_matrix' && <Renderers.MultiSelectionRenderer question={currentQ} items={currentQ.goals!} fieldPrefix="" onSelect={handleAnswer} selected={answers} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
+                {currentQ.type === 'fear_select' && <Renderers.FearSelect question={currentQ} onSelect={handleAnswer} selected={answers[currentQ.id]} tempAnswer={tempAnswer} setTempAnswer={(value) => setTempAnswer(() => value)} />}
               </div>
             </div>
           </div>

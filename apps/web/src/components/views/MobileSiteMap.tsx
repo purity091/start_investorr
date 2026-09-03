@@ -1,19 +1,5 @@
 import React from 'react';
-import {
-  BadgeCheck,
-  Building2,
-  Compass,
-  CreditCard,
-  Crown,
-  Home,
-  LayoutDashboard,
-  Lightbulb,
-  Palette,
-  Radar,
-  Route,
-  Settings,
-  Sparkles,
-} from 'lucide-react';
+import { BadgeCheck, Building2, Compass, CreditCard, Crown, Home, LayoutDashboard, Lightbulb, Palette, Route, Settings, Sparkles } from 'lucide-react';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';

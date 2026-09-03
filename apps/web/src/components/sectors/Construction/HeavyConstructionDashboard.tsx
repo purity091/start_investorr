@@ -143,6 +143,6 @@ const config: SectorDashboardProps = {
   tags: ['Infrastructure', 'Civil Engineering', 'Energy Networks', 'Highways', 'Water Supply', 'Telecoms'],
 };
 
-const HeavyConstructionDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HeavyConstructionDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HeavyConstructionDashboard;

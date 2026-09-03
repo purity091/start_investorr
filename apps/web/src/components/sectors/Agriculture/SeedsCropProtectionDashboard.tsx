@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Sprout, Shield, Zap, Globe, TrendingUp, Microscope, Leaf } from 'lucide-react';
+import { Sprout, Shield, Zap, Globe, TrendingUp, Microscope } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'البذور وحماية المحاصيل',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   sectorId: 'seeds-crop-protection-dashboard'
 };
 
-const SeedsCropProtectionDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SeedsCropProtectionDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SeedsCropProtectionDashboard;

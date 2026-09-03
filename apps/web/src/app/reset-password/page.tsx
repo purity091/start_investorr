@@ -15,7 +15,7 @@ export default function ResetPasswordPage() {
   const [confirmPassword, setConfirmPassword] = useState('');
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
-  const [isInitializing, setIsInitializing] = useState(true);
+  const [, setIsInitializing] = useState(true);
   const [hasSession, setHasSession] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [isComplete, setIsComplete] = useState(false);
@@ -133,8 +133,12 @@ export default function ResetPasswordPage() {
         throw updateError;
       }
       setIsComplete(true);
-    } catch (err: any) {
-      const msg = err?.message || '';
+    } catch (err: unknown) {
+      const msg = err instanceof Error
+        ? err.message
+        : typeof err === 'object' && err !== null && 'message' in err && typeof err.message === 'string'
+          ? err.message
+          : '';
       if (msg.includes('Auth session missing') || msg.includes('session')) {
         setError('انتهت صلاحية جلسة التغيير أو أن الرابط قديم. أعد طلب رابط جديد لاستعادة كلمة المرور.');
         setHasSession(false);

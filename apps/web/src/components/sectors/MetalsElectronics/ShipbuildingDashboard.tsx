@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تعتبر "سفن البضائع السائبة" (Bulk Carriers) هي الفئة الرائدة من حيث التسليمات العالمية، بينما تظل السفن السياحية قطاعاً متخصصاً يتطلب تكنولوجيا متقدمة ورفاهية عالية.
+            تعتبر &quot;سفن البضائع السائبة&quot; (Bulk Carriers) هي الفئة الرائدة من حيث التسليمات العالمية، بينما تظل السفن السياحية قطاعاً متخصصاً يتطلب تكنولوجيا متقدمة ورفاهية عالية.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Shipbuilding', 'Maritime', 'Tankers', 'Containers', 'China', 'South Korea'],
 };
 
-const ShipbuildingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ShipbuildingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ShipbuildingDashboard;

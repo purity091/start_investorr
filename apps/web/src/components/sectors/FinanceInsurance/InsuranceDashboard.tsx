@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Shield, Umbrella, HeartPulse, Car, Home, TrendingUp, Activity, BarChart3, Globe, Zap, Users } from 'lucide-react';
+import { Shield, Umbrella, HeartPulse, Car, TrendingUp, Activity, BarChart3, Globe, Zap, Users } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع التأمين العالمي',
@@ -101,7 +101,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            يواجه القطاع حالياً تحديين متناقضين؛ التضخم الذي يرفع تكاليف المطالبات، وارتفاع أسعار الفائدة الذي يحسن عوائد الاستثمار لشركات التأمين. في الوقت نفسه، يبرز "التأمين المفتوح" (Open Insurance) كالثورة القادمة، حيث يتيح مشاركة البيانات عبر APIs، مما سيرفع عدد المستخدمين إلى 800 مليون بحلول 2032.
+            يواجه القطاع حالياً تحديين متناقضين؛ التضخم الذي يرفع تكاليف المطالبات، وارتفاع أسعار الفائدة الذي يحسن عوائد الاستثمار لشركات التأمين. في الوقت نفسه، يبرز &quot;التأمين المفتوح&quot; (Open Insurance) كالثورة القادمة، حيث يتيح مشاركة البيانات عبر APIs، مما سيرفع عدد المستخدمين إلى 800 مليون بحلول 2032.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6 text-center">
@@ -166,5 +166,5 @@ const config: SectorDashboardProps = {
   tags: ['Insurance', 'Finance', 'Fintech', 'Open Insurance', 'Allianz', 'Ping An', 'Berkshire Hathaway'],
 };
 
-const InsuranceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const InsuranceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default InsuranceDashboard;

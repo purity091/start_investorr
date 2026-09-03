@@ -47,8 +47,8 @@ export const NextActionCard = () => {
                    transition: "0.3s",
                    boxShadow: "0 10px 20px rgba(0,0,0,0.1)"
                  }}
-                 onMouseEnter={(e) => { (e.currentTarget as any).style.background = TOKENS.colors.primary; }}
-                 onMouseLeave={(e) => { (e.currentTarget as any).style.background = TOKENS.colors.text.title; }}
+                 onMouseEnter={(e) => { e.currentTarget.style.background = TOKENS.colors.primary; }}
+                 onMouseLeave={(e) => { e.currentTarget.style.background = TOKENS.colors.text.title; }}
                  >
                     تنفيذ الآن
                     <ChevronRight size={18} />

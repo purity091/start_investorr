@@ -1,5 +1,5 @@
 import React from 'react';
-import Link from 'next/link';
+import 'next/link';
 import {
   Activity,
   Bookmark,
@@ -10,8 +10,6 @@ import {
   ChevronLeft,
   ChevronRight,
   Compass,
-  CreditCard,
-  Crown,
   Globe,
   Globe2,
   Heart,
@@ -22,7 +20,6 @@ import {
   LogOut,
   Palette,
   Rocket,
-  Settings,
   Shield,
   Sparkles,
   Users,
@@ -33,12 +30,7 @@ import {
   Building2,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
-import {
-  Tooltip,
-  TooltipContent,
-  TooltipProvider,
-  TooltipTrigger,
-} from '../ui/tooltip';
+import '../ui/tooltip';
 
 import type { User } from '../../types';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -49,25 +41,7 @@ import {
   CollapsibleContent,
   CollapsibleTrigger,
 } from '../ui/collapsible';
-import {
-  Sidebar as UiSidebar,
-  SidebarContent,
-  SidebarFooter,
-  SidebarGroup,
-  SidebarGroupContent,
-  SidebarGroupLabel,
-  SidebarHeader,
-  SidebarMenu,
-  SidebarMenuAction,
-  SidebarMenuButton,
-  SidebarMenuItem,
-  SidebarMenuSub,
-  SidebarMenuSubButton,
-  SidebarMenuSubItem,
-  SidebarRail,
-  SidebarSeparator,
-  useSidebar,
-} from '../ui/sidebar';
+import { Sidebar as UiSidebar, SidebarContent, SidebarFooter, SidebarGroup, SidebarGroupContent, SidebarGroupLabel, SidebarHeader, SidebarMenu, SidebarMenuButton, SidebarMenuItem, SidebarRail, SidebarSeparator, useSidebar } from '../ui/sidebar';
 import {
   loadSavedMarketItems,
   loadBookmarkedProjectIds,
@@ -213,34 +187,6 @@ const PROJECT_ATTACHMENTS: NavItemConfig[] = [
   { tab: 'brand-identity', label: 'الهوية البصرية', icon: Palette, id: 'tour-brand', iconColor: 'text-pink-500', tooltipText: 'استوديو تصميم الهوية التجارية وتنسيق شعار وألوان تقارير الدراسة' },
   { tab: 'arab-maps', label: 'التوزيعات السكانية والاقتصادية', icon: Globe2, badge: 'جديد', iconColor: 'text-teal-600', tooltipText: 'مرصد تحليلي تفاعلي للدول العربية الـ 22 يغطي التوزيع السكاني والناتج المحلي ودخل الفرد' },
   { tab: 'startup-financing', label: 'شركات تمويل الناشئة', icon: Building2, badge: 'جديد', iconColor: 'text-emerald-500', tooltipText: 'دليل ورادار شركات رأس المال الجريء (VC)، المسرعات والمستثمرين الملائكيين في الشرق الأوسط' },
-];
-
-const ACCOUNT_ITEMS: NavItemConfig[] = [
-  {
-    tab: 'customer-dashboard',
-    label: 'حسابي الشخصي',
-    icon: Crown,
-    iconColor: 'text-amber-500',
-    tooltipText: 'إدارة الاشتراك والتفضيلات والأنشطة الخاصة بحسابك',
-    active: (tab) =>
-      ['subscriber-hub', 'customer-dashboard', 'customer-projects', 'customer-activity', 'customer-support'].includes(tab),
-  },
-  {
-    tab: 'profile',
-    label: 'ملف التعريف',
-    icon: Settings,
-    iconColor: 'text-slate-500',
-    tooltipText: 'تعديل البيانات الشخصية، كلمة المرور، وتفضيلات الحساب',
-    active: (tab) => ['profile', 'settings', 'customer-account'].includes(tab),
-  },
-  {
-    tab: 'pricing',
-    label: 'اشتراكي',
-    icon: CreditCard,
-    iconColor: 'text-emerald-500',
-    tooltipText: 'استعراض وترقية باقة الاشتراك وتفاصيل الفوترة',
-    active: (tab) => ['pricing', 'customer-subscription', 'customer-usage'].includes(tab),
-  },
 ];
 
 const ADMIN_CORE: NavItemConfig[] = [
@@ -396,72 +342,13 @@ function goToTab(
   window.dispatchEvent(new CustomEvent('khotta:navigate', { detail: { tab } }));
 }
 
-function SidebarLink({
-  item,
-  activeTab,
-  setActiveTab,
-}: {
-  item: NavItemConfig;
-  activeTab: string;
-  setActiveTab?: (tab: string) => void;
-}) {
-  const { isMobile, setOpenMobile } = useSidebar();
-  const Icon = item.icon;
-  const isActive = isItemActive(item, activeTab);
-
-  return (
-    <SidebarMenuItem>
-      <SidebarMenuButton
-        asChild
-        isActive={isActive}
-        tooltip={item.tooltipText || item.label}
-        className={cn(
-          "h-8 py-1 min-h-8 justify-start gap-2 px-2.5 text-right text-xs leading-normal transition-all rounded-lg cursor-pointer group-data-[collapsible=icon]:!h-8 group-data-[collapsible=icon]:!w-8 group-data-[collapsible=icon]:!min-h-0 group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:!justify-center",
-          isActive
-            ? "!bg-slate-900 !text-white font-bold shadow-2xs hover:!bg-slate-900 hover:!text-white"
-            : "text-slate-700 font-medium hover:bg-slate-100 hover:text-slate-900"
-        )}
-      >
-        <a
-          id={item.id}
-          href={getTabPath(item.tab)}
-          onClick={(event) => {
-            goToTab(event, item.tab, setActiveTab);
-            if (isMobile) setOpenMobile(false);
-          }}
-          className="flex w-full items-center gap-2 rounded-lg transition-colors group-data-[collapsible=icon]:justify-center group-data-[collapsible=icon]:w-auto"
-        >
-          <Icon className={cn("size-4 shrink-0 transition-transform group-hover:scale-105", isActive ? "!text-white" : item.iconColor || "text-slate-500")} />
-          <span className={cn("min-w-0 flex-1 truncate group-data-[collapsible=icon]:hidden", isActive ? "!text-white font-bold" : "font-semibold")}>
-            {item.label}
-          </span>
-          {item.badge !== undefined && item.badge !== null && item.badge !== '' ? (
-            <span
-              className={cn(
-                "ms-auto flex h-4.5 min-w-4.5 shrink-0 items-center justify-center rounded-md px-1.5 text-[10px] font-bold tabular-nums group-data-[collapsible=icon]:hidden",
-                isActive
-                  ? "!bg-white/20 !text-white font-bold"
-                  : item.badgeClassName || "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
-              )}
-            >
-              {item.badge}
-            </span>
-          ) : null}
-        </a>
-      </SidebarMenuButton>
-    </SidebarMenuItem>
-  );
-}
-
 function SidebarSection({
   title,
-  icon: Icon,
   items,
   activeTab,
   setActiveTab,
 }: {
   title: string;
-  icon?: React.ElementType;
   items: NavItemConfig[];
   activeTab: string;
   setActiveTab?: (tab: string) => void;
@@ -550,60 +437,8 @@ function SidebarSection({
   );
 }
 
-function AccountSection({
-  activeTab,
-  setActiveTab,
-}: {
-  activeTab: string;
-  setActiveTab?: (tab: string) => void;
-}) {
-  const { isMobile, setOpenMobile } = useSidebar();
 
-  return (
-    <SidebarGroup className="py-0.5 px-2">
-      <SidebarGroupLabel className="bg-transparent font-bold text-[10px] uppercase tracking-wider text-slate-400 h-6 py-0 px-2 my-0.5">إدارة المستخدم</SidebarGroupLabel>
-      <SidebarGroupContent>
-        <SidebarMenu className="gap-0.5">
-          {ACCOUNT_ITEMS.map((item) => {
-            const Icon = item.icon;
-            const isActive = isItemActive(item, activeTab);
-
-            return (
-              <SidebarMenuItem key={`account-${item.tab}`}>
-                <SidebarMenuButton 
-                  asChild 
-                  isActive={isActive} 
-                  tooltip={item.label}
-                  className={cn(
-                    "h-8 py-1 min-h-8 justify-start gap-2 px-2.5 text-right text-xs leading-normal transition-all rounded-lg cursor-pointer group-data-[collapsible=icon]:!h-8 group-data-[collapsible=icon]:!w-8 group-data-[collapsible=icon]:!p-0 group-data-[collapsible=icon]:!justify-center",
-                    isActive
-                      ? "!bg-slate-900 !text-white font-bold shadow-2xs hover:!bg-slate-900 hover:!text-white"
-                      : "text-slate-700 font-medium hover:bg-slate-100 hover:text-slate-900"
-                  )}
-                >
-                  <a
-                    id={item.id}
-                    href={getTabPath(item.tab)}
-                    onClick={(event) => {
-                      goToTab(event, item.tab, setActiveTab);
-                      if (isMobile) setOpenMobile(false);
-                    }}
-                    className="flex w-full items-center gap-2 rounded-lg transition-colors"
-                  >
-                    <Icon className={cn("size-4 shrink-0", isActive ? "!text-white" : item.iconColor || "text-slate-500")} />
-                    <span className="min-w-0 flex-1 truncate font-semibold text-xs">{item.label}</span>
-                  </a>
-                </SidebarMenuButton>
-              </SidebarMenuItem>
-            );
-          })}
-        </SidebarMenu>
-      </SidebarGroupContent>
-    </SidebarGroup>
-  );
-}
-
-export const Sidebar: React.FC<SidebarProps> = ({ user, activeTab = 'home', setActiveTab }) => {
+export const Sidebar: React.FC<SidebarProps> = ({ activeTab = 'home', setActiveTab }) => {
   const { user: authUser } = useAuth();
   const isAdminMode = ADMIN_TABS.includes(activeTab);
   const { state, toggleSidebar, isMobile, setOpenMobile } = useSidebar();
@@ -611,38 +446,30 @@ export const Sidebar: React.FC<SidebarProps> = ({ user, activeTab = 'home', setA
 
   React.useEffect(() => {
     let isMounted = true;
-
     const loadProjectBuildCounts = async () => {
       if (!authUser?.id) {
         setProjectBuildCounts(EMPTY_PROJECT_BUILD_COUNTS);
         return;
       }
-
       const cachedCounts = readProjectBuildCountsCache(authUser.id);
       if (cachedCounts) {
         setProjectBuildCounts(cachedCounts);
       }
-
       try {
         const { data, error } = await supabase
           .from('business_canvas')
           .select('id, canvas_data->>feasibilityModelType, canvas_data->feasibilityModels')
           .eq('user_id', authUser.id)
           .is('deleted_at', null);
-
         if (error) throw error;
-
         const nextCounts = { ...EMPTY_PROJECT_BUILD_COUNTS };
         (data as ProjectCountRow[] | null)?.forEach((row) => {
-          // The section pages add fixed example cards for demonstration only.
-          // Never include persisted example rows in the user's project counts.
           if (row.id.startsWith('example')) return;
           const countKey = getProjectBuildCountKey(getProjectBuildModelType(row));
           if (countKey) {
             nextCounts[countKey] += 1;
           }
         });
-
         writeProjectBuildCountsCache(authUser.id, nextCounts);
         if (isMounted) {
           setProjectBuildCounts(nextCounts);
@@ -654,25 +481,21 @@ export const Sidebar: React.FC<SidebarProps> = ({ user, activeTab = 'home', setA
         }
       }
     };
-
     void loadProjectBuildCounts();
-
     return () => {
       isMounted = false;
     };
   }, [authUser?.id, activeTab]);
 
-  const [savedCount, setSavedCount] = React.useState(0);
-
-  React.useEffect(() => {
+  const savedCount = (() => {
     try {
       const marketItems = loadSavedMarketItems();
       const bookmarked = loadBookmarkedProjectIds();
-      setSavedCount(marketItems.length + bookmarked.length);
+      return marketItems.length + bookmarked.length;
     } catch {
-      setSavedCount(0);
+      return 0;
     }
-  }, [activeTab]);
+  })();
 
   const quickAccessItems = React.useMemo(
     () => withQuickAccessCounts(QUICK_ACCESS, projectBuildCounts, savedCount),

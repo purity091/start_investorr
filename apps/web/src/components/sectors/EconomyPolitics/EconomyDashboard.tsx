@@ -50,7 +50,7 @@ const config: SectorDashboardProps = {
             شهد الاقتصاد العالمي تحولات كبرى في العقود الأولى من القرن الحادي والعشرين. وبينما تظل الولايات المتحدة أكبر اقتصاد في العالم بناتج محلي يتجاوز <strong>25 تريليون دولار</strong>، فإن الصين تقترب بسرعة مدفوعة بقوتها التصنيعية الهائلة.
           </p>
           <p>
-            لا تقتصر التغيرات على هرمية القوى فحسب، بل تمتد لطبيعة الإنتاج؛ حيث يتطلب <strong>الاقتصاد الرقمي</strong> مهارات أعلى، وتواجه الوظائف الروتينية خطر الأتمتة. كما يبرز "التحول الأخضر" كأهم قضية اقتصادية للقرن القادم، مع محاولات جعل النمو الاقتصادي متوافقاً مع الاستدامة البيئية.
+            لا تقتصر التغيرات على هرمية القوى فحسب، بل تمتد لطبيعة الإنتاج؛ حيث يتطلب <strong>الاقتصاد الرقمي</strong> مهارات أعلى، وتواجه الوظائف الروتينية خطر الأتمتة. كما يبرز &quot;التحول الأخضر&quot; كأهم قضية اقتصادية للقرن القادم، مع محاولات جعل النمو الاقتصادي متوافقاً مع الاستدامة البيئية.
           </p>
         </div>
       ),
@@ -144,6 +144,6 @@ const config: SectorDashboardProps = {
   tags: ['Economy', 'GDP', 'Inflation', 'Globalization', 'China Economy', 'Green Transition', 'Digital Economy'],
 };
 
-const EconomyDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const EconomyDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default EconomyDashboard;

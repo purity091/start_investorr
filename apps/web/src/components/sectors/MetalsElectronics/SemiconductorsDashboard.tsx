@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Cpu, Globe, TrendingUp, Zap, Laptop, Shield, Microchip } from 'lucide-react';
+import { Cpu, Globe, TrendingUp, Zap, Laptop, Shield } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'أشباه الموصلات والرقائق الإلكترونية',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Semiconductors', 'Chips', 'AIHardware', 'TSMC', 'NVIDIA', 'Microelectronics', 'TechIndustry']
 };
 
-const SemiconductorsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SemiconductorsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SemiconductorsDashboard;

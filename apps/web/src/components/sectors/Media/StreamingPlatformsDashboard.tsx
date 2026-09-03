@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Play, Globe, TrendingUp, Zap, Youtube, Music, MonitorPlay } from 'lucide-react';
+import { Play, Globe, TrendingUp, Zap, Youtube, MonitorPlay } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'منصات البث الرقمي (Streaming)',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['Streaming', 'OTT', 'VideoOnDemand', 'YouTube', 'Netflix', 'DigitalMedia', 'CreatorEconomy']
 };
 
-const StreamingPlatformsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const StreamingPlatformsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default StreamingPlatformsDashboard;

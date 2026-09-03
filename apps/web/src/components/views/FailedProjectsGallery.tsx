@@ -1,22 +1,23 @@
 "use client";
 
 import React, { useState, useEffect } from 'react';
-import { Badge } from '@/components/ui/Badge';
+import '@/components/ui/Badge';
 import { CompanyViewPage } from '@/components/company/CompanyViewPage';
 import { mapProjectToCompany } from '@/components/views/ProvenProjectsGallery';
 import { ProvenProjectsTable } from '@/components/features/business/ProvenProjectsTable';
 import { fetchPublicJson, prefetchPublicJson } from '@/lib/publicData';
+import type { PublicProject } from '@/types/publicProject';
 import { Loader2 } from 'lucide-react';
 
 interface FailedProjectsGalleryProps {
   setSubTabLabel?: (label: string | null) => void;
-  initialProjects?: any[];
+  initialProjects?: PublicProject[];
 }
 
 export const FailedProjectsGallery: React.FC<FailedProjectsGalleryProps> = ({ setSubTabLabel, initialProjects }) => {
-  const [projectsList, setProjectsList] = useState<any[]>(initialProjects || []);
+  const [projectsList, setProjectsList] = useState<PublicProject[]>(initialProjects || []);
   const [isLoading, setIsLoading] = useState(!initialProjects);
-  const [selectedProject, setSelectedProject] = useState<any | null>(null);
+  const [selectedProject, setSelectedProject] = useState<PublicProject | null>(null);
 
   useEffect(() => {
     if (selectedProject) {
@@ -47,7 +48,7 @@ export const FailedProjectsGallery: React.FC<FailedProjectsGalleryProps> = ({ se
     const loadData = async () => {
       try {
         setIsLoading(!initialProjects);
-        const list = initialProjects || await fetchPublicJson<any[]>('/api/public-data/failed-projects');
+        const list = initialProjects || await fetchPublicJson<PublicProject[]>('/api/public-data/failed-projects');
         setProjectsList(list);
 
         // Check if there is a specific project in the URL
@@ -55,7 +56,7 @@ export const FailedProjectsGallery: React.FC<FailedProjectsGalleryProps> = ({ se
         const projectId = params.get('project');
 
         if (projectId) {
-          const projectDetails = await fetchPublicJson<any>(`/data/failed-projects/${projectId}.json`);
+          const projectDetails = await fetchPublicJson<PublicProject>(`/data/failed-projects/${projectId}.json`);
           setSelectedProject(projectDetails);
         }
       } catch (err) {
@@ -68,7 +69,7 @@ export const FailedProjectsGallery: React.FC<FailedProjectsGalleryProps> = ({ se
     loadData();
   }, [initialProjects]);
 
-  const handleProjectSelect = async (project: any | null) => {
+  const handleProjectSelect = async (project: PublicProject | null) => {
     if (!project) {
       setSelectedProject(null);
       const url = new URL(window.location.href);
@@ -79,7 +80,7 @@ export const FailedProjectsGallery: React.FC<FailedProjectsGalleryProps> = ({ se
 
     try {
       const projectId = project.slug || project.id;
-      const fullProject = await fetchPublicJson<any>(`/data/failed-projects/${projectId}.json`);
+      const fullProject = await fetchPublicJson<PublicProject>(`/data/failed-projects/${projectId}.json`);
       setSelectedProject(fullProject);
       prefetchPublicJson('/api/public-data/proven-projects');
 

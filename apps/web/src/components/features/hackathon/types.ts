@@ -1,4 +1,5 @@
-import React from 'react';
+import 'react';
+import type { LucideIcon } from 'lucide-react';
 
 export type TaskId =
   | 'target'
@@ -29,7 +30,7 @@ export interface HackathonState {
   startTime: number | null;
   currentStage: number;
   taskStatus: Record<TaskId, boolean>;
-  answers: Record<string, any>;
+  answers: Record<string, unknown>;
   selectedOpportunityId: string;
   intensityScore: number;
   lastActivity: number;
@@ -125,7 +126,7 @@ export interface SprintTask {
   title: string;
   detail: string;
   placeholder: string;
-  icon: any;
+  icon: LucideIcon;
   type?: 'text' | 'swot' | 'list' | 'financial' | 'table';
 }
 

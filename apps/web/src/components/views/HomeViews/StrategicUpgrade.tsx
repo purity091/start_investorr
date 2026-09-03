@@ -1,19 +1,11 @@
 import React from 'react';
-import { 
-  Sparkles, 
-  Zap, 
-  FileCheck, 
-  ShieldCheck, 
-  ArrowRight,
-  Crown,
-  Star
-} from 'lucide-react';
+import { Zap, FileCheck, ShieldCheck, ArrowRight, Crown, Star } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════
    STRATEGIC UPGRADE — "Premium Command Access"
    ═══════════════════════════════════════════════════════════════ */
 
-export const StrategicUpgrade = ({ setActiveTab }: any) => {
+export const StrategicUpgrade = ({ setActiveTab }: { setActiveTab: (tab: string) => void }) => {
   const features = [
     {
       icon: Zap,

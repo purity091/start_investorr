@@ -1,22 +1,7 @@
 import React from "react";
-import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
-import { 
-  BarChart3, 
-  AlertTriangle, 
-  Activity, 
-  Zap, 
-  Target, 
-  ShieldAlert, 
-  Rocket, 
-  Compass, 
-  TrendingUp, 
-  Search,
-  CheckCircle2,
-  AlertCircle,
-  ArrowRight,
-  Lightbulb
-} from "lucide-react";
-import { Badge } from "@/components/ui/Badge";
+import { BaseCard, CardHeader, CardBody } from "./CardDesignSystem";
+import { BarChart3, AlertTriangle, Activity, Zap, Target, ShieldAlert, Compass, TrendingUp, CheckCircle2, AlertCircle, ArrowRight, Lightbulb } from "lucide-react";
+import "@/components/ui/Badge";
 
 export const StrategicPulseResults = () => {
   return (
@@ -188,7 +173,7 @@ export const StrategicPulseResults = () => {
 
           <div className="mt-4 p-4 bg-primary text-primary-foreground rounded-xl">
              <div className="text-xs opacity-80 font-medium mb-1">بصيرة استراتيجية قوية</div>
-             <div className="text-xs sm:text-sm font-bold">أنت لا تحتاج إلى مطعم مادي كامل في هذه المرحلة؛ أنت تحتاج أولاً إلى "إثبات الطلب" (Proof of Demand).</div>
+             <div className="text-xs sm:text-sm font-bold">أنت لا تحتاج إلى مطعم مادي كامل في هذه المرحلة؛ أنت تحتاج أولاً إلى &quot;إثبات الطلب&quot; (Proof of Demand).</div>
           </div>
         </CardBody>
       </BaseCard>
@@ -230,7 +215,7 @@ export const StrategicPulseResults = () => {
 
 // --- HELPER COMPONENTS (BORDERLESS SHADCN) ---
 
-const DataMiniCard = ({ label, value, subValue, icon, color }: any) => (
+const DataMiniCard = ({ label, value, subValue, icon, color }: { label: string; value: React.ReactNode; subValue: React.ReactNode; icon: React.ReactNode; color: string }) => (
   <div className="p-3.5 bg-muted/40 rounded-xl flex flex-col gap-1">
     <div className="flex justify-between items-center mb-1">
        <span className="text-[11px] font-semibold text-muted-foreground">{label}</span>
@@ -241,7 +226,7 @@ const DataMiniCard = ({ label, value, subValue, icon, color }: any) => (
   </div>
 );
 
-const AlertBox = ({ type, title, text }: any) => {
+const AlertBox = ({ type, title, text }: { type: string; title: string; text: string }) => {
   const isWarning = type === "warning";
   const isDanger = type === "danger";
   const bgClass = isWarning ? "bg-amber-500/10 text-amber-900 dark:text-amber-300" : isDanger ? "bg-rose-500/10 text-rose-900 dark:text-rose-300" : "bg-primary/10 text-primary-900";
@@ -254,7 +239,7 @@ const AlertBox = ({ type, title, text }: any) => {
   );
 };
 
-const ProgressBar = ({ progress, label }: any) => (
+const ProgressBar = ({ progress, label }: { progress: number; label: string }) => (
   <div className="my-4 space-y-1.5">
     <div className="flex justify-between text-xs font-semibold">
        <span>{label}</span>
@@ -266,7 +251,7 @@ const ProgressBar = ({ progress, label }: any) => (
   </div>
 );
 
-const StatusItem = ({ status, label }: any) => {
+const StatusItem = ({ status, label }: { status: string; label: string }) => {
   const bgClass = status === "success" ? "bg-emerald-500" : status === "warning" ? "bg-amber-500" : "bg-rose-500";
   return (
     <div className="flex items-center gap-2 text-xs font-medium text-foreground">
@@ -276,14 +261,14 @@ const StatusItem = ({ status, label }: any) => {
   );
 };
 
-const ReasonCard = ({ title, desc }: any) => (
+const ReasonCard = ({ title, desc }: { title: string; desc: string }) => (
   <div className="p-3 bg-card rounded-xl">
      <div className="text-xs font-bold text-foreground mb-0.5">{title}</div>
      <div className="text-[11px] font-medium text-muted-foreground">{desc}</div>
   </div>
 );
 
-const KPIMiniBox = ({ label, value, sub }: any) => (
+const KPIMiniBox = ({ label, value, sub }: { label: string; value: React.ReactNode; sub: React.ReactNode }) => (
   <div className="p-3 bg-muted/40 rounded-xl text-center space-y-0.5">
      <div className="text-[11px] font-semibold text-muted-foreground">{label}</div>
      <div className="text-sm font-bold text-foreground">{value}</div>
@@ -291,7 +276,7 @@ const KPIMiniBox = ({ label, value, sub }: any) => (
   </div>
 );
 
-const CheckItem = ({ text }: any) => (
+const CheckItem = ({ text }: { text: string }) => (
   <div className="flex items-center gap-2 text-xs font-medium text-foreground">
      <CheckCircle2 size={14} className="text-emerald-600 shrink-0" />
      <span>{text}</span>

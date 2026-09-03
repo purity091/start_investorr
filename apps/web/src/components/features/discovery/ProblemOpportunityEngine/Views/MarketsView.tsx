@@ -1,9 +1,9 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Globe, ChevronLeft, Target, AlertCircle, ArrowLeft, Search, AlertTriangle, TrendingUp } from 'lucide-react';
-import { CONTINENTS, COUNTRIES, DATA } from '../constants';
-import { Problem } from '../types';
-import { ScoreBadge, getPainTag, CountryTag, CountryList } from '../SubComponents';
+import { ChevronLeft, Search } from 'lucide-react';
+import { CONTINENTS, COUNTRIES } from '../constants';
+import { Problem, Sector } from '../types';
+import '../SubComponents';
 import { MinimalistCard } from '../MinimalistCard';
 
 interface MarketsViewProps {
@@ -13,13 +13,12 @@ interface MarketsViewProps {
   marketSearchTerm: string;
   currentMarketPage: number;
   ITEMS_PER_PAGE: number;
-  setView: (v: any) => void;
-  setSelectedContinent: (v: string) => void;
+  setView: (v: string) => void;
   setSelectedMarket: (v: string) => void;
   setMarketSearchTerm: (v: string) => void;
   setCurrentMarketPage: (v: number) => void;
-  distributedData: any[];
-  goToOpportunity: (prob: Problem, fromView: any) => void;
+  distributedData: Sector[];
+  goToOpportunity: (prob: Problem, fromView: string) => void;
 }
 
 export const MarketsView: React.FC<MarketsViewProps> = ({
@@ -30,7 +29,6 @@ export const MarketsView: React.FC<MarketsViewProps> = ({
   currentMarketPage,
   ITEMS_PER_PAGE,
   setView,
-  setSelectedContinent,
   setSelectedMarket,
   setMarketSearchTerm,
   setCurrentMarketPage,
@@ -38,14 +36,14 @@ export const MarketsView: React.FC<MarketsViewProps> = ({
   goToOpportunity
 }) => {
   const marketProblems = React.useMemo(() => {
-    const all: any[] = [];
-    distributedData.forEach(sec => sec.subs.forEach((sub: any) => sub.problems.forEach((p: any) => {
+    const all: Array<Problem & { sectorColor: string; subName: string }> = [];
+    distributedData.forEach(sec => sec.subs.forEach(sub => sub.problems.forEach(p => {
       if ((selectedMarket === 'ALL' || p.countries.includes(selectedMarket || '') || p.countries.includes('ALL'))) {
          all.push({ ...p, sectorName: sec.name, sectorColor: sec.color, subName: sub.name });
       }
     })));
     return all.filter(p => p.title.includes(marketSearchTerm) || p.desc.includes(marketSearchTerm));
-  }, [selectedMarket, marketSearchTerm]);
+  }, [distributedData, selectedMarket, marketSearchTerm]);
 
   const currentMarketList = marketProblems.slice((currentMarketPage - 1) * ITEMS_PER_PAGE, currentMarketPage * ITEMS_PER_PAGE);
 

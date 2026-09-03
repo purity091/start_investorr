@@ -1,11 +1,6 @@
 
 import React, { useState } from 'react';
-import { 
-  Search, LayoutGrid, List, Plus, 
-  MoreVertical, FileText, CheckCircle2, 
-  Clock, TrendingUp, Archive, 
-  Edit3, Eye, Briefcase, ChevronRight
-} from 'lucide-react';
+import { Search, LayoutGrid, List, Plus, MoreVertical, FileText, CheckCircle2, Clock, Archive, Edit3, Eye, Briefcase, ChevronRight } from 'lucide-react';
 
 interface Plan {
   id: string;
@@ -26,7 +21,7 @@ const MOCK_PLANS: Plan[] = [
   { id: '6', title: 'خطة عمل jdsj', status: 'draft', progress: 0, chapters: 6, lastEdited: 'منذ أسبوع', category: 'أخرى' },
 ];
 
-export const PlansDashboard: React.FC<any> = (props) => {
+export const PlansDashboard: React.FC = () => {
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [searchTerm, setSearchTerm] = useState('');
 

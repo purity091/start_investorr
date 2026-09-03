@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Cloud, Globe, TrendingUp, Zap, Server, Shield, Database } from 'lucide-react';
+import { Cloud, Globe, TrendingUp, Zap, Server, Database } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الحوسبة والسحابة الرقمية',
@@ -100,5 +100,5 @@ const config: SectorDashboardProps = {
   tags: ['CloudComputing', 'IaaS', 'PaaS', 'SaaS', 'EdgeComputing', 'DataCenters', 'DigitalInfrastructure']
 };
 
-const CloudServicesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const CloudServicesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default CloudServicesDashboard;

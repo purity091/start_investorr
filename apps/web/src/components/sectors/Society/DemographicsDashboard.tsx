@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Users, Globe, Activity, Heart, BarChart3, TrendingUp, Baby, Home } from 'lucide-react';
+import { Users, Globe, Activity, Heart, Baby, Home } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الديموغرافيا والسكان',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Demographics', 'Population', 'Migration', 'Poverty', 'Life Expectancy', 'Census'],
 };
 
-const DemographicsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const DemographicsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default DemographicsDashboard;

@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Esports', 'Gaming', 'CompetitiveGaming', 'Streaming', 'DigitalEntertainment', 'GameIndustry', 'AIinGaming']
 };
 
-const EsportsGamingIndustryDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const EsportsGamingIndustryDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default EsportsGamingIndustryDashboard;

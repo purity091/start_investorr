@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['AI', 'ArtificialIntelligence', 'MachineLearning', 'GenerativeAI', 'LLM', 'AIAgents', 'DeepLearning']
 };
 
-const ArtificialIntelligenceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ArtificialIntelligenceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default ArtificialIntelligenceDashboard;

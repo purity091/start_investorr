@@ -1,15 +1,5 @@
 import React from 'react';
-import { 
-  Zap, 
-  ArrowRight, 
-  AlertCircle, 
-  Lightbulb, 
-  DollarSign, 
-  TrendingUp, 
-  Activity,
-  Box,
-  CircleDot
-} from 'lucide-react';
+import { ArrowRight, DollarSign, TrendingUp, Activity, Box, CircleDot, type LucideIcon } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════
    UNICORN ANATOMY — "Blueprint Lab"
@@ -48,7 +38,18 @@ const cases = [
   }
 ];
 
-const AnatomyCard = ({ data, onClick }: { data: any; onClick: () => void }) => (
+interface AnatomyData {
+  name: string;
+  sector: string;
+  valuation: string;
+  problem: string;
+  solution: string;
+  impact: string;
+  icon: LucideIcon;
+  color: string;
+}
+
+const AnatomyCard = ({ data, onClick }: { data: AnatomyData; onClick: () => void }) => (
   <div 
     onClick={onClick}
     className="bg-white border border-slate-100 rounded-2xl relative overflow-hidden group hover:shadow-lg transition-all duration-300 cursor-pointer"

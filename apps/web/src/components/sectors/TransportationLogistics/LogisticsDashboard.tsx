@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            يمثل "الميل الأخير" التحدي الأكبر والأغلى في اللوجستيات. تتبارى الشركات في استخدام الذكاء الاصطناعي لتحسين مسارات التوصيل وأتمتة المستودعات لتقليل الزمن اللازم لوصول الطرود للعملاء.
+            يمثل &quot;الميل الأخير&quot; التحدي الأكبر والأغلى في اللوجستيات. تتبارى الشركات في استخدام الذكاء الاصطناعي لتحسين مسارات التوصيل وأتمتة المستودعات لتقليل الزمن اللازم لوصول الطرود للعملاء.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Logistics', '3PL', 'Last-Mile', 'UPS', 'FedEx', 'DHL', 'Supply Chain', 'Cold Chain'],
 };
 
-const LogisticsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const LogisticsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default LogisticsDashboard;

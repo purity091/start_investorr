@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Calendar, Gift, Star, Moon, Sun, ShoppingCart, BarChart3, TrendingUp, Map } from 'lucide-react';
+import { Calendar, Gift, Star, Moon, Sun, ShoppingCart, TrendingUp, Map } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'العطلات الرسمية والدينية',
@@ -26,7 +26,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            تختلف العطلات الرسم والدينية من بلد لآخر، وتلعب دوراً محورياً في تعزيز الروابط الاجتماعية وتحفيز النشاط الاقتصادي. فبينما تتعلق بعض العطلات بأديان محددة (مثل رمضان والكريسماس)، تكتسب مناسبات أخرى مثل "عيد الحب" شعبية تجارية عالمية مطردة.
+            تختلف العطلات الرسم والدينية من بلد لآخر، وتلعب دوراً محورياً في تعزيز الروابط الاجتماعية وتحفيز النشاط الاقتصادي. فبينما تتعلق بعض العطلات بأديان محددة (مثل رمضان والكريسماس)، تكتسب مناسبات أخرى مثل &quot;عيد الحب&quot; شعبية تجارية عالمية مطردة.
           </p>
           <div className="p-6 bg-amber-50 rounded-2xl border border-amber-100 flex items-start gap-4">
              <ShoppingCart className="text-amber-600 shrink-0 mt-1" size={24} />
@@ -108,6 +108,6 @@ const config: SectorDashboardProps = {
   tags: ['Holidays', 'Traditions', 'Christmas', 'Ramadan', 'Lunar New Year', 'Gifts'],
 };
 
-const HolidaysDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HolidaysDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HolidaysDashboard;

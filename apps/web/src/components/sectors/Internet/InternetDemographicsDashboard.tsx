@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            يعتبر جيل Z (16-24 عاماً) هم "المواطنون الرقميون" الأكثر نشاطاً، بينما يقضي جيل الألفية والجيل X وقتاً أقل نسبياً مقارنة بالأصغر سناً.
+            يعتبر جيل Z (16-24 عاماً) هم &quot;المواطنون الرقميون&quot; الأكثر نشاطاً، بينما يقضي جيل الألفية والجيل X وقتاً أقل نسبياً مقارنة بالأصغر سناً.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Internet Users', 'Demographics', 'Online Behavior', 'Mobile Share', 'Penetration Rate'],
 };
 
-const InternetDemographicsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const InternetDemographicsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default InternetDemographicsDashboard;

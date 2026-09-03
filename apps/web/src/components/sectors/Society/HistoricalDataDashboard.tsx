@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { History, Landmark, ShieldCheck, Microscope, BarChart3, TrendingUp, Globe, Clock } from 'lucide-react';
+import { History, Landmark, ShieldCheck, Microscope, BarChart3, Globe, Clock } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'البيانات التاريخية',
@@ -52,7 +52,7 @@ const config: SectorDashboardProps = {
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Clock className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-blue-900 leading-tight">التاريخ من "الأسفل إلى الأعلى"</p>
+                <p className="font-bold text-blue-900 leading-tight">التاريخ من &quot;الأسفل إلى الأعلى&quot;</p>
                 <p className="text-sm text-blue-700/80 mt-2">
                   أصبح دراسة تجارب الأفراد داخل الفئات أو المجتمعات أكثر شعبية، مما وسع معرفتنا الجماعية بالماضي بما يتجاوز مجرد سرد سير القادة والملوك.
                 </p>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['History', 'Leadership', 'War', 'Pandemics', 'Global Trade', 'Demographic Transition'],
 };
 
-const HistoricalDataDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const HistoricalDataDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default HistoricalDataDashboard;

@@ -1,19 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import {
-  ArrowLeft,
-  Briefcase,
-  CheckCircle2,
-  ChevronDown,
-  CircleX,
-  Download,
-  FileText,
-  Layers3,
-  Sparkles,
-  Share2,
-  Target,
-} from 'lucide-react';
+import { ArrowLeft, Briefcase, CheckCircle2, ChevronDown, CircleX, FileText, Layers3, Sparkles, Share2, Target } from 'lucide-react';
 import { useProjectWorkspace } from '../../../features/workspace/ProjectWorkspaceContext';
-import { Badge } from '../../ui/Badge';
+import '../../ui/Badge';
 import { Button } from '../../ui/Button';
 
 interface BrandIdentityStudioProps {
@@ -1390,84 +1378,6 @@ const TopCard = ({
   </div>
 );
 
-const LiveIdentityBoard = ({
-  projectName,
-  sectorLabel,
-  selectedProjectType,
-  selectedPersonality,
-  selectedColorSystem,
-  selectedTypography,
-  selectedLogoDirection,
-  selectedApplicationFocus,
-}: {
-  projectName: string;
-  sectorLabel: string;
-  selectedProjectType: string;
-  selectedPersonality: string;
-  selectedColorSystem: SelectOption;
-  selectedTypography: string;
-  selectedLogoDirection: string;
-  selectedApplicationFocus: string;
-}) => (
-  <aside className="border-t border-slate-200 bg-slate-50 p-5 sm:p-6 xl:border-r xl:border-t-0 xl:p-8">
-    <div className="xl:sticky xl:top-8">
-      <div className="rounded-[1.75rem] border border-slate-200 bg-white p-5 shadow-sm">
-        <p className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">لوحة الهوية الحية</p>
-        <h2 className="mt-3 text-2xl font-black text-slate-950">{projectName}</h2>
-        <p className="mt-2 text-[13px] font-bold text-slate-600">{sectorLabel}</p>
-
-        <div className="mt-6 rounded-[1.75rem] border border-slate-200 bg-slate-950 p-5 text-white sm:p-6">
-          <div className="flex items-start justify-between gap-4">
-            <div>
-              <p className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">شكل الهوية الحالي</p>
-              <p className="mt-3 text-xl font-black">{selectedPersonality}</p>
-            </div>
-            <span className="rounded-full bg-white/10 px-3 py-1 text-[10px] font-black">
-              {selectedProjectType}
-            </span>
-          </div>
-
-          <div className="mt-8 rounded-[1.5rem] bg-white px-6 py-8 text-center text-slate-950">
-            <p className="text-[11px] font-black uppercase tracking-[0.16em] text-slate-400">هوية أولية</p>
-            <p className="mt-4 text-3xl font-black tracking-tight">{projectName}</p>
-            <p className="mt-2 text-sm font-bold text-slate-500">{selectedLogoDirection}</p>
-            <div className="mt-6 flex flex-wrap justify-center gap-3">
-              {(selectedColorSystem.swatches ?? []).map((color) => (
-                <span
-                  key={color}
-                  className="h-10 w-10 rounded-full border-4 border-white shadow-sm"
-                  style={{ backgroundColor: color }}
-                />
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-5 grid gap-3 sm:grid-cols-2 xl:grid-cols-1">
-          <BoardRow label="الألوان" value={selectedColorSystem.title} />
-          <BoardRow label="الخطوط" value={selectedTypography} />
-          <BoardRow label="الشعار" value={selectedLogoDirection} />
-          <BoardRow label="أولوية التطبيق" value={selectedApplicationFocus} />
-        </div>
-
-        <div className="mt-5 rounded-[1.5rem] border border-dashed border-slate-300 bg-slate-50 p-4">
-          <p className="text-sm font-black text-slate-900">كيف تستفيد من هذه اللوحة؟</p>
-          <p className="mt-2 text-[13px] font-bold leading-7 text-slate-600">
-            كلما غيّرت اختياراً في أي مرحلة، تتحدث هذه اللوحة فوراً لتريك اتجاه الهوية النهائي على الشاشات الكبيرة
-            بدون الحاجة إلى النزول حتى الملخص الأخير.
-          </p>
-        </div>
-      </div>
-    </div>
-  </aside>
-);
-
-const BoardRow = ({ label, value }: { label: string; value: string }) => (
-  <div className="flex items-center justify-between gap-4 rounded-[1.25rem] border border-slate-200 bg-slate-50 px-4 py-3">
-    <span className="text-[11px] font-black uppercase tracking-[0.14em] text-slate-400">{label}</span>
-    <span className="text-[13px] font-black text-slate-900">{value}</span>
-  </div>
-);
 
 const SummaryChoice = ({ label, value }: { label: string; value: string }) => (
   <div className="rounded-[1.5rem] border border-slate-200 bg-slate-50 p-4">
@@ -1511,4 +1421,3 @@ const ReportLine = ({ label, value }: { label: string; value: string }) => (
     <span className="text-base font-black text-slate-800">{value}</span>
   </div>
 );
-

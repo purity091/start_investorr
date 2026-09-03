@@ -32,20 +32,16 @@ import { Input } from '@/components/ui/Input';
 import {
   ChevronDown,
   Sparkles,
-  Bot,
   LayoutGrid,
-  Palette,
   Calculator,
   Compass,
   TrendingDown,
   BookOpen,
-  HelpCircle,
   ArrowLeft,
   Search,
   Menu,
   X,
   Target,
-  ShieldCheck,
   Building2,
   DollarSign,
   Laptop,
@@ -59,6 +55,7 @@ import {
 } from 'lucide-react';
 import { useAuthModal } from '@/features/auth/AuthModalContext';
 import { useAuth } from '@/features/auth/AuthContext';
+import { latestRelease } from '@/data/latestRelease';
 import { cn } from '@/lib/utils';
 
 export const LandingNavbar: React.FC = () => {
@@ -75,7 +72,6 @@ export const LandingNavbar: React.FC = () => {
   const isFeaturesActive = activeDropdown === 'features' || currentPath === '/features';
   const isDatabasesActive = activeDropdown === 'databases' || ['/saas-ideas', '/micro-saas-ideas', '/proven-projects', '/failed-projects'].includes(currentPath);
   const isMarketDiscoveryActive = currentPath === '/market-discovery';
-  const isAcademyActive = currentPath === '/platform-academy';
   const isChangelogActive = currentPath === '/changelog';
   const isPricingActive = currentPath === '/pricing-plans' || currentPath === '/pricing';
 
@@ -87,7 +83,6 @@ export const LandingNavbar: React.FC = () => {
 
   const userEmail = profile?.email || user?.email || '';
   const userAvatar = user?.user_metadata?.avatar_url || user?.user_metadata?.picture || '';
-  const userInitials = userName ? userName.trim().charAt(0).toUpperCase() : 'ح';
 
   const dropdownTimeoutRef = React.useRef<NodeJS.Timeout | null>(null);
 
@@ -148,9 +143,9 @@ export const LandingNavbar: React.FC = () => {
         <div className="bg-primary text-primary-foreground text-xs py-2 px-4 flex items-center justify-between shadow-2xs font-medium">
           <div className="container mx-auto flex items-center justify-center gap-2 text-center text-[11px] sm:text-xs whitespace-nowrap overflow-hidden">
             <Badge variant="secondary" className="bg-white/20 text-white hover:bg-white/30 text-[10px] font-bold px-2 py-0.5 border-none shrink-0">
-              جديد v2.5
+              جديد {latestRelease.version}
             </Badge>
-            <span className="truncate">تم إطلاق ميزة مشاركة الخطط ونماذج العمل آمنياً + بناء 10 دراسات جدوى بـ 0$!</span>
+            <span className="truncate">{latestRelease.announcement}</span>
             <Link href="/changelog" className="font-extrabold underline underline-offset-4 hover:opacity-90 transition-opacity shrink-0 hidden md:inline">
               استكشف سجل التغييرات والميزات الجديدة ←
             </Link>
@@ -879,7 +874,7 @@ export const LandingNavbar: React.FC = () => {
                 })
               ) : (
                 <div className="p-8 text-center text-xs text-muted-foreground font-medium">
-                  لم نجد نتائج مطابقة لـ "{searchQuery}"
+                  لم نجد نتائج مطابقة لـ &quot;{searchQuery}&quot;
                 </div>
               )}
             </div>

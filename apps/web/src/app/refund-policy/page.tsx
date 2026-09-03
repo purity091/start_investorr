@@ -1,7 +1,7 @@
 import React from 'react';
 import { PublicLayout } from '@/components/layout/PublicLayout';
-import { RefreshCw, ShieldCheck, CheckCircle2, CreditCard, Clock, Mail, RotateCcw } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
+import { RefreshCw, CheckCircle2, CreditCard, Clock, Mail } from 'lucide-react';
+import '@/components/ui/Badge';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata = createMetadata({
@@ -67,7 +67,7 @@ export default function RefundPolicyPage() {
                   <span>2. حرية إلغاء الاشتراك في أي وقت</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium">
-                  يمكنك إلغاء التجديد التلقائي لاشتراكك في أي وقت بنقرة زر من قسم "إعدادات الحساب" دون أي رسوم إلغاء أو جزاءات. تستمر في الاستفادة من مميزات باقتك الحالية حتى نهاية الدورة المدفوعة.
+                  يمكنك إلغاء التجديد التلقائي لاشتراكك في أي وقت بنقرة زر من قسم &quot;إعدادات الحساب&quot; دون أي رسوم إلغاء أو جزاءات. تستمر في الاستفادة من مميزات باقتك الحالية حتى نهاية الدورة المدفوعة.
                 </p>
               </div>
 

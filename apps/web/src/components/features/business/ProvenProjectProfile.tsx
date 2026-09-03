@@ -10,50 +10,7 @@ import {
   TableRow,
   TableCell,
 } from '@/components/ui/table';
-import {
-  ArrowRight,
-  CheckCircle2,
-  DollarSign,
-  Globe,
-  ExternalLink,
-  Lightbulb,
-  Rocket,
-  Settings,
-  Building2,
-  UserCircle2,
-  Code,
-  ShieldCheck,
-  FileText,
-  Check,
-  TrendingUp,
-  Database,
-  Cloud,
-  Bot,
-  CreditCard,
-  Layout,
-  MonitorPlay,
-  Mails,
-  Link,
-  Boxes,
-  Zap,
-  BookOpen,
-  Fingerprint,
-  ChevronDown,
-  ChevronUp,
-  ChevronLeft,
-  PanelRightOpen,
-  Users,
-  Layers,
-  Briefcase,
-  MapPin,
-  Calendar,
-  Bookmark,
-  BookmarkCheck,
-  Sparkles,
-  Compass,
-  Store,
-  Loader2
-} from 'lucide-react';
+import { CheckCircle2, DollarSign, Globe, ExternalLink, Lightbulb, Settings, Building2, UserCircle2, Code, ShieldCheck, FileText, Check, TrendingUp, Database, Cloud, Bot, CreditCard, Layout, MonitorPlay, Mails, Link, Boxes, Zap, BookOpen, Fingerprint, ChevronDown, ChevronUp, ChevronLeft, PanelRightOpen, Users, Layers, MapPin, Calendar, Bookmark, BookmarkCheck, Compass, Loader2 } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { fetchPublicJson } from '@/lib/publicData';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -66,10 +23,114 @@ import {
   type PublicProjectBookmarkSource,
 } from '@/components/features/discovery/problemDetailStorage';
 
+interface ProfileSource {
+  title?: string;
+  label?: string;
+  url?: string;
+  publisher?: string;
+  coverage?: string;
+  source_type?: string;
+  type?: string;
+  source_locator?: string;
+  supports?: string | string[];
+}
+
+interface ProfileEvidence {
+  confidence?: unknown;
+  claim_type?: unknown;
+  calculation?: { formula?: unknown; rounded_display_value?: unknown };
+  evidence_summary?: unknown;
+  verification_status?: unknown;
+  source_references?: ProfileSource[];
+}
+
+interface ProfileVerification {
+  source_references?: ProfileSource[];
+  verified_on?: unknown;
+  important_notes?: unknown[];
+  source_policy?: unknown;
+}
+
+interface ProfileCompany {
+  [key: string]: unknown;
+  location?: string;
+  website?: string;
+  customer_type?: string;
+  business_model?: unknown;
+  founder?: unknown;
+  founders?: unknown;
+  started?: unknown;
+  employees?: unknown;
+  public_revenue_claim?: unknown;
+  funding?: unknown;
+  bootstrapped?: boolean;
+}
+
+interface ProfileFinancials {
+  [key: string]: unknown;
+  initial_investment?: unknown;
+  revenue_streams?: unknown;
+  valuation?: unknown;
+}
+
+interface ProfileDirectorySnapshot {
+  [key: string]: unknown;
+  monthly_revenue?: unknown;
+  monthly_traffic?: unknown;
+}
+
+interface ProfileOverview {
+  problem?: { text?: unknown; impact?: unknown };
+  solution?: { text?: unknown };
+}
+
+interface ProfileMarketData {
+  target_audience?: unknown;
+  growth_rate?: unknown;
+  market_size?: unknown;
+}
+
+interface ProfileLesson {
+  title?: unknown;
+  name?: unknown;
+  description?: unknown;
+  text?: unknown;
+  note?: unknown;
+  examples?: unknown;
+}
+
+interface ProfileRevenueTimeline {
+  date?: unknown;
+  amount?: unknown;
+  type?: unknown;
+  note?: unknown;
+}
+
+interface ProfileProject {
+  [key: string]: unknown;
+  id?: string;
+  slug?: string;
+  category?: string;
+  name?: string;
+  headline?: string;
+  website?: string;
+  company?: ProfileCompany;
+  financials?: ProfileFinancials;
+  directory_snapshot?: ProfileDirectorySnapshot;
+  overview?: ProfileOverview;
+  market_data?: ProfileMarketData;
+  verification?: ProfileVerification;
+  source_references?: ProfileSource[];
+  sources?: ProfileSource[];
+  evidence_map?: Record<string, ProfileEvidence>;
+  revenue_timeline?: ProfileRevenueTimeline[];
+  lessons?: Array<string | ProfileLesson>;
+}
+
 interface ProvenProjectProps {
-  project: any;
+  project: ProfileProject;
   onBack: () => void;
-  onSelectProject?: (project: any) => void;
+  onSelectProject?: (project: ProfileProject) => void;
   bookmarkSource?: PublicProjectBookmarkSource;
 }
 
@@ -449,14 +510,14 @@ const getCleanDomain = (url?: string): string => {
   }
 };
 
-export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: rawProject, onBack, onSelectProject, bookmarkSource = 'proven-projects' }) => {
+export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: rawProject, onSelectProject, bookmarkSource = 'proven-projects' }) => {
   const { user } = useAuth();
   const [activeId, setActiveId] = useState<string>('overview');
   const [isTocOpen, setIsTocOpen] = useState<boolean>(true);
   const [isSourcesOpen, setIsSourcesOpen] = useState<boolean>(false);
   const [isPolicyOpen, setIsPolicyOpen] = useState<boolean>(false);
   const [isQualityOpen, setIsQualityOpen] = useState<boolean>(false);
-  const [similarProjects, setSimilarProjects] = useState<any[]>([]);
+   const [similarProjects, setSimilarProjects] = useState<ProfileProject[]>([]);
   const [isLoadingSimilar, setIsLoadingSimilar] = useState<boolean>(true);
   const [isBookmarked, setIsBookmarked] = useState<boolean>(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -477,12 +538,12 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
     const loadSimilar = async () => {
       setIsLoadingSimilar(true);
       try {
-        const allProjects = await fetchPublicJson<any[]>('/api/public-data/proven-projects');
+         const allProjects = await fetchPublicJson<ProfileProject[]>('/api/public-data/proven-projects');
         if (Array.isArray(allProjects) && isMounted) {
           const currentId = (rawProject.id || rawProject.slug || '').toLowerCase();
 
           // Exclude current project
-          const candidates = allProjects.filter((p: any) => {
+           const candidates = allProjects.filter((p) => {
             const pId = (p.id || p.slug || '').toLowerCase();
             return pId && pId !== currentId;
           });
@@ -492,7 +553,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
           const tokens = catStr.split(/[\/\,\-\–\—\+]/).map((t: string) => t.trim()).filter(Boolean);
 
           // Compute relevance score for each candidate
-          const scored = candidates.map((p: any) => {
+           const scored = candidates.map((p) => {
             let score = 0;
             const pCat = (p.category || '').toLowerCase();
             const pHeadline = (p.headline || '').toLowerCase();
@@ -529,7 +590,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
 
     loadSimilar();
     return () => { isMounted = false; };
-  }, [rawProject.id, rawProject.slug, rawProject.category]);
+  }, [rawProject.id, rawProject.slug, rawProject.category, rawProject.company?.location]);
 
   useEffect(() => {
     let isMounted = true;
@@ -580,10 +641,10 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
 
   // Smartly resolve official website URL from all possible locations
   const officialSourceRef = (rawProject.source_references || rawProject.verification?.source_references || []).find(
-    (ref: any) => ref?.url && (ref?.source_type === 'official_company_website' || ref?.source_type?.includes('official'))
+    (ref: ProfileSource) => ref?.url && (ref?.source_type === 'official_company_website' || ref?.source_type?.includes('official'))
   );
   const officialSource = (rawProject.sources || []).find(
-    (s: any) => s?.url && (s?.type === 'official' || s?.source_type === 'official_company_website' || s?.source_type?.includes('official'))
+    (s: ProfileSource) => s?.url && (s?.type === 'official' || s?.source_type === 'official_company_website' || s?.source_type?.includes('official'))
   );
 
   const resolvedWebsite = rawProject.website || 
@@ -631,7 +692,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
         }
       ] : []
     ),
-    lessons: (rawProject.lessons || []).map((l: any) => {
+     lessons: (rawProject.lessons || []).map((l: string | ProfileLesson) => {
       if (typeof l === 'string') {
         const parts = l.split(': ');
         return {
@@ -649,7 +710,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
   };
 
   // Helper to generate standardized international Revenue Model details
-  const getGlobalRevenueModelInfo = (rawModel: any, customerType: string, category: string) => {
+  const getGlobalRevenueModelInfo = (rawModel: unknown, customerType: string, category: string) => {
     const modelText = getDisplayText(rawModel) || '';
     const textLower = (modelText + ' ' + (customerType || '') + ' ' + (category || '')).toLowerCase();
 
@@ -689,7 +750,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
     return { streams, summaryText };
   };
 
-  const getGlobalOperatingModelInfo = (rawLocation: any, customerType: string, category: string) => {
+  const getGlobalOperatingModelInfo = (rawLocation: unknown, customerType: string, category: string) => {
     const locText = getDisplayText(rawLocation) || '';
     const textLower = (locText + ' ' + (customerType || '') + ' ' + (category || '')).toLowerCase();
 
@@ -783,7 +844,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
 
   const allSourcesList: Array<{ title: string; url: string; publisher?: string; locator?: string; supports?: string }> = [];
 
-  (project.sources || []).forEach((src: any) => {
+  (project.sources || []).forEach((src: ProfileSource) => {
     allSourcesList.push({
       title: src.title || src.label || 'مصدر رسمي',
       url: src.url,
@@ -792,16 +853,16 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
     });
   });
 
-  Object.values(evidenceMap).forEach((evItem: any) => {
+  Object.values(evidenceMap).forEach((evItem: ProfileEvidence) => {
     if (evItem?.source_references && Array.isArray(evItem.source_references)) {
-      evItem.source_references.forEach((ref: any) => {
+      evItem.source_references.forEach((ref: ProfileSource) => {
         if (ref?.url && !allSourcesList.some(s => s.url === ref.url)) {
           allSourcesList.push({
             title: ref.title || 'مرجع إثبات',
             url: ref.url,
             publisher: ref.publisher,
             locator: ref.source_locator,
-            supports: ref.supports
+            supports: Array.isArray(ref.supports) ? ref.supports.join(' â€¢ ') : ref.supports
           });
         }
       });
@@ -809,7 +870,6 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
   });
 
   const foundersText = getDisplayText(project.company.founder || project.company.founders) || 'غير مذكور رسمياً';
-  const hasVerifiedFounder = foundersText && !foundersText.includes('غير مذكور');
   const hasVerifiedYear = project.company.started && !String(project.company.started).includes('غير');
   const employeesText = getDisplayText(project.company.employees) || 'غير مفصح عنه';
   const locationInfo = getCountryInfo(getDisplayText(project.company.location));
@@ -1337,8 +1397,8 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
                   </CardTitle>
 
                   {modelEvidence && (
-                    <Badge variant="outline" className={cn("text-[10px] font-bold py-0.5 px-2.5 rounded-md", getStatusMeta(modelEvidence.verification_status).className)}>
-                      {getStatusMeta(modelEvidence.verification_status).label}
+                     <Badge variant="outline" className={cn("text-[10px] font-bold py-0.5 px-2.5 rounded-md", getStatusMeta(String(modelEvidence.verification_status)).className)}>
+                       {getStatusMeta(String(modelEvidence.verification_status)).label}
                     </Badge>
                   )}
                 </div>
@@ -1425,8 +1485,8 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
                   </CardTitle>
 
                   {locationEvidence && (
-                    <Badge variant="outline" className={cn("text-[10px] font-bold py-0.5 px-2.5 rounded-md", getStatusMeta(locationEvidence.verification_status).className)}>
-                      {getStatusMeta(locationEvidence.verification_status).label}
+                     <Badge variant="outline" className={cn("text-[10px] font-bold py-0.5 px-2.5 rounded-md", getStatusMeta(String(locationEvidence.verification_status)).className)}>
+                       {getStatusMeta(String(locationEvidence.verification_status)).label}
                     </Badge>
                   )}
                 </div>
@@ -1502,7 +1562,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-4 sm:p-6 space-y-4">
-                {project.revenue_timeline.map((rt: any, i: number) => (
+                {project.revenue_timeline.map((rt: ProfileRevenueTimeline, i: number) => (
                   <div key={i} className="p-4 rounded-xl border border-emerald-100 bg-emerald-50/20 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="space-y-1">
                       <div className="flex items-center gap-2">
@@ -1730,16 +1790,16 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
                 </CardTitle>
               </CardHeader>
               <CardContent className="p-4 sm:p-6 space-y-3">
-                {project.lessons.map((item: any, i: number) => (
+                {project.lessons.map((item: ProfileLesson, i: number) => (
                   <div key={i} className="p-4 rounded-xl bg-background border border-amber-200/60 shadow-xs flex items-start gap-3">
                     <div className="p-1 rounded bg-amber-100 text-amber-700 shrink-0 mt-0.5">
                       <Check className="size-4" />
                     </div>
                     <div className="space-y-1">
-                      <h4 className="font-bold text-foreground text-sm">{item.title}</h4>
+                       <h4 className="font-bold text-foreground text-sm">{getDisplayText(item.title)}</h4>
                       {item.description && (
                         <p className="text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
-                          {item.description}
+                           {getDisplayText(item.description)}
                         </p>
                       )}
                     </div>
@@ -1965,7 +2025,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
                         </TableRow>
                       </TableHeader>
                       <TableBody>
-                        {similarProjects.map((comp: any) => {
+                        {similarProjects.map((comp: ProfileProject) => {
                           const country = getCountryInfo(comp.company?.location || '');
                           const badgeLabel = (comp.category || 'شركة مماثلة').split('/')[0].trim();
                           const isVerified = Boolean(comp.verification || comp.evidence_map);
@@ -1992,7 +2052,7 @@ export const ProvenProjectProfile: React.FC<ProvenProjectProps> = ({ project: ra
                                       )}
                                     </span>
                                     <span className="text-[11px] text-muted-foreground truncate max-w-[200px]" title={comp.headline}>
-                                      {comp.headline || comp.company?.business_model || 'تحليل ومقارنة نشاط الشركة'}
+                                       {comp.headline || getDisplayText(comp.company?.business_model) || 'تحليل ومقارنة نشاط الشركة'}
                                     </span>
                                   </div>
                                 </div>

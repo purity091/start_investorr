@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Truck, Globe, TrendingUp, Zap, Box, Shield, ShoppingCart } from 'lucide-react';
+import { Truck, Globe, TrendingUp, Zap, Box, ShoppingCart } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'لوجستيات التجارة الإلكترونية وخدمات التنفيذ',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Logistics', 'Ecommerce', 'Fulfillment', 'SupplyChain', 'LastMile', 'Warehousing', 'DeliveryTech']
 };
 
-const EcommerceLogisticsFulfillmentDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const EcommerceLogisticsFulfillmentDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default EcommerceLogisticsFulfillmentDashboard;

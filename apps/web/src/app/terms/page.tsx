@@ -1,7 +1,7 @@
 import React from 'react';
 import { PublicLayout } from '@/components/layout/PublicLayout';
-import { FileText, ShieldCheck, Scale, CheckCircle2, Mail, Award, CreditCard, AlertCircle } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
+import { FileText, CheckCircle2, Mail, Award, CreditCard, AlertCircle } from 'lucide-react';
+import '@/components/ui/Badge';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata = createMetadata({

@@ -1,25 +1,6 @@
 import React, { useState } from 'react';
 import { motion } from 'framer-motion';
-import {
-  Trophy,
-  Target,
-  Zap,
-  Cpu,
-  TrendingUp,
-  Rocket,
-  ShieldCheck,
-  FileText,
-  ChevronRight,
-  Sparkles,
-  Users,
-  Globe,
-  Award,
-  Check,
-  Code,
-  Activity,
-  Layout,
-  Info,
-} from 'lucide-react';
+import { Trophy, Target, Zap, Cpu, TrendingUp, Rocket, ShieldCheck, FileText, ChevronRight, Sparkles, Users, Globe, Award } from 'lucide-react';
 
 interface HackathonIntroProps {
   onStart: () => void;

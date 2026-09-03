@@ -1,21 +1,6 @@
 import React from "react";
 import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
-import { 
-  Rocket, 
-  Target, 
-  TrendingUp, 
-  Users, 
-  Megaphone, 
-  Zap, 
-  BarChart, 
-  CheckCircle2,
-  ArrowRight,
-  TrendingDown,
-  Timer,
-  ShoppingBag,
-  Share2,
-  Trophy
-} from "lucide-react";
+import { Rocket, Target, TrendingUp, Users, Megaphone, Zap, BarChart, CheckCircle2, ArrowRight, Timer, Share2, Trophy } from "lucide-react";
 
 export const GrowthResults = () => {
   return (
@@ -129,7 +114,7 @@ export const GrowthResults = () => {
           <div style={{ background: "#eff6ff", padding: "20px", borderRadius: "16px", marginBottom: "24px" }}>
              <div style={{ fontSize: "16px", fontWeight: 900, color: "#1e40af", marginBottom: "8px" }}>الربح الحقيقي = العملاء المتكررين</div>
              <div style={{ fontSize: "13.5px", color: "#1e40af", fontWeight: 500, lineHeight: 1.5 }}>
-                تكلفة اكتساب العميل المتكرر تساوي "صفراً" تقريباً، وهم يشترون أكثر بنسبة 40% مع مرور الوقت.
+                تكلفة اكتساب العميل المتكرر تساوي &quot;صفراً&quot; تقريباً، وهم يشترون أكثر بنسبة 40% مع مرور الوقت.
              </div>
           </div>
 
@@ -262,41 +247,41 @@ export const GrowthResults = () => {
 
 // --- HELPER COMPONENTS ---
 
-const GrowthFactor = ({ label, isResult }: any) => (
+const GrowthFactor = ({ label, isResult = false }: { label: string; isResult?: boolean }) => (
   <div style={{ padding: isResult ? "12px 24px" : "12px 18px", background: isResult ? TOKENS.colors.secondary : "#fff", border: `1px solid ${isResult ? TOKENS.colors.secondary : TOKENS.colors.border}`, borderRadius: "14px", color: isResult ? "#fff" : TOKENS.colors.text.title, fontSize: "14px", fontWeight: 900 }}>
      {label}
   </div>
 );
 
-const AlertBox = ({ type, title, text }: any) => (
+const AlertBox = ({ title, text }: { type: string; title: string; text: string }) => (
   <div style={{ padding: "16px", background: "#eff6ff", borderRadius: "14px", border: "1px solid #dbeafe", marginTop: "12px" }}>
      <div style={{ fontSize: "13px", fontWeight: 900, color: "#1e40af", marginBottom: "4px" }}>{title}</div>
      <div style={{ fontSize: "13.5px", color: TOKENS.colors.text.body, fontWeight: 500, lineHeight: 1.5 }}>{text}</div>
   </div>
 );
 
-const CustomerTrait = ({ icon, text }: any) => (
+const CustomerTrait = ({ icon, text }: { icon: React.ReactNode; text: string }) => (
   <div style={{ padding: "12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "12px", display: "flex", flexDirection: "column", alignItems: "center", gap: 8, textAlign: "center" }}>
      <div style={{ color: TOKENS.colors.primary }}>{icon}</div>
      <div style={{ fontSize: "11px", fontWeight: 700, color: TOKENS.colors.text.title }}>{text}</div>
   </div>
 );
 
-const BoostCard = ({ title, desc }: any) => (
+const BoostCard = ({ title, desc }: { title: string; desc: string }) => (
   <div style={{ padding: "12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "14px", textAlign: "center" }}>
      <div style={{ fontSize: "13px", fontWeight: 800, color: TOKENS.colors.text.title, marginBottom: "4px" }}>{title}</div>
      <div style={{ fontSize: "10px", color: TOKENS.colors.text.muted, fontWeight: 600 }}>{desc}</div>
   </div>
 );
 
-const CheckItem = ({ text }: any) => (
+const CheckItem = ({ text }: { text: string }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "14px", fontWeight: 600 }}>
      <CheckCircle2 size={16} color={TOKENS.colors.secondary} />
      {text}
   </div>
 );
 
-const AdStrategyItem = ({ title, desc }: any) => (
+const AdStrategyItem = ({ title, desc }: { title: string; desc: string }) => (
   <div style={{ padding: "14px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "14px", display: "flex", alignItems: "center", gap: 12 }}>
      <div style={{ width: 8, height: 8, borderRadius: "50%", background: TOKENS.colors.primary }} />
      <div>
@@ -306,21 +291,21 @@ const AdStrategyItem = ({ title, desc }: any) => (
   </div>
 );
 
-const MetricBox = ({ label, val }: any) => (
+const MetricBox = ({ label, val }: { label: string; val: React.ReactNode }) => (
   <div style={{ flex: 1, padding: "16px", background: "#f8fafc", borderRadius: "16px", border: `1px solid ${TOKENS.colors.border}`, textAlign: "center" }}>
      <div style={{ fontSize: "11px", fontWeight: 800, color: TOKENS.colors.text.muted, marginBottom: "4px" }}>{label}</div>
      <div style={{ fontSize: "24px", fontWeight: 900, color: TOKENS.colors.text.title }}>{val}</div>
   </div>
 );
 
-const SprintStep = ({ text }: any) => (
+const SprintStep = ({ text }: { text: string }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: "13.5px", fontWeight: 600 }}>
      <Zap size={16} color={TOKENS.colors.warning} />
      {text}
   </div>
 );
 
-const ScaleCondition = ({ title, items, isGood }: any) => (
+const ScaleCondition = ({ title, items, isGood }: { title: string; items: string[]; isGood: boolean }) => (
   <div>
      <div style={{ fontSize: "14px", fontWeight: 900, color: isGood ? TOKENS.colors.secondary : TOKENS.colors.danger, marginBottom: "12px" }}>{title}</div>
      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -334,13 +319,13 @@ const ScaleCondition = ({ title, items, isGood }: any) => (
   </div>
 );
 
-const SmallBadge = ({ children }: any) => (
+const SmallBadge = ({ children }: { children: React.ReactNode }) => (
   <div style={{ padding: "6px 12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "100px", fontSize: "11px", fontWeight: 800, color: TOKENS.colors.text.muted }}>
      {children}
   </div>
 );
 
-const StatusItem = ({ status, label }: any) => {
+const StatusItem = ({ status, label }: { status: string; label: string }) => {
   const isDanger = status === "danger";
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 10 }}>

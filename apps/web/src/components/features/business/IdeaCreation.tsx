@@ -1,5 +1,5 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Activity, ArrowUpRight, CheckCircle2, DraftingCompass, RotateCcw, Rocket, Sparkles, Wand2 } from 'lucide-react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { Activity, ArrowUpRight, CheckCircle2, DraftingCompass, RotateCcw, Rocket, Wand2 } from 'lucide-react';
 import { FamilyFriendsMode } from '../../views/FamilyFriendsMode';
 import { BusinessModelCanvas } from './BusinessModelCanvas';
 import { MIT24Mode } from '../../views/MIT24Mode';
@@ -31,7 +31,7 @@ export const IdeaCreation: React.FC<{
   onBack: () => void;
   onBuildPlan?: () => void;
   initialMode?: CreationMode;
-}> = ({ onBack, onBuildPlan, initialMode }) => {
+}> = ({ onBuildPlan, initialMode }) => {
   const { workspace, updateWorkspace, flushWorkspace } = useProjectWorkspace();
   const [activeMode] = useState<CreationMode>(initialMode || 'ai');
   const savedModel = (workspace as typeof workspace & {
@@ -74,7 +74,7 @@ export const IdeaCreation: React.FC<{
   const [activeStageIndex, setActiveStageIndex] = useState(0);
   const resultTimeoutRef = useRef<number | null>(null);
 
-  const persistModel = (next: {
+  const persistModel = useCallback((next: {
     step?: 'input' | 'processing' | 'result';
     currentStep?: number;
     prompt?: string;
@@ -102,13 +102,13 @@ export const IdeaCreation: React.FC<{
         opportunitySummary: nextIdeaData.grandmaExplanation || nextPrompt || current.profile.opportunitySummary,
       },
     }));
-  };
+  }, [activeMode, updateWorkspace]);
 
-  const updateStep = (nextStep: 'input' | 'processing' | 'result') => {
+  const updateStep = useCallback((nextStep: 'input' | 'processing' | 'result') => {
     stepRef.current = nextStep;
     setStep(nextStep);
     persistModel({ step: nextStep });
-  };
+  }, [persistModel]);
 
   const updatePrompt = (nextPrompt: string) => {
     promptRef.current = nextPrompt;
@@ -130,6 +130,12 @@ export const IdeaCreation: React.FC<{
     void flushWorkspace();
   };
 
+  const updateStepRef = useRef(updateStep);
+
+  useEffect(() => {
+    updateStepRef.current = updateStep;
+  }, [updateStep]);
+
   useEffect(() => {
     if (step !== 'processing') return;
 
@@ -143,7 +149,7 @@ export const IdeaCreation: React.FC<{
         } else {
           window.clearInterval(interval);
           resultTimeoutRef.current = window.setTimeout(() => {
-            updateStep('result');
+            updateStepRef.current('result');
             resultTimeoutRef.current = null;
           }, 500);
         }

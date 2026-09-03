@@ -52,7 +52,7 @@ const config: SectorDashboardProps = {
           <div className="p-6 bg-indigo-50 rounded-2xl border border-indigo-100 flex items-start gap-4">
              <Key className="text-indigo-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-indigo-900 leading-tight">نموذج "البناء من أجل التأجير"</p>
+                <p className="font-bold text-indigo-900 leading-tight">نموذج &quot;البناء من أجل التأجير&quot;</p>
                 <p className="text-sm text-indigo-700/80 mt-2">
                   أصبحت العقارات متعددة العائلات (Build-to-rent) واحدة من أكبر فئات الأصول الاستثمارية، حيث يفضل الكثيرون المرونة التي يوفرها الاستئجار في المدن الكبرى.
                 </p>
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            يتزايد عدد جيل الألفية الذين يتوقعون البقاء في الإيجار للأبد بسبب انخفاض القدرة على تحمل تكاليف الشراء، مما يحول الاستئجار من "ضرورة" إلى "نمط حياة".
+            يتزايد عدد جيل الألفية الذين يتوقعون البقاء في الإيجار للأبد بسبب انخفاض القدرة على تحمل تكاليف الشراء، مما يحول الاستئجار من &quot;ضرورة&quot; إلى &quot;نمط حياة&quot;.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Residential Real Estate', 'Housing Market', 'Apartments', 'Homeownership', 'Real Estate Investment'],
 };
 
-const ResidentialRealEstateDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const ResidentialRealEstateDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default ResidentialRealEstateDashboard;

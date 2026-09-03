@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { CreditCard, Globe, BarChart3, TrendingUp, ShieldCheck, Wallet, Landmark, Zap, Handshake, Briefcase } from 'lucide-react';
+import { CreditCard, Globe, TrendingUp, ShieldCheck, Wallet, Landmark, Zap, Handshake, Briefcase } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'قطاع الخدمات المالية',
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تتركز شركات التكنولوجيا المالية بشكل أساسي في الولايات المتحدة والصين. ففي عام 2024، كانت 8 من أكبر 10 شركات فنتك عالمياً تنتمي لهذه الدول. وتظل أمريكا الشمالية الموطن الأكبر لما يسمى بـ "اليونيكورن" (الشركات التي تتجاوز قيمتها مليار دولار)، متفوقة بـ 3 أضعاف على منطقة آسيا.
+            تتركز شركات التكنولوجيا المالية بشكل أساسي في الولايات المتحدة والصين. ففي عام 2024، كانت 8 من أكبر 10 شركات فنتك عالمياً تنتمي لهذه الدول. وتظل أمريكا الشمالية الموطن الأكبر لما يسمى بـ &quot;اليونيكورن&quot; (الشركات التي تتجاوز قيمتها مليار دولار)، متفوقة بـ 3 أضعاف على منطقة آسيا.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -99,7 +99,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <CreditCard className="text-blue-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">Buy Now, Pay Later (BNPL)</p>
-                <p className="text-sm text-slate-400">أصبحت حلول "اشترِ الآن وادفع لاحقاً" ركيزة أساسية في التجارة الإلكترونية، موفرة مرونة مالية عالية للمستهلكين.</p>
+                <p className="text-sm text-slate-400">أصبحت حلول &quot;اشترِ الآن وادفع لاحقاً&quot; ركيزة أساسية في التجارة الإلكترونية، موفرة مرونة مالية عالية للمستهلكين.</p>
              </div>
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Zap className="text-blue-400 mb-3" size={24} />
@@ -154,5 +154,5 @@ const config: SectorDashboardProps = {
   tags: ['Fintech', 'Financial Services', 'Digital Payments', 'M&A', 'PayPal', 'BNPL'],
 };
 
-const FinancialServicesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FinancialServicesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default FinancialServicesDashboard;

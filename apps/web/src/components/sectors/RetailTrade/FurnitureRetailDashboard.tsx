@@ -54,7 +54,7 @@ const config: SectorDashboardProps = {
              <div>
                 <p className="font-bold text-blue-900 leading-tight">الاستدامة والأثاث المستعمل</p>
                 <p className="text-sm text-blue-700/80 mt-2">
-                  أصبحت رغبة المستهلكين في الاستدامة والحد من إزالة الغابات تدفع نحو ابتكار "أثاث صديق للبيئة" وتزايد الاهتمام بسوق الأثاث المستعمل.
+                  أصبحت رغبة المستهلكين في الاستدامة والحد من إزالة الغابات تدفع نحو ابتكار &quot;أثاث صديق للبيئة&quot; وتزايد الاهتمام بسوق الأثاث المستعمل.
                 </p>
              </div>
           </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Furniture Retail', 'IKEA', 'Decor', 'Home Furnishings', 'AR Shopping', 'Sustainability'],
 };
 
-const FurnitureRetailDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FurnitureRetailDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FurnitureRetailDashboard;

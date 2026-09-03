@@ -62,6 +62,6 @@ const config: SectorDashboardProps = {
   tags: ['Emissions', 'Emissions'],
 };
 
-const EmissionsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const EmissionsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default EmissionsDashboard;

@@ -1,22 +1,6 @@
 import React from "react";
 import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
-import { 
-  Zap, 
-  Calendar, 
-  Construction, 
-  Package, 
-  PlayCircle, 
-  Megaphone, 
-  RefreshCw, 
-  Flag,
-  CheckCircle2,
-  AlertCircle,
-  ArrowRight,
-  Clock,
-  Layout,
-  Smartphone,
-  ShieldCheck
-} from "lucide-react";
+import { Zap, Calendar, Construction, Package, PlayCircle, Megaphone, RefreshCw, Flag, CheckCircle2, AlertCircle, Clock, Layout, Smartphone, ShieldCheck } from "lucide-react";
 
 export const RoadMapResults = () => {
   return (
@@ -31,7 +15,7 @@ export const RoadMapResults = () => {
           badge="فلسفة الانطلاق"
         />
         <CardBody>
-          <div style={{ fontSize: "16px", fontWeight: 900, color: TOKENS.colors.primary, marginBottom: "16px" }}>الحقيقة: أكبر خطأ هو تأجيل الإطلاق بانتظار "الكمال".</div>
+          <div style={{ fontSize: "16px", fontWeight: 900, color: TOKENS.colors.primary, marginBottom: "16px" }}>الحقيقة: أكبر خطأ هو تأجيل الإطلاق بانتظار &quot;الكمال&quot;.</div>
           
           <div style={{ display: "flex", gap: "16px", marginBottom: "20px" }}>
              <StrategyBox label="أطلق بسرعة" icon={<Zap size={18} />} isGood />
@@ -110,7 +94,7 @@ export const RoadMapResults = () => {
 
           <div style={{ padding: "20px", background: "#fff1f2", borderRadius: "16px", border: "1px solid rgba(225,29,72,0.1)" }}>
              <div style={{ fontSize: "14px", fontWeight: 900, color: TOKENS.colors.danger, marginBottom: "8px" }}>الاختبار الحاسم:</div>
-             <div style={{ fontSize: "16px", fontWeight: 800, color: TOKENS.colors.text.title }}>هل أستطيع استقبال 20 طلباً "اليوم" بدون فوضى؟</div>
+             <div style={{ fontSize: "16px", fontWeight: 800, color: TOKENS.colors.text.title }}>هل أستطيع استقبال 20 طلباً &quot;اليوم&quot; بدون فوضى؟</div>
              <div style={{ fontSize: "13px", fontWeight: 600, color: TOKENS.colors.text.muted, marginTop: "4px" }}>إذا كان الجواب (لا) → فأنت لست جاهزاً للانطلاق بعد.</div>
           </div>
         </CardBody>
@@ -159,7 +143,7 @@ export const RoadMapResults = () => {
           </div>
 
           <div style={{ padding: "12px 16px", background: "#f0fdf4", border: `1px solid rgba(16,185,129,0.2)`, borderRadius: "10px", fontSize: "14px", fontWeight: 800, color: TOKENS.colors.secondary }}>
-             مثال: "خصم 20% لأول 50 طلب عبر التطبيق"
+             مثال: &quot;خصم 20% لأول 50 طلب عبر التطبيق&quot;
           </div>
         </CardBody>
       </BaseCard>
@@ -222,14 +206,14 @@ export const RoadMapResults = () => {
 
 // --- HELPER COMPONENTS ---
 
-const StrategyBox = ({ label, icon, isGood }: any) => (
+const StrategyBox = ({ label, icon, isGood }: { label: string; icon: React.ReactNode; isGood: boolean }) => (
   <div style={{ flex: 1, padding: "16px", background: isGood ? "#f0fdf4" : "rgba(0,0,0,0.02)", border: `1px solid ${isGood ? "rgba(16,185,129,0.1)" : TOKENS.colors.border}`, borderRadius: "16px", display: "flex", flexDirection: "column", alignItems: "center", gap: 10 }}>
      <div style={{ color: isGood ? TOKENS.colors.secondary : TOKENS.colors.text.muted }}>{icon}</div>
      <div style={{ fontSize: "14px", fontWeight: 900, color: isGood ? TOKENS.colors.secondary : TOKENS.colors.text.muted }}>{label}</div>
   </div>
 );
 
-const ActionIconBox = ({ icon, title, desc }: any) => (
+const ActionIconBox = ({ icon, title, desc }: { icon: React.ReactNode; title: string; desc: string }) => (
   <div style={{ padding: "16px", background: "#f8fafc", borderRadius: "16px", border: `1px solid ${TOKENS.colors.border}`, textAlign: "center" }}>
      <div style={{ color: TOKENS.colors.primary, marginBottom: "10px", display: "flex", justifyContent: "center" }}>{icon}</div>
      <div style={{ fontSize: "13px", fontWeight: 800, color: TOKENS.colors.text.title, marginBottom: "4px" }}>{title}</div>
@@ -237,40 +221,40 @@ const ActionIconBox = ({ icon, title, desc }: any) => (
   </div>
 );
 
-const CheckItem = ({ text }: any) => (
+const CheckItem = ({ text }: { text: string }) => (
   <div style={{ display: "flex", alignItems: "center", gap: 8, fontSize: "13.5px", fontWeight: 600 }}>
      <CheckCircle2 size={16} color={TOKENS.colors.secondary} />
      {text}
   </div>
 );
 
-const ReadyBox = ({ icon, label }: any) => (
+const ReadyBox = ({ icon, label }: { icon: React.ReactNode; label: string }) => (
   <div style={{ padding: "12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "12px", display: "flex", alignItems: "center", gap: 8, fontSize: "12px", fontWeight: 700 }}>
      <div style={{ color: TOKENS.colors.primary }}>{icon}</div>
      {label}
   </div>
 );
 
-const TestPlan = ({ label }: any) => (
+const TestPlan = ({ label }: { label: string }) => (
   <div style={{ flex: 1, padding: "12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "12px", textAlign: "center", fontSize: "12px", fontWeight: 800 }}>
      {label}
   </div>
 );
 
-const OptimizationStep = ({ title, desc }: any) => (
+const OptimizationStep = ({ title, desc }: { title: string; desc: string }) => (
   <div style={{ padding: "16px", background: "#f8fafc", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "14px", textAlign: "center" }}>
      <div style={{ fontSize: "16px", fontWeight: 900, color: TOKENS.colors.primary, marginBottom: "4px" }}>{title}</div>
      <div style={{ fontSize: "11px", color: TOKENS.colors.text.muted, fontWeight: 700 }}>{desc}</div>
   </div>
 );
 
-const StabilizeItem = ({ title, desc }: any) => (
+const StabilizeItem = ({ title, desc }: { title: string; desc: string }) => (
   <div style={{ padding: "12px", background: "#fff", border: `1px solid ${TOKENS.colors.border}`, borderRadius: "12px", textAlign: "center" }}>
      <div style={{ fontSize: "13px", fontWeight: 800, color: TOKENS.colors.text.title, marginBottom: "4px" }}>{title}</div>
      <div style={{ fontSize: "10px", color: TOKENS.colors.text.muted, fontWeight: 600 }}>{desc}</div>
   </div>
 );
 
-const Trophy = ({ size, opacity }: any) => (
+const Trophy = ({ size, opacity }: { size: number; opacity?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity }}><path d="m6 9 6 6 6-6"/><path d="M12 21V15"/><path d="M7 21h10"/><path d="M12 3a3 3 0 0 0-3 3v2a3 3 0 0 0 6 0V6a3 3 0 0 0-3-3Z"/></svg>
 );

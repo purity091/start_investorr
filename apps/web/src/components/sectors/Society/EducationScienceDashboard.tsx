@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { GraduationCap, Microscope, BookOpen, Lightbulb, BarChart3, TrendingUp, Globe, Award } from 'lucide-react';
+import { GraduationCap, Microscope, BookOpen, Lightbulb, TrendingUp, Globe, Award } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'التعليم والعلوم',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Education', 'Science', 'Research', 'University Ranking', 'R&D', 'Innovation'],
 };
 
-const EducationScienceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const EducationScienceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default EducationScienceDashboard;

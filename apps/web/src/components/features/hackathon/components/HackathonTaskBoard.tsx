@@ -16,7 +16,7 @@ interface HackathonTaskBoardProps {
   currentDay: SprintDay;
   state: HackathonState;
   mentorMessage: string;
-  onUpdateAnswer: (id: string, val: string) => void;
+  onUpdateAnswer: (id: string, val: unknown) => void;
   onCompleteDossier: () => void;
   canCompleteDossier: boolean;
   onReset: () => void;

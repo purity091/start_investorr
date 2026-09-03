@@ -148,7 +148,7 @@ export const Home: React.FC<HomeProps> = ({ setActiveTab }) => {
               </h1>
 
               <p className="text-sm sm:text-base text-muted-foreground font-medium leading-relaxed max-w-2xl">
-                تساعدك منصة "خطة" على تحويل الأفكار الاستثمارية إلى دراسات منظمة وقرارات واثقة، عبر أدوات تفاعلية تبدأ من استكشاف السوق وحتى صياغة نموذج العمل والتخطيط المالي.
+                تساعدك منصة &quot;خطة&quot; على تحويل الأفكار الاستثمارية إلى دراسات منظمة وقرارات واثقة، عبر أدوات تفاعلية تبدأ من استكشاف السوق وحتى صياغة نموذج العمل والتخطيط المالي.
               </p>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">

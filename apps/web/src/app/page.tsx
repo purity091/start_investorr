@@ -4,59 +4,13 @@ import React, { useState, useEffect, useMemo } from 'react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription, CardFooter } from '@/components/ui/Card';
+import { Card, CardContent } from '@/components/ui/Card';
 import { ProvenProjectsTable } from '@/components/features/business/ProvenProjectsTable';
 import { fetchPublicJson } from '@/lib/publicData';
 import { LandingNavbar } from '@/components/layout/LandingNavbar';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-  DropdownMenuSeparator,
-  DropdownMenuLabel,
-} from '@/components/ui/dropdown-menu';
-import {
-  Sheet,
-  SheetContent,
-  SheetHeader,
-  SheetTitle,
-  SheetTrigger,
-} from '@/components/ui/sheet';
-import {
-  ArrowLeft,
-  BarChart3,
-  BrainCircuit,
-  CheckCircle2,
-  Compass,
-  Layers,
-  Rocket,
-  Target,
-  TrendingUp,
-  ShieldCheck,
-  Zap,
-  Sparkles,
-  Palette,
-  Lock,
-  BookOpen,
-  GraduationCap,
-  Calculator,
-  DollarSign,
-  ChevronDown,
-  ChevronUp,
-  HelpCircle,
-  AlertCircle,
-  Building2,
-  Check,
-  Laptop,
-  Cpu,
-  Globe,
-  Users,
-  Menu,
-  FileText,
-  Search,
-  ChevronLeft
-} from 'lucide-react';
+import '@/components/ui/dropdown-menu';
+import '@/components/ui/sheet';
+import { ArrowLeft, BarChart3, BrainCircuit, CheckCircle2, Compass, Layers, Rocket, Target, TrendingUp, Sparkles, Palette, Lock, BookOpen, GraduationCap, DollarSign, ChevronDown, Laptop, Cpu, Users } from 'lucide-react';
 import { useAuthModal } from '@/features/auth/AuthModalContext';
 import { useAuth } from '@/features/auth/AuthContext';
 import { BottomNavBar } from '@/components/layout/BottomNavBar';
@@ -139,7 +93,8 @@ const INITIAL_PREVIEW_PROJECTS = [
 export default function LandingPage() {
   const { openAuthModal } = useAuthModal();
   const { user } = useAuth();
-  const [projectsList, setProjectsList] = useState<any[]>(INITIAL_PREVIEW_PROJECTS);
+  type PreviewProject = (typeof INITIAL_PREVIEW_PROJECTS)[number];
+  const [projectsList, setProjectsList] = useState<PreviewProject[]>(INITIAL_PREVIEW_PROJECTS);
   const [activeTableTab, setActiveTableTab] = useState<'all' | 'saas' | 'micro-saas'>('all');
 
   // Calculator State
@@ -152,7 +107,7 @@ export default function LandingPage() {
 
   // Fetch real public data asynchronously for initial preview
   useEffect(() => {
-    fetchPublicJson<any[]>('/api/public-data/proven-projects')
+    fetchPublicJson<PreviewProject[]>('/api/public-data/proven-projects')
       .then((data) => {
         if (data && Array.isArray(data) && data.length > 0) {
           setProjectsList(data);
@@ -279,7 +234,7 @@ export default function LandingPage() {
               رحلتك الريادية في 4 خطوات متسلسلة من <span className="text-primary">الفكرة</span> إلى <span className="text-primary">التنفيذ</span>
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed text-center mx-auto max-w-2xl">
-              بدلاً من التشتت بين أدوات متفرقة؛ تجمع "خطة" كافة أدوات الاستكشاف، التحليل، الهيكلة، والتنفيذ في خريطة عمل واحدة مترابطة.
+              بدلاً من التشتت بين أدوات متفرقة؛ تجمع &quot;خطة&quot; كافة أدوات الاستكشاف، التحليل، الهيكلة، والتنفيذ في خريطة عمل واحدة مترابطة.
             </p>
           </div>
 
@@ -479,7 +434,7 @@ export default function LandingPage() {
               ابنِ <span className="text-primary">دراسة جدوى شاملة</span> عبر 5 نماذج منهجية مختلفة
             </h2>
             <p className="text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed text-center mx-auto max-w-2xl">
-              تمنحك "خطة" حرية اختيار المنهجية الأنسب لطبيعة مشروعك ورغبة المستثمرين، مع إمكانية التبديل والدمج التلقائي بين كافة النماذج في ملفك.
+              تمنحك &quot;خطة&quot; حرية اختيار المنهجية الأنسب لطبيعة مشروعك ورغبة المستثمرين، مع إمكانية التبديل والدمج التلقائي بين كافة النماذج في ملفك.
             </p>
           </div>
 

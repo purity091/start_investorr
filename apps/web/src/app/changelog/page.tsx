@@ -4,7 +4,7 @@ import React, { useState, useMemo } from 'react';
 import { PublicLayout } from '@/components/layout/PublicLayout';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Card, CardHeader, CardTitle, CardDescription, CardContent } from '@/components/ui/Card';
+import { Card } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import {
   Sparkles,
@@ -13,27 +13,19 @@ import {
   Search,
   CheckCircle2,
   Clock,
-  Check,
   ShieldCheck,
   Layers,
-  Radio,
-  Share2,
-  FileText,
-  Lock,
   ArrowUpRight,
   Filter,
   History,
-  Tag,
-  ChevronLeft,
-  ChevronRight,
-  Rss,
-  Mail,
   Activity,
   CheckCircle,
   Linkedin,
   Heart
 } from 'lucide-react';
 import { cn } from '@/lib/utils';
+import { latestRelease } from '@/data/latestRelease';
+import type { LucideIcon } from 'lucide-react';
 
 type CategoryFilter = 'all' | 'feature' | 'fix' | 'improvement';
 
@@ -45,7 +37,7 @@ interface Contributor {
 interface ReleaseHighlight {
   title: string;
   items: string[];
-  icon: any;
+  icon: LucideIcon;
   color: string;
   bgColor: string;
   borderColor: string;
@@ -67,14 +59,66 @@ interface ReleaseUpdate {
 
 const releases: ReleaseUpdate[] = [
   {
+    id: latestRelease.version,
+    version: latestRelease.version,
+    date: latestRelease.date,
+    isLatest: true,
+    title: latestRelease.title,
+    summary: latestRelease.summary,
+    category: 'feature',
+    badgeText: `الإصدار الحالي ${latestRelease.version}`,
+    highlights: [
+      {
+        title: 'خطتك داخل مشروعك',
+        icon: Activity,
+        color: 'text-blue-500',
+        bgColor: 'bg-blue-500/10',
+        borderColor: 'border-blue-500/20',
+        items: [
+          'عرض المشاريع المحفوظة في جدول منظم قبل الدخول إلى الخطة.',
+          'تمييز المشاريع التي لديها خطة محفوظة مع زر «فتح الخطة» بدلاً من إنشاء خطة جديدة.',
+          'رابط واضح ومستقر لكل خطة مشروع؛ تحديث الصفحة يعيد فتح المشروع والخطة نفسها.',
+          'فتح تفاصيل المهمة في نفس نافذة التعديل المستخدمة في تبويب إدارة المهام.'
+        ]
+      },
+      {
+        title: 'تنفيذ قابل للقياس',
+        icon: Layers,
+        color: 'text-indigo-500',
+        bgColor: 'bg-indigo-500/10',
+        borderColor: 'border-indigo-500/20',
+        items: [
+          'توسعة الخطة من أول 3 أشهر إلى 12 شهراً و48 مهمة تغطي التحقق، الإطلاق، النمو، المبيعات، التشغيل والتمويل.',
+          'عرض Kanban حسب الحالة أو الشهر، مع طي وتوسيع الأعمدة والتحكم في الوصف والتقدم والتصنيفات.',
+          'توسعة Gantt إلى سنة كاملة مع استمرار دعم الروابط بين المهام والتمرير الأفقي.',
+          'إظهار آخر تحديث وحالة الخطة لكل مشروع لتسهيل اختيار نقطة العمل الصحيحة.'
+        ]
+      },
+      {
+        title: 'فصل وأمان واستمرارية',
+        icon: ShieldCheck,
+        color: 'text-emerald-500',
+        bgColor: 'bg-emerald-500/10',
+        borderColor: 'border-emerald-500/20',
+        items: [
+          'تصميم الخطة لتُحفظ ضمن المشروع المحدد بدلاً من خلط خطط المستخدم المختلفة.',
+          'اعتماد حفظ يدوي موحد يقلل الطلبات المتكررة ويجعل اعتماد التعديلات قراراً واضحاً.',
+          'التحقق من ملكية المشروع قبل الحفظ السحابي، مع دعم إصدار الخطة وتاريخ آخر حفظ.',
+          'الحفاظ على المسودة المحلية عند تعذر الاتصال حتى لا تضيع تعديلات المستخدم.'
+        ]
+      }
+    ],
+    tags: ['خطة 90 يوماً', 'إدارة المشاريع', 'Kanban', 'Gantt', 'روابط مستقرة', 'حوكمة البيانات']
+  },
+  {
     id: 'v2.7.0',
     version: 'v2.7.0',
     date: '27 أغسطس 2026',
-    isLatest: true,
+    isLatest: false,
     title: 'مرصد التوزيعات السكانية والاقتصادية وتحديث دليل التمويل الاستثماري',
     summary: 'إطلاق المرصد الديموغرافي والاقتصادي التفاعلي الشامل لدول الوطن العربي، وتحديث بيانات وروابط دليل جهات التمويل والاستثمار الجريء.',
     category: 'feature',
-    badgeText: 'الإصدار الحالي v2.7.0',
+    badgeText: 'إصدار سابق v2.7.0',
     highlights: [
       {
         title: 'المميزات الرئيسية والجديدة',
@@ -591,7 +635,7 @@ export default function ChangelogPage() {
                 <div className="space-y-2 text-xs">
                   <div className="flex justify-between items-center py-1 border-b border-border/40">
                     <span className="text-muted-foreground">الإصدار النشط:</span>
-                    <strong className="font-mono text-foreground">v2.7.0</strong>
+                    <strong className="font-mono text-foreground">{latestRelease.version}</strong>
                   </div>
                   <div className="flex justify-between items-center py-1 border-b border-border/40">
                     <span className="text-muted-foreground">حالة الخوادم:</span>

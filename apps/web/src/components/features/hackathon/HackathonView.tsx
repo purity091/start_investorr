@@ -1,43 +1,9 @@
-import React, { useState, useEffect, useMemo } from 'react';
+import React, { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import {
-   Zap,
-   Sparkles,
-   Activity,
-   Layout,
-   Database,
-   ChevronLeft,
-   Trophy,
-   Clock,
-   Target,
-   FileText,
-   CheckCircle2,
-   Timer,
-   RefreshCw,
-   Bell,
-   Calendar,
-   Globe,
-   Users,
-   Search,
-   MoreVertical,
-   ChevronDown,
-   ChevronRight,
-   Check,
-   Tv,
-   FileDown,
-   Infinity,
-   Smartphone,
-   Award,
-   Plus,
-   Minus,
-   Info,
-   Play,
-   Lightbulb,
-   Code
-} from 'lucide-react';
+import { Sparkles, Activity, Layout, Database, ChevronLeft, Trophy, Globe, Users, ChevronDown, Check, Tv, FileDown, Infinity, Award, Info, Play, Lightbulb, Code } from 'lucide-react';
 
-import { HackathonState, ReadinessBreakdown } from './types';
-import { sprintDays, OPPORTUNITIES, TOTAL_DURATION } from './constants';
+import { HackathonState, TaskId } from './types';
+import { sprintDays } from './constants';
 import { Button } from '@/components/ui/Button';
 import {
    Dialog,
@@ -47,25 +13,39 @@ import {
    DialogHeader,
    DialogTitle,
 } from '@/components/ui/dialog';
-import { HackathonHeader } from './components/HackathonHeader';
-import { HackathonTaskBoard } from './components/HackathonTaskBoard';
-import { ScenarioWarRoom } from './components/ScenarioWarRoom';
-import { InvestorReadinessScore } from './components/InvestorReadinessScore';
-import { ExecutionCommandCenter } from './components/ExecutionCommandCenter';
-import { HackathonCanvas } from './components/HackathonCanvas';
-import { OpportunitiesLibrary } from './components/OpportunitiesLibrary';
-import { LeadershipBoard } from './components/LeadershipBoard';
+import './components/HackathonHeader';
+import './components/HackathonTaskBoard';
+import './components/ScenarioWarRoom';
+import './components/InvestorReadinessScore';
+import './components/ExecutionCommandCenter';
+import './components/HackathonCanvas';
+import './components/OpportunitiesLibrary';
+import './components/LeadershipBoard';
 import { HackathonIntro } from './components/HackathonIntro';
 import { HackathonRegistrationModal } from './components/HackathonRegistrationModal';
 
 const STORAGE_KEY = 'start_investor_hackathon_v2';
+
+const readInitialState = (): HackathonState => {
+   if (typeof window === 'undefined') return INITIAL_STATE;
+
+   const saved = localStorage.getItem(STORAGE_KEY);
+   if (!saved) return INITIAL_STATE;
+
+   try {
+      return JSON.parse(saved) as HackathonState;
+   } catch (error) {
+      console.error('Failed to load hackathon state', error);
+      return INITIAL_STATE;
+   }
+};
 
 const INITIAL_STATE: HackathonState = {
    currentStage: 1,
    hasStarted: false,
    pledged: false,
    startTime: null,
-   taskStatus: {} as any,
+   taskStatus: {} as Record<TaskId, boolean>,
    answers: {},
    selectedOpportunityId: '',
    intensityScore: 0,
@@ -79,134 +59,16 @@ const INITIAL_STATE: HackathonState = {
 };
 
 export const HackathonView: React.FC = () => {
-   const [state, setState] = useState<HackathonState>(INITIAL_STATE);
-   const [showLeadershipOnboarding, setShowLeadershipOnboarding] = useState(false);
-   const [leadershipOnboardingStep, setLeadershipOnboardingStep] = useState(0);
-   const [clock, setClock] = useState(Date.now());
+   const [state, setState] = useState<HackathonState>(readInitialState);
    const [activeTab, setActiveTab] = useState<'overview' | 'goals' | 'rules' | 'mechanism' | 'outcomes' | 'schedule'>('overview');
    const [isRegistrationOpen, setIsRegistrationOpen] = useState(false);
    const [notice, setNotice] = useState<{ title: string; description: string } | null>(null);
 
    useEffect(() => {
-      const saved = localStorage.getItem(STORAGE_KEY);
-      if (saved) {
-         try {
-            setState(JSON.parse(saved));
-         } catch (e) {
-            console.error('Failed to load hackathon state', e);
-         }
-      }
-   }, []);
-
-   useEffect(() => {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
    }, [state]);
 
-   useEffect(() => {
-      const timer = setInterval(() => setClock(Date.now()), 1000);
-      return () => clearInterval(timer);
-   }, []);
-
-   const totalProgress = useMemo(() => {
-      const totalTasks = sprintDays.reduce((acc, day) => acc + day.tasks.length, 0);
-      const completedTasks = Object.values(state.taskStatus).filter(Boolean).length;
-      return Math.round((completedTasks / totalTasks) * 100);
-   }, [state.taskStatus]);
-
-   const currentDay = useMemo(() => {
-      if (!state.startTime) return 1;
-      const elapsed = clock - state.startTime;
-      const day = Math.floor(elapsed / (24 * 60 * 60 * 1000)) + 1;
-      return Math.min(Math.max(day, 1), 7);
-   }, [state.startTime, clock]);
-
-   const remainingTime = useMemo(() => {
-      if (!state.startTime) return TOTAL_DURATION;
-      const elapsed = clock - state.startTime;
-      return Math.max(TOTAL_DURATION - elapsed, 0);
-   }, [state.startTime, clock]);
-
-   const isStageComplete = (day: number) => {
-      const dayTasks = sprintDays.find(d => d.day === day)?.tasks || [];
-      return dayTasks.every(t => state.taskStatus[t.id]);
-   };
-
-   const goToStage = (day: number) => {
-      if (day === 1 || isStageComplete(day - 1)) {
-         setState(prev => ({ ...prev, currentStage: day, lastActivity: Date.now() }));
-      }
-   };
-
-   const updateAnswer = (taskId: string, val: any) => {
-      setState(prev => ({
-         ...prev,
-         answers: { ...prev.answers, [taskId]: val },
-         taskStatus: { ...prev.taskStatus, [taskId]: !!val },
-         lastActivity: Date.now()
-      }));
-   };
-
-   const readiness = useMemo((): ReadinessBreakdown => {
-      const scores = {
-         market: Object.keys(state.taskStatus).filter(k => ['target', 'market_size', 'audience'].includes(k)).filter(k => state.taskStatus[k as any]).length / 3,
-         financial: Object.keys(state.taskStatus).filter(k => ['revenue', 'costs', 'projections'].includes(k)).filter(k => state.taskStatus[k as any]).length / 3,
-         execution: Object.keys(state.taskStatus).filter(k => ['arsenal', 'features', 'prototype_plan'].includes(k)).filter(k => state.taskStatus[k as any]).length / 3,
-         risk: Object.keys(state.taskStatus).filter(k => ['risk', 'legal', 'team_governance'].includes(k)).filter(k => state.taskStatus[k as any]).length / 3,
-      };
-
-      return {
-         marketClarity: scores.market * 100,
-         financialStrength: scores.financial * 100,
-         executionQuality: scores.execution * 100,
-         riskControl: scores.risk * 100,
-         overall: Math.round((scores.market + scores.financial + scores.execution + scores.risk) / 4 * 100),
-         reasons: scores.market < 1 ? ['نقص في بيانات العميل المستهدف'] : ['جاهزية استثمارية عالية']
-      };
-   }, [state.taskStatus]);
-
-   const simulation = useMemo(() => {
-      const { marketingSpend, pricingStrategy, teamFocus } = state.scenario;
-      let success = 50;
-      if (pricingStrategy === 'premium') success += 10;
-      if (teamFocus === 'product') success += 15;
-      if (marketingSpend > 10000) success += 10;
-
-      return {
-         sustainability: Math.min(success, 100),
-         successChance: Math.min(success - 10, 100),
-         runwayStress: 40,
-         ltvEstimate: 1200,
-         verdict: success > 70 ? 'stable' : 'watch'
-      } as any;
-   }, [state.scenario]);
-
-   const mentorMessage = useMemo(() => {
-      if (totalProgress === 0) return 'ابدأ بتشريح "الألم السوقي". المستثمر يبحث عن جراح، وليس حالم.';
-      if (totalProgress < 30) return 'جيد، لكن تأكد من أرقام الـ TAM/SAM/SOM. الغموض هو عدو التمويل.';
-      return 'أنت على وشك الانطلاق. ملفك الاستثماري بدأ يكتسب وزناً حقيقياً.';
-   }, [totalProgress]);
-
-   const milestones = useMemo(() => [
-      { week: 1, title: 'تثبيت "الألم" وتوثيق 15 مقابلة عمق مع الفئة المستهدفة', owner: 'CEO', status: 'focus', kpi: '15 Validated Interviews' },
-      { week: 2, title: 'إطلاق نسخة Alpha التقنية واختبار المعمارية السيادية', owner: 'CTO', status: 'focus', kpi: 'Zero Downtime' },
-      { week: 4, title: 'بناء قمع الاستحواذ الأولي وتحقيق أول 10 طلبات مدفوعة', owner: 'Growth', status: 'at-risk', kpi: '10 Paid Conversions' },
-      { week: 8, title: 'تحليل معدل الاحتفاظ (Retention) وتحسين مؤشر الـ Aha! Moment', owner: 'Product', status: 'stable', kpi: 'Retention > 40%' },
-      { week: 12, title: 'التفاوض على شراكة توزيع استراتيجية (B2B) للنمو العابر', owner: 'Partnerships', status: 'focus', kpi: '1 Signed MOU' },
-      { week: 14, title: 'تجهيز غرفة بيانات المستثمرين (Data Room) وبدء جولة Seed', owner: 'Finance', status: 'stable', kpi: 'Pitch Ready' },
-   ], []);
-
-   const kpis = useMemo(() => [
-      { label: 'Unit Economics (LTV/CAC)', current: '2.4x', target: '3.5x+' },
-      { label: 'Payback Period', current: '7.5 Months', target: '< 5 Months' },
-      { label: 'Growth Run-Rate', current: '12% MoM', target: '25% MoM' },
-   ], []);
-
-   const alerts = useMemo(() => [
-      { level: 'high', title: 'خطر فجوة السيولة (Cash Gap)', detail: 'معدل الحرق الحالي قد يستنزف المدرج قبل الوصول لنقطة التعادل. فعّل خطة الطوارئ.' },
-      { level: 'medium', title: 'تباطؤ مؤشر التحول (Conversion)', detail: 'قمع الاستحواذ يظهر تسرباً في مرحلة التجربة. راجع الرسالة التسويقية فوراً.' },
-   ], []);
-
-   const handleRegistration = (data: any) => {
+   const handleRegistration = (data: NonNullable<HackathonState['registrationData']>) => {
       setState(prev => ({ ...prev, registrationData: data }));
       setIsRegistrationOpen(false);
       setNotice({
@@ -302,7 +164,7 @@ export const HackathonView: React.FC = () => {
                            ].map((tab) => (
                               <button
                                  key={tab.id}
-                                 onClick={() => setActiveTab(tab.id as any)}
+                                 onClick={() => setActiveTab(tab.id as typeof activeTab)}
                                  className={`py-5 text-sm font-black transition-all whitespace-nowrap border-b-4 ${activeTab === tab.id
                                        ? 'text-indigo-600 border-indigo-600'
                                        : 'text-slate-500 border-transparent hover:text-slate-900'
@@ -477,7 +339,7 @@ export const HackathonView: React.FC = () => {
                               <motion.div key="schedule" initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="space-y-12">
                                  <h2 className="text-3xl font-black text-slate-900 mb-8">المنهج التنفيذي والجدول الزمني</h2>
                                  <div className="border border-slate-200 rounded-2xl overflow-hidden divide-y divide-slate-100 shadow-sm">
-                                    {sprintDays.map((day, i) => (
+                                     {sprintDays.map((day) => (
                                        <div key={day.day} className="bg-white group">
                                           <button className="w-full px-8 py-6 flex items-center justify-between hover:bg-slate-50 transition-all text-right">
                                              <div className="flex items-center gap-6">

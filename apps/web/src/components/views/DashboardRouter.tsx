@@ -8,7 +8,7 @@ import { SaaSIdeasGallery } from './SaaSIdeasGallery';
 import { MicroSaaSIdeasGallery } from './MicroSaaSIdeasGallery';
 import { ProjectIdeasHub } from './ProjectIdeasHub';
 import { NewPlan } from '../features/business/NewPlan';
-import { UnicornBenchmarking } from '../features/discovery/UnicornBenchmarking';
+import '../features/discovery/UnicornBenchmarking';
 import { BusinessPlanEditor } from '../features/business/BusinessPlanEditor';
 import { PricingPlans } from './PricingPlans';
 import { Settings } from './Settings';

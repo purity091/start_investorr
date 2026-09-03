@@ -1,13 +1,20 @@
 import React from "react";
 import { TrendingUp, Zap } from "lucide-react";
 import { ResponsiveContainer, LineChart, XAxis, YAxis, Tooltip, ReferenceLine, Line } from "recharts";
+import type { TooltipContentProps } from "recharts";
 import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
 
-interface IncomeProjectionSectionProps {
-  incomeProjection: any[];
+export interface IncomeProjectionPoint {
+  month: string;
+  realistic: number;
+  target: number;
 }
 
-const CustomTooltip = ({ active, payload, label }: any) => {
+interface IncomeProjectionSectionProps {
+  incomeProjection: IncomeProjectionPoint[];
+}
+
+const CustomTooltip = ({ active, payload, label }: TooltipContentProps) => {
   if (active && payload && payload.length) {
     return (
       <div style={{ 
@@ -19,12 +26,12 @@ const CustomTooltip = ({ active, payload, label }: any) => {
         color: "#fff"
       }}>
         <p style={{ color: TOKENS.colors.text.muted, fontSize: 11, margin: "0 0 10px", fontWeight: 800, textTransform: "uppercase" }}>{label}</p>
-        {payload.map((p: any, i: number) => (
+        {payload.map((p, i: number) => (
           <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, margin: "6px 0" }}>
             <div style={{ width: 8, height: 8, borderRadius: "50%", background: p.color }} />
             <p style={{ fontSize: 13, fontWeight: 900, margin: 0 }}>
               {p.name === "realistic" ? "المسار الواقعي" : "المستهدف"}: 
-              <span style={{ marginRight: 8 }}>${p.value.toLocaleString('en-US')}</span>
+              <span style={{ marginRight: 8 }}>${Number(p.value ?? 0).toLocaleString('en-US')}</span>
             </p>
           </div>
         ))}
@@ -75,7 +82,7 @@ export const IncomeProjectionSection = ({ incomeProjection }: IncomeProjectionSe
                   domain={[0, 7500]}
                 />
                 <Tooltip 
-                  content={<CustomTooltip active={false} payload={[]} label={undefined} />}
+                  content={CustomTooltip}
                   cursor={{ stroke: '#f1f5f9', strokeWidth: 2 }}
                 />
                 <ReferenceLine 

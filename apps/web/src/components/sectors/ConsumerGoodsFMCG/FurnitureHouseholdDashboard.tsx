@@ -47,7 +47,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            شهدت صناعة الأثاث والسلع المنزلية تحولات جوهرية مؤخراً، أبرزها التغير في أنماط العمل. أصبح الموظفون يستفيدون بشكل متزايد من فرصة <strong>العمل عن بُعد</strong>، مما أدى لنمو هائل في الطلب على "أثاث المكاتب المنزلية" وتجهيز مساحات عمل احترافية داخل المسكن.
+            شهدت صناعة الأثاث والسلع المنزلية تحولات جوهرية مؤخراً، أبرزها التغير في أنماط العمل. أصبح الموظفون يستفيدون بشكل متزايد من فرصة <strong>العمل عن بُعد</strong>، مما أدى لنمو هائل في الطلب على &quot;أثاث المكاتب المنزلية&quot; وتجهيز مساحات عمل احترافية داخل المسكن.
           </p>
           <p>
             على جانب الإنتاج، ظلت مشاكل سلاسل التوريد العالمية عقبة مستمرة نظراً لأن جزءاً كبيراً من المنتجات المباعة في أوروبا والأمريكيتين يتطلب النقل لمسافات طويلة من مراكز التصنيع الرئيسية مثل الصين.
@@ -144,6 +144,6 @@ const config: SectorDashboardProps = {
   tags: ['Furniture', 'Home Decor', 'Remote Work', 'Kitchen Design', 'Home Appliances', 'Retail'],
 };
 
-const FurnitureHouseholdDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FurnitureHouseholdDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FurnitureHouseholdDashboard;

@@ -855,3 +855,5 @@ export const useProjectWorkspace = () => {
   }
   return context;
 };
+
+export const useOptionalProjectWorkspace = () => useContext(ProjectWorkspaceContext);

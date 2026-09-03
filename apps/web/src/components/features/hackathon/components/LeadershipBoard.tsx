@@ -11,12 +11,6 @@ interface LeadershipBoardProps {
 const scoreTotal = (participant: ParticipantRecord) =>
   Math.round(participant.score.idea * 0.35 + participant.score.success * 0.35 + participant.score.accuracy * 0.3);
 
-const statusStyles: Record<ParticipantRecord['status'], string> = {
-  active: 'border-lime-400/30 bg-lime-500/10 text-lime-300',
-  'at-risk': 'border-amber-400/30 bg-amber-500/10 text-amber-300',
-  blocked: 'border-red-400/30 bg-red-500/10 text-red-300',
-};
-
 export const LeadershipBoard: React.FC<LeadershipBoardProps> = ({ participants, currentUserId, taskIds }) => {
   const leaderboard = useMemo(() => [...participants].sort((a, b) => scoreTotal(b) - scoreTotal(a)), [participants]);
   const top3 = leaderboard.slice(0, 3);

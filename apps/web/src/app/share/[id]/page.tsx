@@ -1,12 +1,13 @@
 ﻿"use client";
 
 import React, { useEffect, useState } from 'react';
+import Link from 'next/link';
 import { useParams } from 'next/navigation';
 import { supabase } from '@/lib/supabase';
 import { ProjectWorkspace } from '@/types';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Badge } from '@/components/ui/Badge';
-import { Loader2, LayoutGrid, AlertCircle, FileText, Target, Activity, Zap, TrendingUp, Users, DollarSign, Rocket, CheckCircle2 } from 'lucide-react';
+import { Loader2, LayoutGrid, AlertCircle, FileText, Target, Zap, TrendingUp, Users, DollarSign, Rocket, CheckCircle2 } from 'lucide-react';
 
 export default function PublicSharePage() {
   const params = useParams();
@@ -101,9 +102,9 @@ export default function PublicSharePage() {
             <div className="w-px h-6 bg-border/60 mx-2" />
             <Badge variant="outline" className="bg-primary/5 text-primary border-primary/20">نسخة عرض عامة</Badge>
           </div>
-          <a href="/" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
+          <Link href="/" className="text-sm font-medium text-muted-foreground hover:text-primary transition-colors">
             أنشئ مشروعك الخاص
-          </a>
+          </Link>
         </div>
       </header>
 

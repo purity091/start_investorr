@@ -1,35 +1,10 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import {
-  Activity,
-  Bookmark,
-  BookmarkCheck,
-  CheckCircle2,
-  Clock,
-  Pencil,
-  Plus,
-  RefreshCcw,
-  Rocket,
-  Search,
-  Share2,
-  Sparkles,
-  Star,
-  Trash2,
-  Workflow,
-  Zap,
-  ArrowUpDown,
-  Copy,
-  Check,
-  Globe,
-  Layers,
-  Lock,
-  ExternalLink,
-  MoreHorizontal,
-} from 'lucide-react';
-import { Checkbox } from '@/components/ui/checkbox';
+import { Activity, CheckCircle2, Clock, Pencil, Plus, RefreshCcw, Rocket, Search, Share2, Sparkles, Star, Trash2, Workflow, Zap, Copy, Check, Globe, Layers, Lock, ExternalLink } from 'lucide-react';
+import '@/components/ui/checkbox';
 
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
+import { Card, CardContent, CardHeader } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
 import { EmptyState, ErrorState, NoResultsState } from '@/components/ui/PageStates';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -40,13 +15,7 @@ import { getProjectEditPath } from '@/features/workspace/workspaceNavigation';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuSeparator,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
+import '@/components/ui/dropdown-menu';
 import {
   Dialog,
   DialogContent,
@@ -205,8 +174,6 @@ const STATUS_OPTIONS: Array<{ id: StatusFilter; label: string }> = [
   { id: 'review', label: STATUS_META.review.label },
   { id: 'draft', label: STATUS_META.draft.label },
 ];
-
-const MOCK_PROJECTS: Project[] = [];
 
 const PROJECTS_CACHE_TTL_MS = 60 * 1000;
 
@@ -412,7 +379,7 @@ export const MyProjects: React.FC<MyProjectsProps> = ({ setActiveTab }) => {
     return filteredProjects.slice((currentPage - 1) * itemsPerPage, currentPage * itemsPerPage);
   }, [filteredProjects, currentPage]);
 
-  const handleDelete = async (id: string, name: string) => {
+  const handleDelete = async (id: string) => {
     const project = projectsList.find((item) => item.id === id);
     if (!project) return;
     setPendingDeleteProject(project);
@@ -748,8 +715,7 @@ function ProjectsTable({
             <ProjectTableRow 
               key={project.id} 
               project={project} 
-              setActiveTab={setActiveTab} 
-              onDelete={onDelete}
+               onDelete={onDelete}
               onShare={onShare}
               onOpen={() => handleOpenProject(project)}
             />
@@ -762,33 +728,17 @@ function ProjectsTable({
 
 function ProjectTableRow({
   project,
-  setActiveTab,
   onDelete,
   onShare,
   onOpen,
 }: {
   project: Project;
-  setActiveTab?: (tab: string) => void;
   onDelete: (id: string, name: string) => void;
   onShare: (project: Project) => void;
   onOpen: () => void;
 }) {
-  const [isCopied, setIsCopied] = useState(false);
   const ProjectIcon = PROJECT_TYPE_META[project.type].icon;
   const editHref = project.isMockExample ? null : getProjectEditPath(project.id);
-
-  const handleCopyLink = async (e?: React.MouseEvent) => {
-    e?.stopPropagation();
-    const shareId = project.share_token || project.id;
-    const shareUrl = `${window.location.origin}/share/${shareId}`;
-    try {
-      await copyShareUrl(shareUrl);
-      setIsCopied(true);
-      setTimeout(() => setIsCopied(false), 2000);
-    } catch {
-      onShare(project);
-    }
-  };
 
   const formattedDate = project.lastEdited === 'مثال' || !project.lastEdited
     ? 'منذ يومين'

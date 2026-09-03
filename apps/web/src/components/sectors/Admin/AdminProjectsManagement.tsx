@@ -10,12 +10,7 @@ import {
   DialogHeader,
   DialogTitle,
 } from '@/components/ui/dialog';
-import { 
-  FileText, Search, Filter, Edit2, Trash2, Eye, 
-  MoreVertical, Clock, CheckCircle2, AlertCircle, PlayCircle,
-  Briefcase, Building2, Cpu, HeadphonesIcon, Building, 
-  ChevronLeft, ChevronRight, Activity, SearchX
-} from 'lucide-react';
+import { FileText, Search, Filter, Edit2, Trash2, Eye, Clock, CheckCircle2, AlertCircle, PlayCircle, Briefcase, Building2, Cpu, HeadphonesIcon, Building, ChevronLeft, ChevronRight, SearchX } from 'lucide-react';
 
 type ProjectStatus = 'active' | 'completed' | 'postponed' | 'review';
 type ProjectSector = 'tech' | 'commerce' | 'services' | 'realestate' | 'other';
@@ -68,17 +63,6 @@ const STATUSES: Record<ProjectStatus, { label: string, color: string, bg: string
   review: { label: 'قيد المراجعة', color: 'text-slate-600', bg: 'bg-slate-100', border: 'border-slate-200' },
 };
 
-const MOCK_PROJECTS: AdminProject[] = Array.from({ length: 36 }).map((_, i) => ({
-  id: `PROJ-${2000 + i}`,
-  name: ['تطبيق توصيل ذكي', 'منصة تعليم إلكتروني', 'سلسلة مقاهي مختصة', 'عيادة أسنان تجميلية', 'مجمع سكني ذكي', 'شركة تسويق رقمي', 'متجر إلكتروني للملابس'][i % 7] + (i > 6 ? ` ${i + 1}` : ''),
-  owner: ['أحمد محمد', 'سارة خالد', 'خالد عبد الله', 'نورة العتيبي', 'عمر الفاروق', 'فهد الدوسري', 'ريم السالم'][i % 7],
-  ownerAvatar: `https://api.dicebear.com/7.x/notionists/svg?seed=user${i}&backgroundColor=f1f5f9`,
-  sector: (['tech', 'commerce', 'services', 'realestate', 'other'][i % 5]) as ProjectSector,
-  createdAt: new Date(Date.now() - Math.floor(Math.random() * 10000000000)).toISOString().split('T')[0],
-  progress: Math.floor(Math.random() * 100),
-  status: (['active', 'completed', 'active', 'postponed', 'review', 'active'][i % 6]) as ProjectStatus,
-}));
-
 const normalizeProjectSector = (sector: string | null | undefined): ProjectSector => {
   if (sector && Object.prototype.hasOwnProperty.call(SECTORS, sector)) {
     return sector as ProjectSector;
@@ -89,7 +73,7 @@ const normalizeProjectSector = (sector: string | null | undefined): ProjectSecto
 
 export const AdminProjectsManagement: React.FC = () => {
   const [projects, setProjects] = useState<AdminProject[]>([]);
-  const [isLoading, setIsLoading] = useState(true);
+  const [, setIsLoading] = useState(true);
   const [searchQuery, setSearchQuery] = useState('');
   const [sectorFilter, setSectorFilter] = useState<ProjectSector | 'all'>('all');
   const [statusFilter, setStatusFilter] = useState<ProjectStatus | 'all'>('all');

@@ -1,18 +1,18 @@
 import React from 'react';
 import { motion } from 'framer-motion';
-import { Wallet, ChevronLeft, Target, AlertCircle, ArrowLeft, AlertTriangle, TrendingUp } from 'lucide-react';
-import { BUDGET_TIERS, DATA } from '../constants';
-import { Problem } from '../types';
-import { ScoreBadge, getPainTag, CountryTag, CountryList } from '../SubComponents';
+import { ChevronLeft } from 'lucide-react';
+import { BUDGET_TIERS } from '../constants';
+import { Problem, Sector } from '../types';
+import '../SubComponents';
 import { MinimalistCard } from '../MinimalistCard';
 
 interface BudgetViewProps {
   view: string;
   selectedBudget: string | null;
-  setView: (v: any) => void;
-  setSelectedBudget: (b: any) => void;
-  distributedData: any[];
-  goToOpportunity: (prob: Problem, fromView: any) => void;
+  setView: (v: string) => void;
+  setSelectedBudget: (b: string | null) => void;
+  distributedData: Sector[];
+  goToOpportunity: (prob: Problem, fromView: string) => void;
 }
 
 export const BudgetView: React.FC<BudgetViewProps> = ({
@@ -25,14 +25,14 @@ export const BudgetView: React.FC<BudgetViewProps> = ({
 }) => {
   const budgetProblems = React.useMemo(() => {
     if (!selectedBudget) return [];
-    const all: any[] = [];
-    distributedData.forEach(sec => sec.subs.forEach((sub: any) => sub.problems.forEach((p: any) => {
+    const all: Array<Problem & { sectorColor: string; subName: string }> = [];
+    distributedData.forEach(sec => sec.subs.forEach(sub => sub.problems.forEach(p => {
       if (p.budget === selectedBudget) {
         all.push({ ...p, sectorName: sec.name, sectorColor: sec.color, subName: sub.name });
       }
     })));
     return all;
-  }, [selectedBudget]);
+  }, [distributedData, selectedBudget]);
 
   const activeTier = BUDGET_TIERS.find(t => t.id === selectedBudget);
 

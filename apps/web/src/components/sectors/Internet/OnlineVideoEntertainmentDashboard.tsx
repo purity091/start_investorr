@@ -74,12 +74,12 @@ const config: SectorDashboardProps = {
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <BarChart3 className="text-red-600 mb-2" size={20} />
                 <p className="font-black text-slate-900">سجل المشاهدات</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">فيديو "Baby Shark Dance" هو الفيديو الأكثر مشاهدة في تاريخ يوتيوب، متجاوزاً "Despacito".</p>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">فيديو &quot;Baby Shark Dance&quot; هو الفيديو الأكثر مشاهدة في تاريخ يوتيوب، متجاوزاً &quot;Despacito&quot;.</p>
             </div>
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
                 <TrendingUp className="text-red-600 mb-2" size={20} />
                 <p className="font-black text-slate-900">أسرع مليار مشاهدة</p>
-                <p className="text-xs text-slate-500 mt-1 leading-relaxed">تعتبر أغنية "Hello" للمغنية Adele هي أسرع فيديو يصل إلى مليار مشاهدة على المنصة.</p>
+                <p className="text-xs text-slate-500 mt-1 leading-relaxed">تعتبر أغنية &quot;Hello&quot; للمغنية Adele هي أسرع فيديو يصل إلى مليار مشاهدة على المنصة.</p>
             </div>
           </div>
         </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Online Video', 'YouTube', 'TikTok', 'Netflix', 'Streaming', 'OTT'],
 };
 
-const OnlineVideoEntertainmentDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const OnlineVideoEntertainmentDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default OnlineVideoEntertainmentDashboard;

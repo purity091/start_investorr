@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Landmark, Globe, TrendingUp, Zap, Scale, Shield, PieChart } from 'lucide-react';
+import { Landmark, Globe, Zap, Scale, Shield, PieChart } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'السياسات العامة والاستراتيجية الاقتصادية',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['EconomicPolicy', 'PublicPolicy', 'Macroeconomics', 'GlobalEconomy', 'FiscalPolicy', 'MonetaryPolicy', 'Governance']
 };
 
-const PublicPolicyEconomicStrategyDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PublicPolicyEconomicStrategyDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default PublicPolicyEconomicStrategyDashboard;

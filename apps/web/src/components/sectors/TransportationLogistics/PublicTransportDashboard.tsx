@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Bus, Globe, BarChart3, TrendingUp, ShieldCheck, Smartphone, Zap, Map, HeartPulse } from 'lucide-react';
+import { Bus, Globe, BarChart3, TrendingUp, Smartphone, Zap, Map, HeartPulse } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'النقل العام والتنقل',
@@ -47,7 +47,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            يشكل النقل العام جوهر النقل المشترك في العالم، حيث تنقل أنظمة السكك الحديدية والحافلات والمترو الملايين يومياً بفاعلية بيئية واقتصادية تتفوق على السيارات الخاصة. ومع صعود الهواتف الذكية، ظهرت "خدمات التنقل المبتكرة" لتكمل الشبكات التقليدية بمرونة أعلى.
+            يشكل النقل العام جوهر النقل المشترك في العالم، حيث تنقل أنظمة السكك الحديدية والحافلات والمترو الملايين يومياً بفاعلية بيئية واقتصادية تتفوق على السيارات الخاصة. ومع صعود الهواتف الذكية، ظهرت &quot;خدمات التنقل المبتكرة&quot; لتكمل الشبكات التقليدية بمرونة أعلى.
           </p>
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Zap className="text-blue-600 shrink-0 mt-1" size={24} />
@@ -93,7 +93,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-slate-300">
-            تهيمن شركات مثل Uber و Lyft و DiDi على سوق التنقل الجديد. وإلى جانب السيارات، انتشرت خدمات "التنقل الدقيق" (Micro-mobility) مثل الدراجات الهوائية والسكوتر الكهربائي كحلول مثالية للمسافات القصيرة في المدن.
+            تهيمن شركات مثل Uber و Lyft و DiDi على سوق التنقل الجديد. وإلى جانب السيارات، انتشرت خدمات &quot;التنقل الدقيق&quot; (Micro-mobility) مثل الدراجات الهوائية والسكوتر الكهربائي كحلول مثالية للمسافات القصيرة في المدن.
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Public Transport', 'Metro', 'Ride-hailing', 'Uber', 'DiDi', 'MaaS', 'Sustainability', 'Micro-mobility'],
 };
 
-const PublicTransportDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PublicTransportDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PublicTransportDashboard;

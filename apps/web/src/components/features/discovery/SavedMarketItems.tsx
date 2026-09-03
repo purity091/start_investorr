@@ -1,20 +1,5 @@
-import React, { useEffect, useMemo, useState } from 'react';
-import {
-  ArrowUpDown,
-  Bookmark,
-  BookmarkCheck,
-  Briefcase,
-  ChevronLeft,
-  ChevronRight,
-  ExternalLink,
-  FolderSearch,
-  Lightbulb,
-  Share2,
-  Sparkles,
-  Trash2,
-  Award,
-  Layers
-} from 'lucide-react';
+import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { ArrowUpDown, Bookmark, Briefcase, ChevronLeft, ChevronRight, ExternalLink, FolderSearch, Lightbulb, Share2, Sparkles, Trash2, Award, Layers } from 'lucide-react';
 import {
   ColumnDef,
   flexRender,
@@ -43,6 +28,7 @@ import { getProjectEditPath } from '@/features/workspace/workspaceNavigation';
 import { fetchPublicJson } from '@/lib/publicData';
 import { supabase } from '@/lib/supabase';
 import { cn } from '@/lib/utils';
+import type { PublicProject } from '@/types/publicProject';
 
 import {
   MARKET_PROBLEM_STORAGE_KEY,
@@ -161,11 +147,11 @@ export const SavedMarketItems: React.FC<SavedMarketItemsProps> = ({ setActiveTab
       if (publicProjectBookmarks.length > 0) {
         try {
           const [provenListResult, failedListResult] = await Promise.allSettled([
-            fetchPublicJson<any[]>('/api/public-data/proven-projects'),
-            fetchPublicJson<any[]>('/api/public-data/failed-projects'),
+            fetchPublicJson<PublicProject[]>('/api/public-data/proven-projects'),
+            fetchPublicJson<PublicProject[]>('/api/public-data/failed-projects'),
           ]);
 
-          const projectIndexes: Record<PublicProjectBookmarkSource, any[]> = {
+          const projectIndexes: Record<PublicProjectBookmarkSource, PublicProject[]> = {
             'proven-projects': provenListResult.status === 'fulfilled' ? provenListResult.value : [],
             'failed-projects': failedListResult.status === 'fulfilled' ? failedListResult.value : [],
           };
@@ -241,7 +227,7 @@ export const SavedMarketItems: React.FC<SavedMarketItemsProps> = ({ setActiveTab
   }, [user]);
 
   // Open item in its source page
-  const handleOpenItem = (item: SavedItemRow) => {
+  const handleOpenItem = useCallback((item: SavedItemRow) => {
     if (item.sourcePageId === 'workspace') {
       if (item.rawPayload?.id) {
         window.location.assign(getProjectEditPath(item.rawPayload.id));
@@ -272,10 +258,10 @@ export const SavedMarketItems: React.FC<SavedMarketItemsProps> = ({ setActiveTab
     } else {
       setActiveTab(item.targetTab);
     }
-  };
+  }, [setActiveTab]);
 
   // Permanently remove item from saved storage (local + cloud)
-  const handleRemoveItem = (item: SavedItemRow) => {
+  const handleRemoveItem = useCallback((item: SavedItemRow) => {
     if (item.sourcePageId === 'problem_engine') {
       removeSavedMarketRecord(item.id);
     } else if (item.sourcePageId === 'workspace' || item.sourcePageId === 'proven_projects') {
@@ -286,7 +272,7 @@ export const SavedMarketItems: React.FC<SavedMarketItemsProps> = ({ setActiveTab
       }
     }
     setItems((prev) => prev.filter((i) => i.id !== item.id));
-  };
+  }, [user]);
 
   // Data filtered by Source Page
   const filteredData = useMemo(() => {
@@ -483,7 +469,7 @@ export const SavedMarketItems: React.FC<SavedMarketItemsProps> = ({ setActiveTab
         },
       },
     ],
-    [copiedItemId]
+    [copiedItemId, handleOpenItem, handleRemoveItem]
   );
 
   const paginationState = useMemo(() => ({ pageIndex, pageSize }), [pageIndex, pageSize]);

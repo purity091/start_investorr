@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Share2, Users, Globe, Heart, MessageCircle, BarChart3, TrendingUp, Zap, Camera } from 'lucide-react';
+import { Share2, Users, Globe, Heart, MessageCircle, BarChart3, TrendingUp, Camera } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'وسائل التواصل الاجتماعي والمحتوى',
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Social Media', 'Facebook', 'Instagram', 'TikTok', 'Influencer Marketing', 'UGC'],
 };
 
-const SocialMediaDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SocialMediaDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default SocialMediaDashboard;

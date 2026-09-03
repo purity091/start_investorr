@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Utensils, Globe, BarChart3, TrendingUp, ShieldCheck, Smartphone, Zap, Coffee } from 'lucide-react';
+import { Utensils, Globe, TrendingUp, ShieldCheck, Smartphone, Zap, Coffee } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'خدمات الأطعمة والمشروبات',
@@ -52,7 +52,7 @@ const config: SectorDashboardProps = {
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Smartphone className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-blue-900 leading-tight">ازدهار "مطابخ الأشباح"</p>
+                <p className="font-bold text-blue-900 leading-tight">ازدهار &quot;مطابخ الأشباح&quot;</p>
                 <p className="text-sm text-blue-700/80 mt-2">
                   ترسخت مكانة المطاعم التي تركز حصرياً على الطهي للتوصيل دون استقبال زوار، مما يقلل التكاليف التشغيلية ويركز على سرعة التوصيل.
                 </p>
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            أثبتت مطاعم الخدمة السريعة (مثل McDonald's و Starbucks) مرونة هائلة بفضل جاهزيتها الرقمية السابقة للأزمة. وفي المقابل، عانت المطاعم ذات الخدمة الكاملة (FSR) والحياة الليلية بشكل أكبر، مما دفعها لتبني حلول تقنية مثل القوائم التفاعلية عبر الواقع المعزز (AR).
+            أثبتت مطاعم الخدمة السريعة (مثل McDonald&apos;s و Starbucks) مرونة هائلة بفضل جاهزيتها الرقمية السابقة للأزمة. وفي المقابل، عانت المطاعم ذات الخدمة الكاملة (FSR) والحياة الليلية بشكل أكبر، مما دفعها لتبني حلول تقنية مثل القوائم التفاعلية عبر الواقع المعزز (AR).
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Food Services', 'Restaurants', 'McDonalds', 'Starbucks', 'Food Delivery', 'Ghost Kitchens', 'Michelin'],
 };
 
-const FoodDrinkServicesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FoodDrinkServicesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FoodDrinkServicesDashboard;

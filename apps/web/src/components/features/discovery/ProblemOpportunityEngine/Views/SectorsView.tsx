@@ -13,9 +13,9 @@ interface SectorsViewProps {
   setSelectedCountry: (c: string) => void;
   setSelectedSector: (s: Sector | null) => void;
   setSelectedSub: (s: SubSector | null) => void;
-  setView: (v: any) => void;
+  setView: (v: string) => void;
   goToProblems: (sub: SubSector) => void;
-  goToOpportunity: (prob: Problem, fromView: any) => void;
+  goToOpportunity: (prob: Problem, fromView: string) => void;
 }
 
 export const SectorsView: React.FC<SectorsViewProps> = ({

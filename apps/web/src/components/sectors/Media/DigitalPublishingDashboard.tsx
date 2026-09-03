@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { BookOpen, Globe, TrendingUp, Zap, Newspaper, Shield, FileText } from 'lucide-react';
+import { BookOpen, Globe, TrendingUp, Zap, Newspaper, FileText } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'النشر الرقمي (Digital Publishing)',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['DigitalPublishing', 'Media', 'NewsIndustry', 'SubscriptionEconomy', 'eBooks', 'ContentPlatforms', 'Journalism']
 };
 
-const DigitalPublishingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const DigitalPublishingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default DigitalPublishingDashboard;

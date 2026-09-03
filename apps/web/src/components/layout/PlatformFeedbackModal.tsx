@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { CheckCircle2, MessageSquarePlus, Send } from 'lucide-react';
 
-import { Badge } from '@/components/ui/Badge';
+import '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import {
   Dialog,

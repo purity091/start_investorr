@@ -1,28 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  Activity,
-  AlertTriangle,
-  BarChart3,
-  CheckCircle2,
-  ChevronDown,
-  DollarSign,
-  Download,
-  Flame,
-  Globe,
-  Info,
-  Layers,
-  Minus,
-  PieChart,
-  RefreshCw,
-  Rocket,
-  Sparkles,
-  Star,
-  Target,
-  TrendingDown,
-  TrendingUp,
-  Users,
-  Zap,
-} from 'lucide-react';
+import { Activity, AlertTriangle, BarChart3, CheckCircle2, ChevronDown, DollarSign, Download, Flame, Globe, Info, Layers, Minus, PieChart, RefreshCw, Sparkles, Star, Target, TrendingDown, TrendingUp, Users, Zap } from 'lucide-react';
 
 import { Badge } from '../../ui/Badge';
 import { Button } from '../../ui/Button';

@@ -1,19 +1,6 @@
 import React from "react";
 import { BaseCard, CardHeader, CardBody } from "./CardDesignSystem";
-import { 
-  BarChart3, 
-  AlertTriangle, 
-  PieChart, 
-  TrendingDown, 
-  Calculator, 
-  Calendar, 
-  Zap, 
-  CheckCircle2, 
-  ArrowRight,
-  Rocket,
-  Scale,
-  Lightbulb
-} from "lucide-react";
+import { BarChart3, PieChart, TrendingDown, Calculator, Calendar, Zap, CheckCircle2, ArrowRight, Scale, Lightbulb } from "lucide-react";
 import { Badge } from "@/components/ui/Badge";
 
 export const FinancialResults = () => {
@@ -44,7 +31,7 @@ export const FinancialResults = () => {
           />
           
           <div className="mt-4 p-3 rounded-xl bg-rose-500/10 text-xs sm:text-sm font-bold text-rose-700 dark:text-rose-400">
-             الخلاصة: أنت تعمل ضمن نموذج "غير متناسب" إطلاقاً مع ميزانيتك الحالية.
+             الخلاصة: أنت تعمل ضمن نموذج &quot;غير متناسب&quot; إطلاقاً مع ميزانيتك الحالية.
           </div>
         </CardBody>
       </BaseCard>
@@ -112,7 +99,7 @@ export const FinancialResults = () => {
 
           <div className="mt-4 p-3 rounded-xl bg-muted/50 text-xs sm:text-sm font-semibold text-foreground flex items-center gap-2">
              <Lightbulb size={16} className="text-primary shrink-0" />
-             <div><span className="text-primary mr-1">بصيرة مالية:</span> المشكلة ليست "نقصاً بسيطاً"، بل Mismatch كامل بين الفكرة والقدرة المالية الحالية.</div>
+             <div><span className="text-primary mr-1">بصيرة مالية:</span> المشكلة ليست &quot;نقصاً بسيطاً&quot;، بل Mismatch كامل بين الفكرة والقدرة المالية الحالية.</div>
           </div>
         </CardBody>
       </BaseCard>
@@ -141,7 +128,7 @@ export const FinancialResults = () => {
           
           <div className="mt-4 flex items-center gap-2 text-xs font-bold text-primary">
              <ArrowRight size={16} />
-             <span>التوجيه: ركز على رفع "قيمة السلة" بالتوازي مع عدد العملاء الجدد.</span>
+             <span>التوجيه: ركز على رفع &quot;قيمة السلة&quot; بالتوازي مع عدد العملاء الجدد.</span>
           </div>
         </CardBody>
       </BaseCard>
@@ -245,14 +232,14 @@ export const FinancialResults = () => {
 
 // --- HELPER COMPONENTS (BORDERLESS SHADCN) ---
 
-const MetricBox = ({ label, value, color }: any) => (
+const MetricBox = ({ label, value, color }: { label: string; value: React.ReactNode; color: string }) => (
   <div className="p-3.5 bg-muted/40 rounded-xl text-center">
      <div className="text-[11px] font-semibold text-muted-foreground mb-0.5">{label}</div>
      <div className={`text-base font-bold ${color}`}>{value}</div>
   </div>
 );
 
-const ProgressBar = ({ progress, label }: any) => (
+const ProgressBar = ({ progress, label }: { progress: number; label: string }) => (
   <div className="my-4 space-y-1.5">
     <div className="flex justify-between text-xs font-semibold">
        <span>{label}</span>
@@ -264,7 +251,7 @@ const ProgressBar = ({ progress, label }: any) => (
   </div>
 );
 
-const AlertBox = ({ type, title, text }: any) => {
+const AlertBox = ({ type, title, text }: { type: string; title: string; text: string }) => {
   const isWarning = type === "warning";
   const isDanger = type === "danger";
   const bgClass = isWarning ? "bg-amber-500/10 text-amber-900 dark:text-amber-300" : isDanger ? "bg-rose-500/10 text-rose-900 dark:text-rose-300" : "bg-primary/10 text-primary-900";
@@ -277,7 +264,7 @@ const AlertBox = ({ type, title, text }: any) => {
   );
 };
 
-const CostTag = ({ label, level, desc }: any) => {
+const CostTag = ({ label, level, desc }: { label: string; level: string; desc: string }) => {
   const colorClass = level === "high" ? "bg-rose-500" : level === "medium" ? "bg-amber-500" : "bg-emerald-500";
   return (
     <div className="p-2.5 bg-card rounded-xl flex items-center gap-2.5">
@@ -290,7 +277,7 @@ const CostTag = ({ label, level, desc }: any) => {
   );
 };
 
-const RevenuePlan = ({ title, orders, aov, daily, isTarget }: any) => (
+const RevenuePlan = ({ title, orders, aov, daily, isTarget }: { title: string; orders: React.ReactNode; aov: React.ReactNode; daily: React.ReactNode; isTarget: boolean }) => (
   <div className={`p-3.5 rounded-xl ${isTarget ? "bg-primary/10" : "bg-card"}`}>
      <div className={`text-xs font-bold mb-2 ${isTarget ? "text-primary" : "text-muted-foreground"}`}>{title}</div>
      <div className="space-y-1.5 text-xs font-medium">
@@ -310,14 +297,14 @@ const RevenuePlan = ({ title, orders, aov, daily, isTarget }: any) => (
   </div>
 );
 
-const ScenarioCard = ({ type, title, stats }: any) => {
+const ScenarioCard = ({ type, title, stats }: { type: string; title: string; stats: Array<{ label: string; val: React.ReactNode }> }) => {
   const isOpt = type === "optimistic";
   const colorClass = isOpt ? "text-emerald-600 dark:text-emerald-400" : "text-rose-600 dark:text-rose-400";
   return (
     <div className="p-3.5 bg-card rounded-xl space-y-2">
        <div className={`text-xs font-bold ${colorClass}`}>{title}</div>
        <div className="space-y-1 text-xs font-medium">
-          {stats.map((s: any, idx: number) => (
+          {stats.map((s, idx: number) => (
             <div key={idx} className="flex justify-between">
                <span className="text-muted-foreground">{s.label}</span>
                <span className="font-semibold">{s.val}</span>
@@ -328,7 +315,7 @@ const ScenarioCard = ({ type, title, stats }: any) => {
   );
 };
 
-const ConditionItem = ({ label, value }: any) => (
+const ConditionItem = ({ label, value }: { label: string; value: React.ReactNode }) => (
   <div className="flex items-center justify-between p-3 bg-card rounded-xl text-xs font-medium">
      <div className="flex items-center gap-2">
         <CheckCircle2 size={16} className="text-emerald-600" />

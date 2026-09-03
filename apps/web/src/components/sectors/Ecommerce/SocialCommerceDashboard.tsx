@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Share2, Globe, TrendingUp, Zap, Users, Play, ShoppingBag } from 'lucide-react';
+import { Share2, Globe, TrendingUp, Users, Play, ShoppingBag } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'التجارة الاجتماعية',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['SocialCommerce', 'Ecommerce', 'InfluencerMarketing', 'ShortVideo', 'LiveShopping', 'DigitalTrade', 'AttentionEconomy']
 };
 
-const SocialCommerceDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SocialCommerceDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SocialCommerceDashboard;

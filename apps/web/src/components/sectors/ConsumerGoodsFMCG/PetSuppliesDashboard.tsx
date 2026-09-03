@@ -116,7 +116,7 @@ const config: SectorDashboardProps = {
             <div>
               <p className="font-bold text-orange-900">أنسنة الحيوانات (Humanization)</p>
               <p className="text-slate-700 text-sm leading-relaxed">
-                هذا الاتجاه يدفع المالكين للبحث عن "أغذية فائقة" (Superfoods) ومكونات طبيعية تماماً لحيواناتهم، تماماً كما يبحثون عن صحتهم الشخصية.
+                هذا الاتجاه يدفع المالكين للبحث عن &quot;أغذية فائقة&quot; (Superfoods) ومكونات طبيعية تماماً لحيواناتهم، تماماً كما يبحثون عن صحتهم الشخصية.
               </p>
             </div>
           </div>
@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['Pet Food', 'Animal Care', 'Pet Supplies', 'Health & Wellness', 'FMCG', 'Humanization'],
 };
 
-const PetSuppliesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PetSuppliesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PetSuppliesDashboard;

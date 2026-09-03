@@ -129,5 +129,5 @@ const config: SectorDashboardProps = {
   tags: ['BIM', 'Smart Construction', 'Digital Twin', 'Autodesk', 'Construction Tech', 'Infrastructure'],
 };
 
-const SmartConstructionBIMDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SmartConstructionBIMDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SmartConstructionBIMDashboard;

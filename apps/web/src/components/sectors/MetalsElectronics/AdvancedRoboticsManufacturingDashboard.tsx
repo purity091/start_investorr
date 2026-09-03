@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Cpu, Globe, TrendingUp, Zap, Anchor, Shield, Cog } from 'lucide-react';
+import { Cpu, Globe, TrendingUp, Zap, Shield, Cog } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تصنيع الروبوتات المتقدمة',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['Robotics', 'Automation', 'AI', 'Industry40', 'SmartFactories', 'HumanoidRobots', 'Manufacturing']
 };
 
-const AdvancedRoboticsManufacturingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const AdvancedRoboticsManufacturingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default AdvancedRoboticsManufacturingDashboard;

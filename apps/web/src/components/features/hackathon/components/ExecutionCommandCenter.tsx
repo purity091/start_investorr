@@ -20,12 +20,6 @@ export const ExecutionCommandCenter: React.FC<ExecutionCommandCenterProps> = ({ 
     );
   }
 
-  const statusClass: Record<ExecutionMilestone['status'], string> = {
-    focus: 'text-blue-300 bg-blue-500/10 border-blue-400/30',
-    stable: 'text-lime-300 bg-lime-500/10 border-lime-400/30',
-    'at-risk': 'text-amber-300 bg-amber-500/10 border-amber-400/30',
-  };
-
   return (
     <section className="bg-white border border-slate-200 shadow-sm rounded-[2.5rem] p-6 sm:p-10">
       <div className="mb-8 flex flex-col items-start justify-between gap-6 sm:flex-row sm:gap-4">

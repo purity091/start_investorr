@@ -2,6 +2,25 @@ import React from "react";
 import { TrendingUp, CheckCircle2, PartyPopper, Building2, Megaphone, Rocket } from "lucide-react";
 import { BaseCard, CardHeader, CardBody, TOKENS } from "./CardDesignSystem";
 
+export type ChecklistStep = "setup" | "marketing" | "launch";
+
+export interface ChecklistItem {
+  id: string;
+  label: string;
+  category: string;
+  days: number;
+}
+
+export interface ChecklistData {
+  [key: string]: {
+    id: ChecklistStep;
+    label: string;
+    icon: string;
+    color: string;
+    items: ChecklistItem[];
+  };
+}
+
 interface GrowthChecklistSectionProps {
   checklistStep: "setup" | "marketing" | "launch";
   setChecklistStep: (val: "setup" | "marketing" | "launch") => void;
@@ -9,7 +28,7 @@ interface GrowthChecklistSectionProps {
   toggleItem: (id: string) => void;
   isActivating: boolean;
   handleActivate: () => void;
-  checklistData: any;
+  checklistData: ChecklistData;
 }
 
 const getStepIcon = (id: string) => {
@@ -56,10 +75,10 @@ export const GrowthChecklistSection = ({
                 border: `1px solid ${TOKENS.colors.border}`,
                 boxShadow: "inset 0 2px 4px rgba(0,0,0,0.02)"
              }}>
-               {Object.values(checklistData).map((btn: any) => (
+               {Object.values(checklistData).map((btn) => (
                  <button 
                   key={btn.id}
-                  onClick={() => setChecklistStep(btn.id as any)}
+                  onClick={() => setChecklistStep(btn.id)}
                   style={{ 
                     padding: "10px 20px", 
                     borderRadius: "12px", 
@@ -83,7 +102,7 @@ export const GrowthChecklistSection = ({
           </div>
           
           <div style={{ display: "grid", gridTemplateColumns: "1fr", gap: 14 }}>
-            {step.items.map((item: any, idx: number) => {
+            {step.items.map((item, idx: number) => {
               const itemId = `${checklistStep}-${idx}`;
               const isDone = completedItems[itemId];
               return (

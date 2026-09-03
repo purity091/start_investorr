@@ -90,7 +90,7 @@ const config: SectorDashboardProps = {
             يعد الشواء من أكثر طرق الطهي انتشاراً وتقليدية حول العالم، حيث سجلت إيرادات سوق الشوايات والمحامص حوالي <strong>6.5 مليار دولار</strong> في عام 2023.
           </p>
           <p>
-            يمثل هذا القطاع أحد الأركان الأساسية لصناعة "الفناء والحديقة"، حيث يرتبط بقوة بأنماط الحياة الاجتماعية والاستمتاع بالهواء الطلق، ويظهر نمواً مستقراً يعكس الروابط الثقافية العميقة لهذه الأنشطة.
+            يمثل هذا القطاع أحد الأركان الأساسية لصناعة &quot;الفناء والحديقة&quot;، حيث يرتبط بقوة بأنماط الحياة الاجتماعية والاستمتاع بالهواء الطلق، ويظهر نمواً مستقراً يعكس الروابط الثقافية العميقة لهذه الأنشطة.
           </p>
         </div>
       ),
@@ -137,6 +137,6 @@ const config: SectorDashboardProps = {
   tags: ['Gardening', 'Outdoor Furniture', 'Grills', 'Flowers', 'FMCG', 'Sustainability'],
 };
 
-const GardenPatioDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const GardenPatioDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default GardenPatioDashboard;

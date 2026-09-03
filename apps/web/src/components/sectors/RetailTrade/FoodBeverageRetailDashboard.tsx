@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { ShoppingCart, Utensils, Zap, Globe, BarChart3, TrendingUp, Truck, Package } from 'lucide-react';
+import { ShoppingCart, Zap, Globe, BarChart3, Truck, Package } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'تجارة الأغذية والمشروبات',
@@ -52,7 +52,7 @@ const config: SectorDashboardProps = {
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Zap className="text-blue-600 shrink-0 mt-1" size={24} />
              <div>
-                <p className="font-bold text-blue-900 leading-tight">تجربة تسوق "شخصية"</p>
+                <p className="font-bold text-blue-900 leading-tight">تجربة تسوق &quot;شخصية&quot;</p>
                 <p className="text-sm text-blue-700/80 mt-2">
                   يسمح مزيج الشراء داخل المتجر وعبر الإنترنت للمستهلكين بتشكيل تجارب تسوق فريدة ومخصصة، مما يزيد من ولاء العملاء لمتاجر البقالة الكبرى.
                 </p>
@@ -68,7 +68,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            تظل السوبر ماركت ومتاجر البقالة هي المهيمنة، حيث استحوذت على 85% من حصة السوق في عام 2022. ومع ذلك، شهدت متاجر "الراحة" (Convenience Stores) أعلى معدل نمو إجمالي.
+            تظل السوبر ماركت ومتاجر البقالة هي المهيمنة، حيث استحوذت على 85% من حصة السوق في عام 2022. ومع ذلك، شهدت متاجر &quot;الراحة&quot; (Convenience Stores) أعلى معدل نمو إجمالي.
           </p>
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 mt-6">
             <div className="p-5 border border-slate-100 rounded-2xl bg-white shadow-sm">
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Food Retail', 'Supermarket', 'Grocery Delivery', 'Walmart', 'Kroger', 'Carrefour'],
 };
 
-const FoodBeverageRetailDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const FoodBeverageRetailDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default FoodBeverageRetailDashboard;

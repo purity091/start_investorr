@@ -150,7 +150,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6">
           <p>
-            يشهد مستقبل الصناعة التعدينية تحولاً نوعياً نحو ما بات يُعرف بـ<strong> "التعدين الذكي" (Smart Mining)</strong>، القائم على دمج التكنولوجيا والأتمتة لتحسين مستويات السلامة، وزيادة الإنتاجية، وخفض التكاليف التشغيلية.
+            يشهد مستقبل الصناعة التعدينية تحولاً نوعياً نحو ما بات يُعرف بـ<strong> &quot;التعدين الذكي&quot; (Smart Mining)</strong>، القائم على دمج التكنولوجيا والأتمتة لتحسين مستويات السلامة، وزيادة الإنتاجية، وخفض التكاليف التشغيلية.
           </p>
           <p>
             تُتوقع قيمة سوق التعدين الذكي بلوغ <strong>34 مليار دولار</strong> حول العالم بحلول عام 2028. وتكشف أحدث التوقعات أن القطاع سيصل إلى معدل تبني 75% لتقنيات الأمن السيبراني للأصول، و20% لأجهزة الاستشعار الذكية خلال عام 2025.
@@ -195,6 +195,6 @@ const config: SectorDashboardProps = {
   sectorId: 'mining-dashboard',
 };
 
-const MiningDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const MiningDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default MiningDashboard;

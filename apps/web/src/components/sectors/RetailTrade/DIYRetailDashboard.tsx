@@ -104,7 +104,7 @@ const config: SectorDashboardProps = {
              <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
                 <Sprout className="text-orange-400 mb-3" size={24} />
                 <p className="font-bold text-white mb-2">الحدائق المنزلية</p>
-                <p className="text-sm text-slate-400">تعتبر فئة "الحديقة الداخلية" هي الأكثر ربحية لعمالقة مثل Home Depot، حيث تتجاوز مبيعاتها 15 مليار دولار سنوياً.</p>
+                <p className="text-sm text-slate-400">تعتبر فئة &quot;الحديقة الداخلية&quot; هي الأكثر ربحية لعمالقة مثل Home Depot، حيث تتجاوز مبيعاتها 15 مليار دولار سنوياً.</p>
              </div>
           </div>
         </div>
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['DIY Retail', 'Home Improvement', 'Hardware', 'Home Depot', 'Gardening', 'Omnichannel'],
 };
 
-const DIYRetailDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const DIYRetailDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default DIYRetailDashboard;

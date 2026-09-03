@@ -1,18 +1,6 @@
 
 import React from 'react';
-import { 
-  BarChart3, 
-  Zap, 
-  CheckCircle2, 
-  AlertCircle, 
-  Cpu, 
-  Calendar, 
-  TrendingUp, 
-  ArrowUpRight,
-  ArrowDownRight,
-  Activity,
-  Layout
-} from 'lucide-react';
+import { Zap, CheckCircle2, AlertCircle, Cpu, Calendar, TrendingUp, Activity, Layout } from 'lucide-react';
 
 export const Analytics: React.FC = () => {
   const stats = [

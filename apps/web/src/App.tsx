@@ -52,6 +52,8 @@ const isPublicTab = (tab: string) =>
   PUBLIC_TABS.has(tab) || (tab.endsWith('-dashboard') && !PRIVATE_DASHBOARD_TABS.has(tab));
 const getCurrentPath = () => `${window.location.pathname}${window.location.search}`;
 const getLoginPath = (targetPath: string) => `/login?next=${encodeURIComponent(targetPath)}`;
+const shouldCollapseSidebar = (tab: string) =>
+  window.innerWidth < 1024 || tab === 'project-edit' || tab.startsWith('new-plan-');
 
 const AppShell: React.FC = () => {
   const { session, user: authUser, profile, loading: authLoading } = useAuth();
@@ -80,7 +82,8 @@ const AppShell: React.FC = () => {
   const [expandedSectionId, setExpandedSectionId] = useState<string | null>('1');
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState<boolean>(() => {
     const savedState = localStorage.getItem('khotta_sidebar_collapsed');
-    return savedState !== null ? savedState === 'true' : false; // Default expanded for logged-in internal views
+    const initialTab = normalizeTab(getTabFromPathname(window.location.pathname) || DEFAULT_TAB);
+    return savedState !== null ? savedState === 'true' : shouldCollapseSidebar(initialTab);
   });
   const [isTourRunning, setIsTourRunning] = useState(false);
   const [subTabLabel, setSubTabLabel] = useState<string | null>(null);
@@ -119,6 +122,7 @@ const AppShell: React.FC = () => {
 
     setSubTabLabel(null);
     setActiveTabState(nextTab);
+    if (shouldCollapseSidebar(nextTab)) setIsSidebarCollapsed(true);
     window.dispatchEvent(new CustomEvent('khotta:navigate', { detail: { tab: nextTab, path: nextPath } }));
   };
 
@@ -134,10 +138,12 @@ const AppShell: React.FC = () => {
         window.history.replaceState({ tab: nextTab }, '', getTabPath(nextTab, window.location.pathname));
         setSubTabLabel(null);
         setActiveTabState(nextTab);
+        if (shouldCollapseSidebar(nextTab)) setIsSidebarCollapsed(true);
         return;
       }
       setSubTabLabel(null);
       setActiveTabState(nextTab);
+      if (shouldCollapseSidebar(nextTab)) setIsSidebarCollapsed(true);
     };
 
     window.addEventListener('popstate', handlePopState);
@@ -149,10 +155,6 @@ const AppShell: React.FC = () => {
     const expectedPath = getTabPath(activeTab, window.location.pathname);
     if (window.location.pathname !== expectedPath) {
       window.history.replaceState({ tab: activeTab }, '', expectedPath);
-    }
-    // Auto-collapse sidebar on small screens (< 1024px) or when on project edit/builder views
-    if (window.innerWidth < 1024 || activeTab === 'project-edit' || activeTab.startsWith('new-plan-')) {
-      setIsSidebarCollapsed(true);
     }
   }, [activeTab]);
 
@@ -180,6 +182,7 @@ const AppShell: React.FC = () => {
       }
       setSubTabLabel(null);
       setActiveTabState(nextTab);
+      if (shouldCollapseSidebar(nextTab)) setIsSidebarCollapsed(true);
     };
 
     window.addEventListener('khotta:navigate', handleAppNavigation);

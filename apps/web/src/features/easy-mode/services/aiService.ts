@@ -1,9 +1,11 @@
 /* AI STRATEGIC INTELLIGENCE SERVICE v3.0 - DISABLED */
-import { AiAnalysisResult } from '../types';
+import type { AiAnalysisResult, Answers } from '../types';
 
 export const AI_FEATURES_DISABLED_MESSAGE = 'AI features are currently disabled.';
 
-export function buildDeepPrompt(answers: any): string {
+export function buildDeepPrompt(answers: Answers): string {
+  // Legacy payloads may contain a structured problem answer from older clients.
+  // @ts-expect-error The legacy shape is normalized by the caller before use.
   const problemText = typeof answers.problem === 'object' ? answers.problem.problem : (answers.problem || 'غير محددة');
   
   return `أنت مستشار استراتيجي رفيع المستوى (Level 7 Management Consultant) في McKinsey أو BCG، متخصص في نماذج الأعمال الهجينة واستراتيجيات النمو المتسارع (Blitzscaling).
@@ -31,7 +33,7 @@ export function buildDeepPrompt(answers: any): string {
 `;
 }
 
-export function generateMockAnalysis(answers: any): AiAnalysisResult {
+export function generateMockAnalysis(): AiAnalysisResult {
   const score = Math.floor(Math.random() * (95 - 82) + 82); // Elite projects usually have high base viability
   
   return {
@@ -131,7 +133,7 @@ export function generateMockAnalysis(answers: any): AiAnalysisResult {
   };
 }
 
-export async function analyzeWithAI(answers: any, apiKey?: string): Promise<AiAnalysisResult> {
+export async function analyzeWithAI(answers: Answers, apiKey?: string): Promise<AiAnalysisResult> {
   void answers;
   void apiKey;
   throw new Error(AI_FEATURES_DISABLED_MESSAGE);

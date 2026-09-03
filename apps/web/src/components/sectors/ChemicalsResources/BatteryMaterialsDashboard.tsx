@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Truck, Globe, TrendingUp, Zap, Battery, Shield, Database } from 'lucide-react';
+import { Globe, TrendingUp, Zap, Battery, Database } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'مواد البطاريات والمعادن الحرجة',
@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['BatteryMaterials', 'Lithium', 'EV', 'EnergyStorage', 'CriticalMinerals', 'CleanEnergy', 'SupplyChain']
 };
 
-const BatteryMaterialsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const BatteryMaterialsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default BatteryMaterialsDashboard;

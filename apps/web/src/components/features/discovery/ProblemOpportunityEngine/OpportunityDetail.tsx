@@ -42,11 +42,12 @@ import {
   Lock,
   Globe2
 } from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { Problem, Sector, SubSector } from './types';
-import { ScoreBadge, CountryTag, CountryList } from './SubComponents';
+import { ScoreBadge, CountryList } from './SubComponents';
 import { BUDGET_TIERS, B2X_MODELS } from './constants';
 
-const IconMap: Record<string, any> = {
+const IconMap: Record<string, LucideIcon> = {
   'beaker': Beaker,
   'rocket': Rocket,
   'trending-up': TrendingUp,
@@ -83,12 +84,21 @@ const IconMap: Record<string, any> = {
   'check-circle': CheckCircle2
 };
 
+interface RoadmapPhase {
+  title?: string;
+  description?: string;
+  icon: string;
+  color_theme?: string;
+  t?: string;
+  d?: string;
+}
+
 interface OpportunityDetailProps {
   selectedProblem: Problem;
   selectedSector: Sector | null;
   selectedSub: SubSector | null;
   lastView: string;
-  setView: (v: any) => void;
+  setView: (v: string) => void;
   goToProblems: (sub: SubSector) => void;
 }
 
@@ -118,7 +128,7 @@ export const OpportunityDetail: React.FC<OpportunityDetailProps> = ({
                 else if (lastView === 'budget_problems') setView('budget_problems');
                 else if (lastView === 'market_problems') setView('market_problems');
                 else if (lastView === 'search_results') setView('search_results'); 
-                else selectedSub && goToProblems(selectedSub);
+                else if (selectedSub) goToProblems(selectedSub);
               }}
               className="flex items-center gap-2 text-slate-500 hover:text-slate-900 transition-colors text-xs font-black bg-slate-50 px-4 py-2.5 rounded-xl border border-slate-100 group/back w-fit"
             >
@@ -285,7 +295,7 @@ export const OpportunityDetail: React.FC<OpportunityDetailProps> = ({
                       { title: 'مرحلة التأسيس (النموذج الأولي)', description: 'بناء واجهة برمجية مصغرة (MVP) لربط مقدم الخدمة بالمستهلك واختبار جودة البيانات.', icon: 'beaker', color_theme: 'indigo' },
                       { title: 'مرحلة اختراق السوق', description: 'الاستحواذ على أول 500 مستخدم نشط من خلال حملات استخباراتية موجهة للشرائح الأكثر تضرراً.', icon: 'rocket', color_theme: 'rose' },
                       { title: 'نطاق التوسع المحلي', description: 'الربط مع الأنظمة الوطنية المكملة وفتح بوابات واجهة التطبيق البرمجية (API) للشركاء.', icon: 'trending-up', color_theme: 'emerald' }
-                    ]).map((step: any, idx: number, arr: any[]) => {
+                    ]).map((step: RoadmapPhase, idx: number, arr: RoadmapPhase[]) => {
                       const StepIcon = IconMap[step.icon] || Zap;
                       const colorClass = step.color_theme === 'rose' ? 'text-rose-500' : step.color_theme === 'emerald' ? 'text-emerald-500' : 'text-indigo-500';
 

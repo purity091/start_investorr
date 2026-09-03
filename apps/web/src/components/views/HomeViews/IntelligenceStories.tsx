@@ -1,5 +1,5 @@
-import React, { useRef, useState } from 'react';
-import { BookOpen, MapPin, ArrowLeft, ArrowRight, Quote } from 'lucide-react';
+import React from 'react';
+import { BookOpen, MapPin } from 'lucide-react';
 
 /* ═══════════════════════════════════════════════════════════════
    INTELLIGENCE STORIES — "High-Impact Success Carousel"

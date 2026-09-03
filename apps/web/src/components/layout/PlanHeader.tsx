@@ -1,15 +1,18 @@
 import React, { useState } from 'react';
-import { 
-  Calendar, Layers, MapPin, Briefcase, CheckCircle2, 
-  Download, Wallet, 
-  Share2, History, Copy, Trash2, ChevronDown,
-  FileText, FileSpreadsheet, Presentation, BarChart3, QrCode,
-  Settings2, Zap, Info
-} from 'lucide-react';
+import { Calendar, Layers, MapPin, Briefcase, CheckCircle2, Download, Wallet, Share2, History, Copy, Trash2, ChevronDown, FileText, FileSpreadsheet, Presentation, BarChart3, Settings2, Zap, type LucideIcon } from 'lucide-react';
 
 // مكون صغير للمعلومات الأساسية بتصميم "كبسولة" ذكي
-const SmartInfoPill = ({ icon: Icon, text, label, color }: { icon: any, text: string, label: string, color: string }) => {
-  const colors: any = {
+type AccentColor = 'blue' | 'purple' | 'orange' | 'emerald';
+
+interface IconActionProps {
+  icon: LucideIcon;
+  label: string;
+  active?: boolean;
+  onClick?: () => void;
+}
+
+const SmartInfoPill = ({ icon: Icon, text, label, color }: { icon: LucideIcon, text: string, label: string, color: AccentColor }) => {
+  const colors: Record<AccentColor, string> = {
     blue: 'text-blue-600 bg-blue-50/50 border-blue-100',
     purple: 'text-purple-600 bg-purple-50/50 border-purple-100',
     orange: 'text-orange-600 bg-orange-50/50 border-orange-100',
@@ -29,7 +32,7 @@ const SmartInfoPill = ({ icon: Icon, text, label, color }: { icon: any, text: st
   );
 };
 
-const ActionButton = ({ icon: Icon, label, active, onClick }: any) => {
+const ActionButton = ({ icon: Icon, label, active = false, onClick }: IconActionProps) => {
   return (
     <button 
       onClick={onClick}
@@ -54,7 +57,7 @@ const Dropdown = ({ children }: { children?: React.ReactNode }) => (
   </div>
 );
 
-const DropdownItem = ({ icon: Icon, text, color = 'text-gray-700' }: any) => (
+const DropdownItem = ({ icon: Icon, text, color = 'text-gray-700' }: { icon: LucideIcon; text: string; color?: string }) => (
   <button className="w-full flex items-center gap-3 px-3 py-2 hover:bg-gray-50 rounded-xl transition-colors group">
     <div className={`p-1.5 rounded-lg bg-gray-50 group-hover:bg-white shadow-sm transition-colors ${color}`}>
       <Icon size={14} strokeWidth={2.5} />

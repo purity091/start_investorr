@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Utensils, Globe, TrendingUp, ShoppingBag, Truck, Shield, PieChart } from 'lucide-react';
+import { Utensils, Globe, TrendingUp, ShoppingBag, Truck, Shield } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'الأغذية المعبأة',
@@ -100,5 +100,5 @@ const config: SectorDashboardProps = {
   tags: ['PackagedFoods', 'FMCG', 'FoodIndustry', 'GlobalSupplyChain', 'ConsumerGoods', 'ProcessedFood']
 };
 
-const PackagedFoodsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PackagedFoodsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default PackagedFoodsDashboard;

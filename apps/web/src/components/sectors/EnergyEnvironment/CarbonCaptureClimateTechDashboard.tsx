@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Wind, Globe, TrendingUp, Zap, Filter, Shield, Recycle } from 'lucide-react';
+import { Globe, TrendingUp, Zap, Filter, Shield, Recycle } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'احتجاز الكربون وتقنيات المناخ',
@@ -99,5 +99,5 @@ const config: SectorDashboardProps = {
   tags: ['CarbonCapture', 'ClimateTech', 'NetZero', 'Decarbonization', 'CCS', 'CarbonMarkets', 'Sustainability']
 };
 
-const CarbonCaptureClimateTechDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const CarbonCaptureClimateTechDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default CarbonCaptureClimateTechDashboard;

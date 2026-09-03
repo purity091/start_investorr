@@ -1,6 +1,6 @@
 import React from 'react';
 import SectorDashboardTemplate, { SectorDashboardProps } from '../../features/dashboard/SectorDashboardTemplate';
-import { Recycle, Globe, TrendingUp, Factory, Zap, Shield, Database } from 'lucide-react';
+import { Recycle, Globe, TrendingUp, Factory, Zap, Shield } from 'lucide-react';
 
 const config: SectorDashboardProps = {
   title: 'المواد المعاد تدويرها',
@@ -100,5 +100,5 @@ const config: SectorDashboardProps = {
   tags: ['Recycling', 'CircularEconomy', 'Sustainability', 'WasteManagement', 'GreenIndustry', 'CleanTech']
 };
 
-const RecycledMaterialsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const RecycledMaterialsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default RecycledMaterialsDashboard;

@@ -1,11 +1,5 @@
 import React, { useState } from 'react';
-import { 
-  ShieldCheck, ShieldAlert, Key, Users,
-  Lock, Unlock, Search, Filter, AlertTriangle,
-  History, UserX, UserCheck, RefreshCw, Eye,
-  Settings2, Activity, ShieldBan, ServerCrash,
-  FileCode2, UserCog, MailWarning
-} from 'lucide-react';
+import { ShieldCheck, ShieldAlert, Key, Users, Lock, Search, Filter, AlertTriangle, History, RefreshCw, Eye, Settings2, Activity, ShieldBan, ServerCrash, UserCog } from 'lucide-react';
 
 // Types
 type Role = 'admin' | 'moderator' | 'investor' | 'startup';
@@ -86,7 +80,7 @@ const MOCK_AUDIT_LOGS: AuditLog[] = [
   { id: 'L4', user: 'نورة العتيبي', email: 'investor@mail.com', action: 'تسجيل دخول ناجح', severity: 'low', timestamp: 'منذ 3 ساعات', ip: '192.168.1.18' },
 ];
 
-export const AdminSecurityDashboard: React.FC<any> = (props) => {
+export const AdminSecurityDashboard: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'permissions' | 'audit'>('permissions');
   const [roles, setRoles] = useState<RoleConfig[]>(INITIAL_ROLES);
   const [searchQuery, setSearchQuery] = useState('');

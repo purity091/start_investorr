@@ -50,7 +50,7 @@ const config: SectorDashboardProps = {
             يتطور سلوك التسوق الرقمي للمستهلكين بوتيرة متسارعة؛ فقد أصبحت طرق الدفع عبر الإنترنت أكثر شيوعاً، وبدأ عدد أكبر من الناس في التسوق عبر هواتفهم المحمولة، وأصبح المستهلكون بشكل عام أكثر استعداداً لاستخدام التجارة الإلكترونية مما كانوا عليه في السابق.
           </p>
           <p>
-            منذ بداية الجائحة في مارس 2020، ظهر عدد كبير من المتسوقين عبر الإنترنت لأول مرة حول العالم، وينوي الكثير منهم الاستمرار في عاداتهم الجديدة، مما يجعل الشراء الرقمي "طبيعة ثانية" للكثيرين.
+            منذ بداية الجائحة في مارس 2020، ظهر عدد كبير من المتسوقين عبر الإنترنت لأول مرة حول العالم، وينوي الكثير منهم الاستمرار في عاداتهم الجديدة، مما يجعل الشراء الرقمي &quot;طبيعة ثانية&quot; للكثيرين.
           </p>
         </div>
       ),
@@ -67,7 +67,7 @@ const config: SectorDashboardProps = {
                 مع كل عام، تصبح تجارة التجزئة عبر الإنترنت أكبر مما كانت عليه. ما كان يُعتبر ذات يوم حداثة (Novelty)، أصبح اليوم إضافة طبيعية للتجارة الرقمية وحياتنا اليومية.
               </p>
               <p>
-                لم يزدد عدد المشترين عالمياً فحسب، بل يمكن ملاحظة النمو أيضاً في "الإنفاق الاستهلاكي"، وعدد بائعي التجزئة الإلكترونيين، وخيارات الدفع المتعددة، مما يسرع التحول نحو اقتصاد رقمي بالكامل.
+                لم يزدد عدد المشترين عالمياً فحسب، بل يمكن ملاحظة النمو أيضاً في &quot;الإنفاق الاستهلاكي&quot;، وعدد بائعي التجزئة الإلكترونيين، وخيارات الدفع المتعددة، مما يسرع التحول نحو اقتصاد رقمي بالكامل.
               </p>
             </div>
             <div className="p-8 bg-purple-50 rounded-2xl border border-purple-100 flex flex-col items-center shrink-0 w-full md:w-64">
@@ -87,7 +87,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p>
-            على الرغم من أن التسوق عبر الإنترنت أصبح جزءاً رئيساً من تجربة المستهلك، إلا أن الشراء "أوفلاين" (في المتاجر الفعلية) لا يزال هو الطريقة الأكثر شيوعاً في العديد من الصناعات التقليدية.
+            على الرغم من أن التسوق عبر الإنترنت أصبح جزءاً رئيساً من تجربة المستهلك، إلا أن الشراء &quot;أوفلاين&quot; (في المتاجر الفعلية) لا يزال هو الطريقة الأكثر شيوعاً في العديد من الصناعات التقليدية.
           </p>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="bg-white/5 border border-white/10 rounded-2xl p-6">
@@ -145,6 +145,6 @@ const config: SectorDashboardProps = {
   tags: ['Consumer Behaviour', 'Digital Payments', 'E-commerce', 'Online Retail', 'Digital Wallets', 'Gen AI'],
 };
 
-const DigitalShoppingBehaviourDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const DigitalShoppingBehaviourDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default DigitalShoppingBehaviourDashboard;

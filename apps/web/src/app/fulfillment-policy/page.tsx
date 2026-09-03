@@ -1,7 +1,7 @@
 import React from 'react';
 import { PublicLayout } from '@/components/layout/PublicLayout';
-import { Zap, ShieldCheck, CheckCircle2, Laptop, FileCheck, Mail, Send } from 'lucide-react';
-import { Badge } from '@/components/ui/Badge';
+import { CheckCircle2, Laptop, FileCheck, Mail, Send } from 'lucide-react';
+import '@/components/ui/Badge';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata = createMetadata({
@@ -80,7 +80,7 @@ export default function FulfillmentPolicyPage() {
                   <span>3. الفواتير وإيصالات التأكيد</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium">
-                  فور إتمام الخصم، يتم إرسال فاتورة إلكترونية رسمية وإيصال الدفع تلقائياً إلى بريدك الإلكتروني المسجل، وتكون متوفرة أيضاً للتنزيل دائماً من صفحة "الحساب والفوترة".
+                  فور إتمام الخصم، يتم إرسال فاتورة إلكترونية رسمية وإيصال الدفع تلقائياً إلى بريدك الإلكتروني المسجل، وتكون متوفرة أيضاً للتنزيل دائماً من صفحة &quot;الحساب والفوترة&quot;.
                 </p>
               </div>
 

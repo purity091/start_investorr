@@ -109,5 +109,5 @@ const config: SectorDashboardProps = {
   sectorId: 'seo-content-marketing',
 };
 
-const SearchEngineOptimizationContentMarketingDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const SearchEngineOptimizationContentMarketingDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default SearchEngineOptimizationContentMarketingDashboard;

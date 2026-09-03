@@ -169,6 +169,6 @@ const config: SectorDashboardProps = {
   tags: ['Refinery', 'Gasoline', 'Midstream', 'Downstream', 'Biofuel', 'SAF', 'Petrochemicals'],
 };
 
-const PetroleumRefineryDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PetroleumRefineryDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PetroleumRefineryDashboard;

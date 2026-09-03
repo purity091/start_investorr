@@ -47,7 +47,7 @@ const config: SectorDashboardProps = {
       content: (
         <div className="space-y-6 text-right">
           <p className="text-gray-600 leading-relaxed">
-            يشمل قطاع العقارات الصناعية واللوجستية مرافق التصنيع، مراكز التوزيع، ومستودعات "الميل الأخير" (Last Mile). تعتمد كفاءة هذا القطاع على الموقع الاستراتيجي بالقرب من الموانئ والمطارات والطرق السريعة.
+            يشمل قطاع العقارات الصناعية واللوجستية مرافق التصنيع، مراكز التوزيع، ومستودعات &quot;الميل الأخير&quot; (Last Mile). تعتمد كفاءة هذا القطاع على الموقع الاستراتيجي بالقرب من الموانئ والمطارات والطرق السريعة.
           </p>
           <div className="p-6 bg-blue-50 rounded-2xl border border-blue-100 flex items-start gap-4">
              <Settings className="text-blue-600 shrink-0 mt-1" size={24} />
@@ -130,6 +130,6 @@ const config: SectorDashboardProps = {
   tags: ['Industrial Property', 'Warehouses', 'Logistics', 'Supply Chain', 'Self-storage', 'Prologis'],
 };
 
-const IndustrialRealEstateDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const IndustrialRealEstateDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default IndustrialRealEstateDashboard;

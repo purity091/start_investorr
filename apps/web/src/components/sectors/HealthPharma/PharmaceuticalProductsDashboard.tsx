@@ -131,6 +131,6 @@ const config: SectorDashboardProps = {
   tags: ['Pharma', 'Biotech', 'Drug Development', 'Healthcare Market', 'R&D'],
 };
 
-const PharmaceuticalProductsDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const PharmaceuticalProductsDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 
 export default PharmaceuticalProductsDashboard;

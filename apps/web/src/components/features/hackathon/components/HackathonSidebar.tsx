@@ -1,12 +1,13 @@
 ﻿import React from 'react';
 import { Database, Search, X } from 'lucide-react';
+import type { Opportunity } from '../types';
 
 interface HackathonSidebarProps {
-  opportunities: any[];
+  opportunities: Opportunity[];
   selectedId: string;
   query: string;
   compact?: boolean;
-  onSelect: (item: any) => void;
+  onSelect: (item: Opportunity) => void;
   onQueryChange: (value: string) => void;
   onClearSelection: () => void;
   onClose?: () => void;

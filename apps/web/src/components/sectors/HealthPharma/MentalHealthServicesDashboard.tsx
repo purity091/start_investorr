@@ -101,5 +101,5 @@ const config: SectorDashboardProps = {
   tags: ['MentalHealth', 'Wellbeing', 'Therapy', 'DigitalHealth', 'CBT', 'StressManagement', 'EmotionalHealth']
 };
 
-const MentalHealthServicesDashboard: React.FC<any> = (props) => <SectorDashboardTemplate {...config} {...props} />;
+const MentalHealthServicesDashboard: React.FC<Partial<SectorDashboardProps>> = (props) => <SectorDashboardTemplate {...config} {...props} />;
 export default MentalHealthServicesDashboard;
