@@ -264,7 +264,7 @@ interface MyProjectsProps {
 
 export const MyProjects: React.FC<MyProjectsProps> = ({ setActiveTab }) => {
   const { user } = useAuth();
-  const { clearActiveProject, loadProject } = useProjectWorkspace();
+  const { clearActiveProject } = useProjectWorkspace();
   const [projectsList, setProjectsList] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
 

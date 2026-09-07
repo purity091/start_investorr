@@ -384,16 +384,6 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
               <span className="text-emerald-600 dark:text-emerald-400 font-bold">{filledCount}/{totalSteps}</span>
               <span className="text-primary font-bold">({completion}%)</span>
             </div>
-            <Button
-              type="button"
-              onClick={completeModel}
-              disabled={filledCount < 4}
-              size="sm"
-              className="gap-1.5 font-bold text-xs h-9 px-4 bg-primary text-primary-foreground hover:bg-primary/90 shadow-2xs border-0 cursor-pointer"
-            >
-              <Sparkles className="size-3.5" />
-              <span>تحليل النتائج واستخراج التقرير</span>
-            </Button>
           </div>
         </div>
 

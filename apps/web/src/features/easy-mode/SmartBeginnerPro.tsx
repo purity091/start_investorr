@@ -663,7 +663,17 @@ function ProjectDashboard({
                             </div>
                           </TableCell>
                           <TableCell className="text-center">
-                            <Button variant="ghost" size="sm" onClick={() => onEdit(index)} className="h-8 px-2 text-xs">
+                            <Button
+                              type="button"
+                              variant="ghost"
+                              size="sm"
+                              onClick={(event) => {
+                                event.preventDefault();
+                                event.stopPropagation();
+                                onEdit(index);
+                              }}
+                              className="h-8 px-2 text-xs"
+                            >
                               تعديل
                             </Button>
                           </TableCell>
@@ -1095,7 +1105,7 @@ export default function SmartBeginnerPro({
         onBuildPlan={onBuildPlan}
         initialTab={initialTab}
         onEdit={(index) => {
-          setStepIndex(index);
+          setStepIndex(Math.min(Math.max(index, 0), PRO_STEPS.length - 1));
           setPhase('form');
         }}
         onRestart={restart}

@@ -380,6 +380,7 @@ export const NewPlan: React.FC<{
   editProjectId = null,
   fallbackEditor,
 }) => {
+  const { user, loading: authLoading } = useAuth();
   const { createProject, loadProject, activeProjectId } = useProjectWorkspace();
   const [mode, setMode] = useState<ToolMode>(initialMode);
   const [hasStarted, setHasStarted] = useState(initialMode === 'selection' && !editProjectId);
@@ -454,6 +455,9 @@ export const NewPlan: React.FC<{
 
   useEffect(() => {
     if (!editProjectId) return;
+    if (authLoading) return;
+
+    if (!user) return;
 
     let cancelled = false;
 
@@ -490,7 +494,7 @@ export const NewPlan: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [canUseFallbackEditor, editProjectId, loadProject]);
+  }, [authLoading, canUseFallbackEditor, editProjectId, loadProject, user]);
 
   const startProject = () => {
     if (!isIntroMode || isStartingProject) return;
@@ -802,6 +806,24 @@ export const NewPlan: React.FC<{
           <RefreshCcw className="size-5 animate-spin" />
           جاري تحميل المشروع من قاعدة البيانات...
         </div>
+      </div>
+    );
+  }
+
+  if (editProjectId && !authLoading && !user) {
+    return (
+      <div className="mx-auto w-full max-w-2xl px-4 py-10" dir="rtl">
+        <Card className="border-destructive/30 shadow-sm">
+          <CardHeader>
+            <CardTitle>تعذر فتح المشروع</CardTitle>
+            <CardDescription>يجب تسجيل الدخول لفتح دراسة الجدوى وتعديلها.</CardDescription>
+          </CardHeader>
+          <CardContent>
+            <Button variant="outline" onClick={() => window.location.assign('/login')}>
+              تسجيل الدخول
+            </Button>
+          </CardContent>
+        </Card>
       </div>
     );
   }
@@ -1233,7 +1255,7 @@ function ModeProjectsSection({
 }) {
   const intro = TOOL_INTROS[mode];
   const { user } = useAuth();
-  const { clearActiveProject, loadProject } = useProjectWorkspace();
+  const { clearActiveProject } = useProjectWorkspace();
   const [projectsList, setProjectsList] = useState<SectionProject[]>([]);
 
   const handleViewProjectResults = async (project: SectionProject) => {
