@@ -34,6 +34,7 @@ import {
 import { SidebarTrigger } from '../ui/sidebar';
 import { PlatformFeedbackModal } from './PlatformFeedbackModal';
 import { getNotificationMeta, useSystemNotifications } from '@/services/notificationService';
+import { getAppTabLabel } from './AppBreadcrumb';
 import '../../utils/routes';
 
 interface HeaderProps {
@@ -48,15 +49,29 @@ interface HeaderProps {
 const TAB_LABELS: Record<string, string> = {
   home: 'الرئيسية',
   'my-plans': 'مشاريعي',
+  'new-plan': 'بناء دراسة جدوى مشروع',
   'new-plan-family': 'النموذج السهل',
   'new-plan-pro': 'النموذج الاحترافي',
-  'strategic-dashboard': 'النموذج الاحترافي',
+  'new-plan-lean': 'منهجية Lean Startup',
+  'strategic-dashboard': 'نتائج دراسة الجدوى',
   'new-plan-mit24': 'MIT 24 Steps',
   'new-plan-bmc': 'بناء نموذج العمل BMC',
   'market-discovery': 'استكشاف قطاعات السوق',
   'problem-engine': 'المشكلات والفرص',
   'unicorn-benchmark': 'رادار اليونيكورن',
   'brand-identity': 'الهوية البصرية',
+  'project-brand': 'هوية المشروع',
+  bmc: 'نموذج العمل BMC',
+  'project-edit': 'محرر دراسة الجدوى',
+  editor: 'محرر دراسة الجدوى',
+  'project-results': 'نتائج دراسة الجدوى',
+  'project-workspace': 'مساحة المشروع',
+  'project-bmc': 'نموذج العمل BMC',
+  'results-family': 'نتيجة النموذج السهل',
+  'results-pro': 'نتيجة النموذج الاحترافي',
+  'results-mit24': 'نتيجة MIT 24 Steps',
+  'results-bmc': 'نتيجة نموذج العمل BMC',
+  'results-lean': 'نتيجة Lean Startup',
   workspace: 'مساحة المشروع',
   pricing: 'اشتراكي',
   settings: 'ملف التعريف',
@@ -64,17 +79,17 @@ const TAB_LABELS: Record<string, string> = {
   profile: 'ملف التعريف',
   'saved-market-items': 'المحفوظات',
   'customer-dashboard': 'حسابي الشخصي',
-  'customer-projects': 'حسابي الشخصي',
+  'customer-projects': 'مشاريعي',
   'customer-subscription': 'اشتراكي',
-  'customer-usage': 'اشتراكي',
-  'customer-activity': 'حسابي الشخصي',
+  'customer-usage': 'استخدام الاشتراك',
+  'customer-activity': 'النشاط',
   'customer-account': 'ملف التعريف',
-  'customer-support': 'حسابي الشخصي',
+  'customer-support': 'الدعم',
   'admin-dashboard': 'لوحة الإدارة',
   'users-management': 'المستخدمون',
   'admin-analytics': 'تحليلات المنصة',
   'admin-security': 'الأمان',
-  'admin-plans': 'أرشيف الخطط',
+  'admin-plans': 'إدارة الباقات',
   'contact-us': 'تواصل معنا',
   'proven-projects': 'أفكار شركات ناجحة',
   'failed-projects': 'شركات فشلت (Post-Mortem)',
@@ -93,7 +108,7 @@ export const Header: React.FC<HeaderProps> = ({
 }) => {
   const { signOut } = useAuth();
   const { isSaving, syncStatus, activeProjectId, flushWorkspace } = useProjectWorkspace();
-  const title = TAB_LABELS[activeTab] || subTabLabel || 'لوحة العمل';
+  const title = TAB_LABELS[activeTab] || getAppTabLabel(activeTab, subTabLabel);
   const [isFeedbackOpen, setIsFeedbackOpen] = React.useState(false);
   const [showSaved, setShowSaved] = React.useState(false);
   const prevSaving = React.useRef(false);

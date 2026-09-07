@@ -505,6 +505,19 @@ export const LandingNavbar: React.FC = () => {
             الأسعار
           </Link>
 
+          {/* Direct Standard Link 6: Khotta New Landing Preview */}
+          <Link
+            href="/khotta"
+            className={cn(
+              "px-3 py-2 rounded-xl transition-all cursor-pointer whitespace-nowrap shrink-0 text-xs font-extrabold flex items-center gap-1",
+              currentPath === '/khotta'
+                ? "bg-primary text-primary-foreground font-black shadow-2xs"
+                : "bg-primary/10 text-primary hover:bg-primary/20"
+            )}
+          >
+            <Sparkles className="size-3 text-primary" />
+            <span>معاينة «خطة»</span>
+          </Link>
         </nav>
 
         {/* Left Section: Search Command, Profile Avatar Dropdown (Identical to Dashboard Header) & Dashboard Icon Button on the Far Left */}
@@ -610,7 +623,7 @@ export const LandingNavbar: React.FC = () => {
                 onClick={() => openAuthModal('login')}
                 className="gap-1.5 font-bold text-xs h-9 shadow-2xs bg-primary hover:bg-primary/90 cursor-pointer whitespace-nowrap shrink-0"
               >
-                ابدأ بـ 99 ر.س
+                          ابدأ بـ $99 دفعة واحدة
                 <ArrowLeft className="size-3.5" />
               </Button>
             </div>
@@ -813,7 +826,7 @@ export const LandingNavbar: React.FC = () => {
                     }}
                     className="w-full font-bold text-xs h-10 gap-1.5 shadow-2xs cursor-pointer"
                   >
-                    إنشاء حساب بـ 99 ر.س
+                    إنشاء حساب بـ $99
                     <ArrowLeft className="size-4" />
                   </Button>
                 )}

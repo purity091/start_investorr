@@ -27,9 +27,9 @@ import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { useAuth } from '@/features/auth/AuthContext';
-import { getSubscriptionPlan } from '@/lib/subscriptionPlans';
 import { shareProject } from '@/lib/projectSharing';
 import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
+import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
 
 type FieldType = 'text' | 'textarea' | 'number';
 type Answers = Record<string, string | string[]>;
@@ -56,7 +56,7 @@ type ProStep = {
 
 const EMPTY_MESSAGE = 'لم يتم إدخال بيانات بعد';
 
-const PRO_STEPS: ProStep[] = [
+export const PRO_STEPS: ProStep[] = [
   {
     id: 'executive_summary',
     title: 'الملخص التنفيذي وهوية المشروع',
@@ -184,7 +184,7 @@ const PRO_STEPS: ProStep[] = [
   },
 ];
 
-function answerKey(stepId: string, fieldId: string) {
+export function answerKey(stepId: string, fieldId: string) {
   return `${stepId}.${fieldId}`;
 }
 
@@ -317,7 +317,7 @@ function ProjectDashboard({
 }) {
   const { profile } = useAuth();
   const { activeProjectId } = useProjectWorkspace();
-  const canSharePlan = getSubscriptionPlan(profile?.subscription_plan).id !== 'starter';
+  const canSharePlan = Boolean(profile);
   const [isShareUpgradeOpen, setIsShareUpgradeOpen] = useState(false);
   const readiness = inferReadiness(answers);
   const completedCount = getCompletedCount(answers);
@@ -390,21 +390,21 @@ function ProjectDashboard({
                 <div className="space-y-4">
                   <div>
                     <h4 className="font-bold text-sm mb-1 text-foreground">المشكلة الجوهرية</h4>
-                    <p className="text-sm leading-6 text-muted-foreground">{getAnswerText(answers['target_customer.core_pain'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['target_customer.core_pain'])} compact />
                   </div>
                   <div>
                     <h4 className="font-bold text-sm mb-1 text-foreground">الحل المقترح (UVP)</h4>
-                    <p className="text-sm leading-6 text-muted-foreground">{getAnswerText(answers['product_operations.uvp'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['product_operations.uvp'])} compact />
                   </div>
                 </div>
                 <div className="space-y-4 bg-background p-4 rounded-xl border border-border/50">
                   <div>
                     <h4 className="font-bold text-sm mb-1 text-foreground">الرؤية الاستراتيجية</h4>
-                    <p className="text-sm leading-6 text-muted-foreground">{getAnswerText(answers['executive_summary.vision'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['executive_summary.vision'])} compact />
                   </div>
                   <div>
                     <h4 className="font-bold text-sm mb-1 text-foreground">التمويل المطلوب</h4>
-                    <p className="text-sm leading-6 text-emerald-600 font-semibold">{getAnswerText(answers['financial_model.funding_ask'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['financial_model.funding_ask'])} compact />
                   </div>
                 </div>
               </CardContent>
@@ -422,15 +422,15 @@ function ProjectDashboard({
                 <CardContent className="pt-4 space-y-4">
                   <div className="p-3 bg-muted/30 rounded-lg">
                     <div className="text-xs text-muted-foreground mb-1">حجم السوق الكلي (TAM)</div>
-                    <div className="font-bold text-sm">{getAnswerText(answers['market_analysis.tam'])}</div>
+                    <FormattedStudyContent content={getAnswerText(answers['market_analysis.tam'])} compact />
                   </div>
                   <div className="p-3 bg-muted/30 rounded-lg">
                     <div className="text-xs text-muted-foreground mb-1">السوق القابل للخدمة والمستهدف (SAM/SOM)</div>
-                    <div className="font-bold text-sm">{getAnswerText(answers['market_analysis.sam_som'])}</div>
+                    <FormattedStudyContent content={getAnswerText(answers['market_analysis.sam_som'])} compact />
                   </div>
                   <div>
                     <h4 className="font-bold text-sm mb-1 text-foreground">تحليل المنافسة</h4>
-                    <p className="text-sm leading-6 text-muted-foreground">{getAnswerText(answers['market_analysis.competitors'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['market_analysis.competitors'])} compact />
                   </div>
                 </CardContent>
               </Card>
@@ -446,16 +446,16 @@ function ProjectDashboard({
                 <CardContent className="pt-4 space-y-4">
                   <div>
                     <h4 className="font-bold text-sm mb-1 text-foreground">قنوات الاستحواذ الرئيسية</h4>
-                    <p className="text-sm leading-6 text-muted-foreground">{getAnswerText(answers['marketing_sales.acquisition_channels'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['marketing_sales.acquisition_channels'])} compact />
                   </div>
                   <div className="grid grid-cols-2 gap-4">
                     <div className="p-3 border border-border/50 rounded-lg">
                       <div className="text-xs text-muted-foreground mb-1">دورة المبيعات المتوقعة</div>
-                      <div className="font-bold text-sm">{getFieldValue(answers, 'marketing_sales', 'sales_cycle') || '-'}</div>
+                      <FormattedStudyContent content={getFieldValue(answers, 'marketing_sales', 'sales_cycle') || '-'} compact />
                     </div>
                     <div className="p-3 border border-border/50 rounded-lg">
                       <div className="text-xs text-muted-foreground mb-1">استراتيجية الاحتفاظ</div>
-                      <div className="font-bold text-sm">{getFieldValue(answers, 'marketing_sales', 'retention_strategy') || '-'}</div>
+                      <FormattedStudyContent content={getFieldValue(answers, 'marketing_sales', 'retention_strategy') || '-'} compact />
                     </div>
                   </div>
                 </CardContent>
@@ -502,15 +502,15 @@ function ProjectDashboard({
                 <CardContent className="pt-4 grid sm:grid-cols-2 gap-4">
                   <div className="p-3 bg-emerald-500/10 rounded-lg border border-emerald-500/20">
                     <h4 className="font-bold text-emerald-700 text-sm mb-2">نقاط القوة (S)</h4>
-                    <p className="text-xs text-emerald-900/80 leading-5">{getAnswerText(answers['swot_risk.strengths'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['swot_risk.strengths'])} compact />
                   </div>
                   <div className="p-3 bg-red-500/10 rounded-lg border border-red-500/20">
                     <h4 className="font-bold text-red-700 text-sm mb-2">نقاط الضعف (W)</h4>
-                    <p className="text-xs text-red-900/80 leading-5">{getAnswerText(answers['swot_risk.weaknesses'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['swot_risk.weaknesses'])} compact />
                   </div>
                   <div className="sm:col-span-2 mt-2 p-3 bg-muted/30 rounded-lg">
                     <h4 className="font-bold text-sm mb-1 text-foreground">خطة تخفيف المخاطر</h4>
-                    <p className="text-xs leading-5 text-muted-foreground">{getAnswerText(answers['swot_risk.risk_mitigation'])}</p>
+                    <FormattedStudyContent content={getAnswerText(answers['swot_risk.risk_mitigation'])} compact />
                   </div>
                 </CardContent>
               </Card>
@@ -528,17 +528,17 @@ function ProjectDashboard({
                     <div className="relative">
                       <div className="absolute w-3 h-3 bg-primary rounded-full -right-[23px] top-1"></div>
                       <h4 className="font-bold text-sm text-foreground">الربع الأول (Q1)</h4>
-                      <p className="text-xs text-muted-foreground leading-5 mt-1">{getAnswerText(answers['implementation_plan.q1_milestone'])}</p>
+                      <FormattedStudyContent content={getAnswerText(answers['implementation_plan.q1_milestone'])} compact />
                     </div>
                     <div className="relative">
                       <div className="absolute w-3 h-3 bg-primary/40 rounded-full -right-[23px] top-1"></div>
                       <h4 className="font-bold text-sm text-foreground">الأرباع التالية (Q2-Q4)</h4>
-                      <p className="text-xs text-muted-foreground leading-5 mt-1">{getAnswerText(answers['implementation_plan.q2_q4_milestone'])}</p>
+                      <FormattedStudyContent content={getAnswerText(answers['implementation_plan.q2_q4_milestone'])} compact />
                     </div>
                     <div className="relative">
                       <div className="absolute w-3 h-3 bg-primary/20 rounded-full -right-[23px] top-1"></div>
                       <h4 className="font-bold text-sm text-foreground">مؤشرات الأداء (KPIs)</h4>
-                      <p className="text-xs text-muted-foreground leading-5 mt-1">{getAnswerText(answers['implementation_plan.kpis'])}</p>
+                      <FormattedStudyContent content={getAnswerText(answers['implementation_plan.kpis'])} compact />
                     </div>
                   </div>
                 </CardContent>
@@ -570,10 +570,8 @@ function ProjectDashboard({
                             <div className="grid gap-2 md:grid-cols-2">
                               {step.fields.map((field) => (
                                 <div key={field.id} className="rounded-lg bg-background p-2.5 sm:p-3 border-0 shadow-2xs">
-                                  <div className="text-[11px] sm:text-xs font-semibold text-foreground">{field.label}</div>
-                                  <p className="mt-1 whitespace-pre-wrap text-xs sm:text-sm leading-relaxed text-muted-foreground">
-                                    {getAnswerText(answers[answerKey(step.id, field.id)])}
-                                  </p>
+                                  <div className="text-[11px] sm:text-xs font-semibold text-foreground mb-1">{field.label}</div>
+                                  <FormattedStudyContent content={getAnswerText(answers[answerKey(step.id, field.id)])} compact />
                                 </div>
                               ))}
                             </div>
@@ -676,7 +674,7 @@ function ProjectDashboard({
               if (!canSharePlan) {
                 setIsShareUpgradeOpen(true);
                 return;
-                alert('ميزة مشاركة خطة العمل متاحة في باقتي مؤسس وقائد. قم بترقية باقتك لتفعيلها.');
+                alert('سجّل الدخول لاستخدام ميزة مشاركة خطة العمل.');
                 return;
               }
               if (activeProjectId) {
@@ -690,7 +688,7 @@ function ProjectDashboard({
             }}
             variant={canSharePlan ? 'default' : 'outline'}
             className={cn('gap-2 font-bold cursor-pointer', !canSharePlan && 'border-amber-300 text-amber-700 hover:bg-amber-50')}
-            title={!canSharePlan ? 'متاحة في باقتي مؤسس وقائد فقط' : 'مشاركة اللوحة والمشروع'}
+            title={!canSharePlan ? 'سجّل الدخول لمشاركة اللوحة والمشروع' : 'مشاركة اللوحة والمشروع'}
           >
             <Share2 className="size-4" />
             <span>مشاركة اللوحة والمشروع</span>
@@ -723,7 +721,7 @@ function ProjectDashboard({
               </div>
               <DialogFooter className="flex-col gap-2 sm:flex-row sm:justify-start">
                 <Button onClick={() => { window.location.href = '/pricing'; }} className="w-full sm:w-auto">
-                  استعرض الباقات وابدأ الترقية <ArrowRight className="size-4" />
+                  سجّل الدخول للمتابعة <ArrowRight className="size-4" />
                 </Button>
                 <Button variant="outline" onClick={() => setIsShareUpgradeOpen(false)} className="w-full sm:w-auto">
                   لاحقاً
@@ -749,7 +747,7 @@ function PrototypeCard({ title, value }: { title: string; value: string | string
         </CardTitle>
       </CardHeader>
       <CardContent>
-        <p className="text-sm leading-7 text-muted-foreground">{getAnswerText(value)}</p>
+        <FormattedStudyContent content={getAnswerText(value)} compact />
       </CardContent>
     </Card>
   );

@@ -1,5 +1,5 @@
 import React, { useMemo, useState, useEffect } from 'react';
-import { Activity, CheckCircle2, Clock, Pencil, Plus, RefreshCcw, Rocket, Search, Share2, Sparkles, Star, Trash2, Workflow, Zap, Copy, Check, Globe, Layers, Lock, ExternalLink } from 'lucide-react';
+import { Activity, CheckCircle2, Clock, Eye, Pencil, Plus, RefreshCcw, Rocket, Search, Share2, Sparkles, Star, Trash2, Workflow, Zap, Copy, Check, Globe, Layers, Lock, ExternalLink } from 'lucide-react';
 import '@/components/ui/checkbox';
 
 import { Badge } from '@/components/ui/Badge';
@@ -11,7 +11,7 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { invalidateProjectCountCache } from '@/lib/projectCache';
 import { copyShareUrl, publishProject } from '@/lib/projectSharing';
-import { getProjectEditPath } from '@/features/workspace/workspaceNavigation';
+import { getProjectEditPath, getProjectResultsPath } from '@/features/workspace/workspaceNavigation';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
@@ -211,6 +211,23 @@ const getProjectEditTab = (project: Project) => {
   }
 };
 
+const getResultTabForProject = (modelType?: string | null) => {
+  switch (modelType) {
+    case 'family':
+      return 'results-family';
+    case 'easy':
+      return 'results-pro';
+    case 'mit24':
+      return 'results-mit24';
+    case 'bmc':
+      return 'results-bmc';
+    case 'lean':
+      return 'results-lean';
+    default:
+      return 'strategic-dashboard';
+  }
+};
+
 const getProjectsCacheKey = (userId: string) => `khotta_projects_cache_${userId}`;
 
 function readProjectsCache(userId: string): Project[] | null {
@@ -247,9 +264,17 @@ interface MyProjectsProps {
 
 export const MyProjects: React.FC<MyProjectsProps> = ({ setActiveTab }) => {
   const { user } = useAuth();
-  const { clearActiveProject } = useProjectWorkspace();
+  const { clearActiveProject, loadProject } = useProjectWorkspace();
   const [projectsList, setProjectsList] = useState<Project[]>([]);
   const [isLoading, setIsLoading] = useState(true);
+
+  const handleViewResults = async (project: Project) => {
+    if (project.id && !project.isMockExample) {
+      window.location.assign(getProjectResultsPath(project.id));
+    } else {
+      setActiveTab?.(getResultTabForProject(project.modelType));
+    }
+  };
   const [loadError, setLoadError] = useState<string | null>(null);
   const [searchTerm, setSearchTerm] = useState('');
   const [typeFilter, setTypeFilter] = useState<TypeFilter>('all');
@@ -562,12 +587,14 @@ export const MyProjects: React.FC<MyProjectsProps> = ({ setActiveTab }) => {
                 setActiveTab={setActiveTab} 
                 onDelete={handleDelete}
                 onShare={handleShare}
+                onViewResults={handleViewResults}
               />
               <ProjectsMobileList 
                 projects={paginatedProjects} 
                 setActiveTab={setActiveTab} 
                 onDelete={handleDelete}
                 onShare={handleShare}
+                onViewResults={handleViewResults}
               />
               
               {totalPages > 1 && (
@@ -681,11 +708,13 @@ function ProjectsTable({
   setActiveTab,
   onDelete,
   onShare,
+  onViewResults,
 }: {
   projects: Project[];
   setActiveTab?: (tab: string) => void;
   onDelete: (id: string, name: string) => void;
   onShare: (project: Project) => void;
+  onViewResults?: (project: Project) => void;
 }) {
   const handleOpenProject = (project: Project) => {
     if (project.isMockExample) {
@@ -711,30 +740,36 @@ function ProjectsTable({
           </TableRow>
         </TableHeader>
         <TableBody>
-          {projects.map((project) => (
-            <ProjectTableRow 
-              key={project.id} 
-              project={project} 
-               onDelete={onDelete}
-              onShare={onShare}
-              onOpen={() => handleOpenProject(project)}
-            />
-          ))}
-        </TableBody>
-      </Table>
-    </div>
-  );
-}
+              {projects.map((project) => (
+                <ProjectTableRow 
+                  key={project.id} 
+                  project={project} 
+                  setActiveTab={setActiveTab}
+                  onDelete={onDelete}
+                  onShare={onShare}
+                  onViewResults={onViewResults}
+                  onOpen={() => handleOpenProject(project)}
+                />
+              ))}
+            </TableBody>
+          </Table>
+        </div>
+      );
+    }
 
 function ProjectTableRow({
   project,
+  setActiveTab,
   onDelete,
   onShare,
+  onViewResults,
   onOpen,
 }: {
   project: Project;
+  setActiveTab?: (tab: string) => void;
   onDelete: (id: string, name: string) => void;
   onShare: (project: Project) => void;
+  onViewResults?: (project: Project) => void;
   onOpen: () => void;
 }) {
   const ProjectIcon = PROJECT_TYPE_META[project.type].icon;
@@ -748,6 +783,24 @@ function ProjectTableRow({
     <TableRow key={project.id} className="border-0 hover:bg-muted/50 transition-colors group cursor-pointer" onClick={onOpen}>
       <TableCell className="py-2.5 px-2 whitespace-nowrap" onClick={(e) => e.stopPropagation()}>
         <div className="flex items-center gap-1">
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={(e) => {
+              e.stopPropagation();
+              if (onViewResults) {
+                onViewResults(project);
+              } else {
+                setActiveTab?.(getResultTabForProject(project.modelType));
+              }
+            }}
+            className="gap-1 font-bold text-xs bg-primary/10 text-primary hover:bg-primary/20 border-0 rounded-lg h-7 px-2"
+            title="عرض نتائج وتقرير الدراسة"
+          >
+            <Eye className="size-3.5" />
+            <span>عرض النتائج</span>
+          </Button>
           {editHref ? (
             <Button asChild variant="ghost" size="icon-sm" className="h-7 w-7 text-muted-foreground hover:text-primary rounded-lg" title="تعديل">
               <a href={editHref}>
@@ -828,11 +881,13 @@ function ProjectsMobileList({
   setActiveTab,
   onDelete,
   onShare,
+  onViewResults,
 }: {
   projects: Project[];
   setActiveTab?: (tab: string) => void;
   onDelete: (id: string, name: string) => void;
   onShare: (project: Project) => void;
+  onViewResults?: (project: Project) => void;
 }) {
   const handleOpenProject = (project: Project) => {
     if (project.id.startsWith('p') || project.id.startsWith('example')) {
@@ -850,6 +905,23 @@ function ProjectsMobileList({
           <div className="flex items-center justify-between gap-3">
             <ProjectStatusBadge status={project.status} />
             <div className="flex items-center gap-1">
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={() => {
+                  if (onViewResults) {
+                    onViewResults(project);
+                  } else {
+                    setActiveTab?.(getResultTabForProject(project.modelType));
+                  }
+                }}
+                className="gap-1 font-bold text-xs bg-primary/10 text-primary hover:bg-primary/20 border-0 rounded-lg h-7 px-2"
+                title="عرض نتائج وتقرير الدراسة"
+              >
+                <Eye className="size-3.5" />
+                <span>عرض النتائج</span>
+              </Button>
               {!project.id.startsWith('p') && !project.id.startsWith('example') ? (
                 <Button asChild variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-primary rounded-lg">
                   <a href={getProjectEditPath(project.id)} title="تعديل">

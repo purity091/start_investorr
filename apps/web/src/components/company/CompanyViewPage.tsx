@@ -16,7 +16,7 @@ interface Props {
 
 export function CompanyViewPage({ company }: Props) {
   const { profile, loading } = useAuth();
-  const hasProAccess = profile?.subscription_plan === 'founder' || profile?.subscription_plan === 'leader';
+  const hasProAccess = Boolean(profile);
   // Avoid showing a false lock while the authenticated profile is still loading.
   const viewTier: 'public' | 'pro' = loading || hasProAccess ? 'pro' : 'public';
 

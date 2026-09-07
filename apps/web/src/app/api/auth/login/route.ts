@@ -30,7 +30,7 @@ export async function POST(request: Request) {
 
   if (error) {
     return NextResponse.json(
-      { error: getAuthErrorCode(error.message), message: error.message },
+      { error: getAuthErrorCode(error.message) },
       { status: 401 }
     );
   }

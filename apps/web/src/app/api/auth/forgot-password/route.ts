@@ -25,7 +25,7 @@ export async function POST(request: Request) {
 
   if (error) {
     return NextResponse.json(
-      { error: 'PASSWORD_RESET_FAILED', message: error.message },
+      { error: 'PASSWORD_RESET_FAILED' },
       { status: 400 }
     );
   }

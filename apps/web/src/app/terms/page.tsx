@@ -78,10 +78,10 @@ export default function TermsPage() {
                   <div className="size-7 rounded-lg bg-purple-500/10 text-purple-600 flex items-center justify-center shrink-0">
                     <CreditCard className="size-4" />
                   </div>
-                  <span>3. اشتراكات الباقات والدفع</span>
+                  <span>3. السعر والدفع</span>
                 </h2>
                 <p className="text-xs sm:text-sm text-muted-foreground leading-relaxed font-medium">
-                  تتوفر المنصة عبر باقات متدرجة (رائد، مؤسس، قائد). يتم الدفع ومعالجة الفواتير بأمان من خلال بوابات الدفع الإلكترونية المشفرة والمعتمدة. تتجدد الاشتراكات دورياً وفق خيارك (شهري أو سنوي) ويمكنك إيقاف التجديد في أي وقت من لوحة حسابك.
+                  تتوفر المنصة بعرض واحد ثابت قيمته 99 دولاراً تُدفع مرة واحدة. يتم الدفع ومعالجة الفواتير بأمان من خلال بوابات الدفع الإلكترونية المشفرة والمعتمدة، ويمنح الدفع وصولاً كاملاً مدى الحياة دون رسوم تجديد أو باقات إضافية.
                 </p>
               </div>
 

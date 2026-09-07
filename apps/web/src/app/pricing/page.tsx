@@ -4,11 +4,10 @@ import { PricingPlansGallery } from '@/components/views/PricingPlansGallery';
 import { createMetadata } from '@/lib/seo';
 
 export const metadata = createMetadata({
-  title: 'أسعار منصة خطة وباقات دراسات الجدوى',
-  description:
-    'قارن باقات منصة خطة لبناء دراسات الجدوى ونماذج العمل والتحليلات المالية، واختر الباقة المناسبة لحجم مشاريعك واحتياجات فريقك.',
+  title: 'سعر منصة خطة الموحد - 99 دولاراً',
+  description: 'احصل على كامل مزايا منصة خطة لبناء دراسات الجدوى ونماذج العمل والتحليلات المالية مقابل 99 دولاراً دفعة واحدة.',
   path: '/pricing',
-  keywords: ['أسعار دراسة جدوى', 'باقات خطة', 'اشتراك SaaS', 'تكلفة دراسة جدوى', 'منصة خطة الأسعار'],
+  keywords: ['سعر دراسة جدوى', 'سعر منصة خطة', '99 دولار', 'تكلفة دراسة جدوى', 'منصة خطة'],
 });
 
 export default function PricingPage() {

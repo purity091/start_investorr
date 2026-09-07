@@ -1,10 +1,6 @@
 import { NextResponse } from 'next/server';
 
-import {
-  getSubscriptionPlan,
-  isHigherSubscriptionPlan,
-  normalizeSubscriptionPlanId,
-} from '@/lib/subscriptionPlans';
+import { DEFAULT_SUBSCRIPTION_PLAN_ID } from '@/lib/subscriptionPlans';
 import { createClient } from '@/utils/supabase/server';
 
 export const dynamic = 'force-dynamic';
@@ -40,7 +36,6 @@ export async function POST(request: Request) {
     return NextResponse.json({ error: 'INVALID_FORM_DATA' }, { status: 400 });
   }
 
-  const targetPlan = normalizeSubscriptionPlanId(formData.get('targetPlan'));
   const receipt = formData.get('receipt');
 
   if (!(receipt instanceof File)) {
@@ -53,21 +48,6 @@ export async function POST(request: Request) {
 
   if (!ALLOWED_RECEIPT_TYPES.has(receipt.type)) {
     return NextResponse.json({ error: 'INVALID_RECEIPT_TYPE' }, { status: 400 });
-  }
-
-  const { data: profile, error: profileError } = await supabase
-    .from('profiles')
-    .select('subscription_plan')
-    .eq('id', user.id)
-    .maybeSingle();
-
-  if (profileError) {
-    return NextResponse.json({ error: 'PROFILE_LOOKUP_FAILED' }, { status: 500 });
-  }
-
-  const currentPlan = getSubscriptionPlan(profile?.subscription_plan);
-  if (!isHigherSubscriptionPlan({ currentPlanId: currentPlan.id, targetPlanId: targetPlan })) {
-    return NextResponse.json({ error: 'TARGET_PLAN_NOT_HIGHER' }, { status: 400 });
   }
 
   const { data: pendingRequest, error: pendingError } = await supabase
@@ -97,33 +77,27 @@ export async function POST(request: Request) {
     });
 
   if (uploadError) {
-    return NextResponse.json(
-      { error: 'RECEIPT_UPLOAD_FAILED', message: uploadError.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'RECEIPT_UPLOAD_FAILED' }, { status: 500 });
   }
 
   const { data, error: insertError } = await supabase
     .from('subscription_upgrade_requests')
     .insert({
       user_id: user.id,
-      current_plan: currentPlan.id,
-      requested_plan: targetPlan,
+      current_plan: DEFAULT_SUBSCRIPTION_PLAN_ID,
+      requested_plan: DEFAULT_SUBSCRIPTION_PLAN_ID,
       status: 'pending',
       receipt_path: receiptPath,
       receipt_file_name: receipt.name,
       receipt_file_type: receipt.type,
       receipt_file_size: receipt.size,
     })
-    .select('id, requested_plan, status, created_at')
+    .select('id, status, created_at')
     .single();
 
   if (insertError) {
     await supabase.storage.from('subscription-receipts').remove([receiptPath]);
-    return NextResponse.json(
-      { error: 'UPGRADE_REQUEST_CREATE_FAILED', message: insertError.message },
-      { status: 500 }
-    );
+    return NextResponse.json({ error: 'UPGRADE_REQUEST_CREATE_FAILED' }, { status: 500 });
   }
 
   return NextResponse.json({ request: data });

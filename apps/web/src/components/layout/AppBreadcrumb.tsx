@@ -35,11 +35,12 @@ interface AppBreadcrumbProps {
 const TAB_LABELS: Record<string, string> = {
   home: 'الرئيسية',
   'my-plans': 'مشاريعي',
+  'subscriber-hub': 'مركز المشترك',
   'new-plan': 'بناء دراسة جدوى مشروع',
   'new-plan-family': 'النموذج السهل',
   'new-plan-pro': 'النموذج الاحترافي',
   'new-plan-mit24': 'MIT 24 Steps',
-  'new-plan-bmc': 'نموذج بناء نموذج العمل BMC',
+  'new-plan-bmc': 'بناء نموذج العمل BMC',
   'new-plan-lean': 'منهجية Lean Startup',
   'market-discovery': 'استكشاف قطاعات السوق',
   'advertising-dashboard': 'قطاع الإعلانات والتسويق',
@@ -52,14 +53,105 @@ const TAB_LABELS: Record<string, string> = {
   'energy-dashboard': 'قطاع الطاقة والبيئة',
   'education-dashboard': 'قطاع التعليم والتدريب',
   'logistics-dashboard': 'قطاع النقل واللوجستيات',
+  'pharma-dashboard': 'سوق الأدوية والتصنيع الدوائي',
+  'renewable-energy-integration-dashboard': 'البنية التحتية للطاقة المتجددة',
+  'carbon-neutrality-tech-dashboard': 'تقنيات الحياد الكربوني',
+  'mental-wellness-wellbeing-dashboard': 'الصحة النفسية والرفاهية',
+  'longevity-biotech-performance-dashboard': 'طول العمر والأداء البشري',
+  'semiconductor-foundary-dashboard': 'أشباه الموصلات والرقائق',
+  'industrial-iot-automation-dashboard': 'الأتمتة وإنترنت الأشياء الصناعي',
+  'ev-infrastructure-dashboard': 'البنية التحتية للمركبات الكهربائية',
+  'medical-tourism-dashboard': 'السياحة العلاجية',
+  'travel-technology-dashboard': 'تقنيات السفر والسياحة الذكية',
+  'public-policy-economic-strategy-dashboard': 'الاستراتيجيات الاقتصادية والسياسة العامة',
+  'geopolitical-risk-global-trade-analysis-dashboard': 'المخاطر الجيوسياسية والتجارة العالمية',
+  'modular-prefab-construction-dashboard': 'البناء المعياري والمسبق الصنع',
+  'seeds-crop-protection-dashboard': 'البذور وحماية المحاصيل',
+  'alcoholic-beverages-dashboard': 'المشروبات الكحولية',
+  'cannabis-dashboard': 'صناعة القنب',
+  'tobacco-dashboard': 'صناعة التبغ',
+  'love-sex-dashboard': 'العلاقات والصحة الجنسية',
+  'pulp-paper-dashboard': 'صناعة الورق واللب',
+  'apparel-shoes-dashboard': 'الأزياء والأحذية',
+  'garden-patio-dashboard': 'الحدائق والمساحات الخارجية',
+  'home-improvement-dashboard': 'تحسين المنازل',
+  'non-alcoholic-beverages-dashboard': 'المشروبات غير الكحولية',
+  'pet-supplies-dashboard': 'مستلزمات الحيوانات الأليفة',
+  'toys-dashboard': 'الألعاب',
+  'medical-technology-dashboard': 'التقنيات الطبية',
+  'state-of-health-dashboard': 'حالة الصحة العالمية',
+  'communications-dashboard': 'الاتصالات',
+  'cyber-crime-security-dashboard': 'الأمن والجرائم الإلكترونية',
+  'internet-demographics-dashboard': 'ديموغرافيا الإنترنت',
+  'mobile-internet-apps-dashboard': 'تطبيقات الإنترنت والهواتف',
+  'online-search-dashboard': 'البحث عبر الإنترنت',
+  'online-video-entertainment-dashboard': 'الفيديو والترفيه الرقمي',
+  'reach-traffic-dashboard': 'الوصول وحركة الزيارات',
+  'social-media-dashboard': 'وسائل التواصل الاجتماعي',
+  'celebrities-dashboard': 'المشاهير',
+  'family-friends-dashboard': 'العائلة والأصدقاء',
+  'personality-behavior-dashboard': 'الشخصية والسلوك',
+  'holidays-dashboard': 'العطلات والمناسبات',
+  'mental-health-wellbeing-economy-dashboard': 'اقتصاد الصحة النفسية والرفاهية',
+  'longevity-human-performance-dashboard': 'طول العمر والأداء البشري',
+  'rolling-stock-dashboard': 'معدات السكك الحديدية',
+  'shipbuilding-dashboard': 'بناء السفن',
+  'vehicle-manufacturing-dashboard': 'تصنيع المركبات',
+  'advanced-robotics-manufacturing-dashboard': 'الروبوتات والتصنيع المتقدم',
+  'proptech-dashboard': 'التقنية العقارية',
+  'smart-cities-development-dashboard': 'تطوير المدن الذكية',
+  'general-merchandise-dashboard': 'السلع العامة',
+  'health-hygiene-dashboard': 'الصحة والنظافة',
+  'office-supplies-dashboard': 'المستلزمات المكتبية',
+  'private-label-dashboard': 'العلامات التجارية الخاصة',
+  'retail-technology-dashboard': 'تقنيات البيع بالتجزئة',
+  'shopping-behavior-dashboard': 'سلوك التسوق',
+  'sports-leisure-retail-dashboard': 'تجزئة الرياضة والترفيه',
+  'subscriptions-direct-selling-dashboard': 'الاشتراكات والبيع المباشر',
+  'wholesale-dashboard': 'تجارة الجملة',
+  'ecommerce-logistics-fulfillment-dashboard': 'لوجستيات التجارة الإلكترونية والتنفيذ',
+  'omnichannel-retail-systems-dashboard': 'أنظمة البيع متعددة القنوات',
+  'geography-nature-dashboard': 'الجغرافيا والطبيعة',
+  'historical-data-dashboard': 'البيانات التاريخية',
+  'religion-dashboard': 'الدراسات الدينية',
+  'population-analytics-demographic-intelligence-dashboard': 'تحليلات السكان والذكاء الديموغرافي',
+  'gambling-dashboard': 'الألعاب والرهان',
+  'hobbies-dashboard': 'الهوايات',
+  'parks-outdoors-dashboard': 'الحدائق والأنشطة الخارجية',
+  'professional-sports-dashboard': 'الرياضات الاحترافية',
+  'sports-analytics-performance-tech-dashboard': 'تحليلات الرياضة وتقنيات الأداء',
+  'consumer-electronics-dashboard': 'الإلكترونيات الاستهلاكية',
+  'hardware-dashboard': 'الأجهزة والمعدات',
+  'household-appliances-dashboard': 'الأجهزة المنزلية',
+  'api-governance-infrastructure-dashboard': 'حوكمة واجهات البرمجة والبنية التحتية',
+  'geopolitical-risk-analysis-dashboard': 'تحليل المخاطر الجيوسياسية',
+  'ecommerce-key-figures-dashboard': 'المؤشرات الرئيسية للتجارة الإلكترونية',
+  'aviation-dashboard': 'الطيران',
+  'water-transport-dashboard': 'النقل المائي',
+  'emissions-dashboard': 'الانبعاثات',
+  'greentech-dashboard': 'التقنيات الخضراء',
+  'carbon-capture-climate-tech-dashboard': 'احتجاز الكربون وتقنيات المناخ',
   'problem-engine': 'المشكلات والفرص',
   'problem-detail': 'تفاصيل المشكلة',
+  'problem-deep-dive-route': 'تحليل المشكلة',
   'saved-market-items': 'المحفوظات',
+  'admin-plans': 'إدارة الباقات',
   'unicorn-benchmark': 'رادار اليونيكورن',
   'brand-identity': 'الهوية البصرية',
+  'project-brand': 'هوية المشروع',
+  bmc: 'نموذج العمل BMC',
+  'project-edit': 'محرر دراسة الجدوى',
+  'editor': 'محرر دراسة الجدوى',
   workspace: 'مساحة المشروع',
-  editor: 'محرر خطة العمل',
-  'strategic-dashboard': 'النموذج الاحترافي',
+  'strategic-dashboard': 'نتائج دراسة الجدوى',
+  'project-results': 'نتائج دراسة الجدوى',
+  'project-workspace': 'مساحة المشروع',
+  'project-bmc': 'نموذج العمل BMC',
+  'results-family': 'نتيجة النموذج السهل',
+  'results-pro': 'نتيجة النموذج الاحترافي',
+  'results-mit24': 'نتيجة MIT 24 Steps',
+  'results-bmc': 'نتيجة نموذج العمل BMC',
+  'results-lean': 'نتيجة Lean Startup',
   pricing: 'اشتراكي',
   profile: 'ملف التعريف',
   settings: 'ملف التعريف',
@@ -77,6 +169,35 @@ const TAB_LABELS: Record<string, string> = {
   'site-map': 'خريطة الموقع',
   'discovery-center': 'مركز الاستكشاف',
   'company-deep-dive': 'تحليل شركة',
+  'company-deep-dive-route': 'تحليل الشركة',
+  'platform-academy': 'أكاديمية المنصة',
+  'arab-maps': 'خرائط العالم العربي',
+  'startup-financing': 'تمويل الشركات الناشئة',
+  'financial-calculator': 'الحاسبة المالية',
+  'first-90-days': 'خطة أول 90 يوماً',
+  'seo-content-marketing': 'تحسين الظهور والمحتوى SEO',
+  agritech: 'التقنيات الزراعية Agritech',
+  'smart-farming': 'الزراعة الذكية',
+  'seeds-crop-protection': 'البذور وحماية المحاصيل',
+  'recycled-materials': 'المواد المعاد تدويرها',
+  'battery-materials': 'مواد البطاريات',
+  'sustainable-consumer-goods': 'السلع الاستهلاكية المستدامة',
+  'packaged-foods': 'الأغذية المعبأة',
+  'online-marketplaces': 'الأسواق الإلكترونية',
+  'cross-border-ecommerce': 'التجارة الإلكترونية العابرة للحدود',
+  'social-commerce': 'التجارة الاجتماعية',
+  fintech: 'التقنية المالية Fintech',
+  'digital-payments': 'المدفوعات الرقمية',
+  'wealth-management': 'إدارة الثروات',
+  biotechnology: 'التقنية الحيوية',
+  'digital-health': 'الصحة الرقمية',
+  'mental-health-services': 'خدمات الصحة النفسية',
+  'ai-platforms': 'منصات الذكاء الاصطناعي',
+  'cloud-services-internet': 'الخدمات السحابية والإنترنت',
+  'streaming-platforms': 'منصات البث',
+  'podcast-industry': 'صناعة البودكاست',
+  'digital-publishing': 'النشر الرقمي',
+  'artificial-intelligence-new': 'الذكاء الاصطناعي',
   hackathon: 'الهاكاثون',
   'admin-dashboard': 'لوحة الإدارة',
   'users-management': 'المستخدمون',
@@ -93,8 +214,10 @@ function getTabLabel(activeTab: string, subTabLabel?: string | null) {
   if (subTabLabel && !activeTab.startsWith('new-plan-')) return subTabLabel;
   if (TAB_LABELS[activeTab]) return TAB_LABELS[activeTab];
   if (activeTab.endsWith('-dashboard')) return formatDashboardLabel(activeTab);
-  return 'لوحة العمل';
+  return 'الصفحة الحالية';
 }
+
+export const getAppTabLabel = getTabLabel;
 
 function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): BreadcrumbNode[] {
   const currentLabel = getTabLabel(activeTab, subTabLabel);
@@ -128,7 +251,37 @@ function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): Bre
     ];
   }
 
-  if (activeTab.startsWith('new-plan')) {
+  if (activeTab === 'new-plan') {
+    const nodes: BreadcrumbNode[] = [
+      { label: 'الرئيسية', tab: 'home' },
+      { label: 'بناء دراسة جدوى مشروع', tab: 'new-plan' },
+    ];
+    if (subTabLabel) nodes.push({ label: subTabLabel, tab: 'new-plan' });
+    return nodes;
+  }
+
+  const studyBuildTabs = new Set([
+    'new-plan-family',
+    'new-plan-pro',
+    'new-plan-mit24',
+    'new-plan-bmc',
+    'new-plan-lean',
+    'project-edit',
+    'editor',
+    'workspace',
+    'strategic-dashboard',
+    'project-results',
+    'project-workspace',
+    'project-bmc',
+    'results-family',
+    'results-pro',
+    'results-mit24',
+    'results-bmc',
+    'results-lean',
+    'first-90-days',
+  ]);
+
+  if (studyBuildTabs.has(activeTab)) {
     return [
       { label: 'الرئيسية', tab: 'home' },
       { label: 'بناء دراسة جدوى مشروع', tab: 'new-plan' },
@@ -160,7 +313,11 @@ function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): Bre
   }
 
   // Problems & Opportunities Engine
-  if (activeTab === 'problem-engine' || activeTab === 'problem-detail') {
+  if (
+    activeTab === 'problem-engine' ||
+    activeTab === 'problem-detail' ||
+    activeTab === 'problem-deep-dive-route'
+  ) {
     if (activeTab === 'problem-engine') {
       return [
         { label: 'الرئيسية', tab: 'home' },
@@ -174,11 +331,23 @@ function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): Bre
     ];
   }
 
+  if (['saved-market-items', 'discovery-center', 'company-deep-dive'].includes(activeTab)) {
+    if (activeTab === 'discovery-center') {
+      return [
+        { label: 'الرئيسية', tab: 'home' },
+        { label: 'مركز الاستكشاف', tab: 'discovery-center' },
+      ];
+    }
+
+    return [
+      { label: 'الرئيسية', tab: 'home' },
+      { label: 'مركز الاستكشاف', tab: 'discovery-center' },
+      { label: currentLabel, tab: activeTab },
+    ];
+  }
+
   if (
     [
-      'saved-market-items',
-      'discovery-center',
-      'company-deep-dive',
       'proven-projects',
       'failed-projects',
       'saas-ideas',
@@ -209,10 +378,23 @@ function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): Bre
     ];
   }
 
-  if (['brand-identity', 'unicorn-benchmark', 'workspace', 'editor', 'strategic-dashboard'].includes(activeTab)) {
+  if (
+    [
+      'brand-identity',
+      'project-brand',
+      'bmc',
+      'unicorn-benchmark',
+      'workspace',
+      'editor',
+      'strategic-dashboard',
+      'company-deep-dive-route',
+    ].includes(activeTab)
+  ) {
+    const toolsRoot = activeTab === 'company-deep-dive-route' ? 'discovery-center' : 'workspace';
+    const toolsLabel = toolsRoot === 'discovery-center' ? 'مركز الاستكشاف' : 'أدوات المشروع';
     return [
       { label: 'الرئيسية', tab: 'home' },
-      { label: 'أدوات المشروع', tab: 'workspace' },
+      { label: toolsLabel, tab: toolsRoot },
       { label: currentLabel, tab: activeTab },
     ];
   }
@@ -236,7 +418,7 @@ export function AppBreadcrumb({ activeTab, subTabLabel, setActiveTab }: AppBread
   const nodes = getBreadcrumbNodes(activeTab, subTabLabel);
 
   return (
-    <div dir="rtl" className="hidden sm:block border-b border-border bg-background px-3 py-1.5 sm:px-6 sm:py-2 lg:px-8">
+    <div dir="rtl" className="block bg-background px-3 py-1.5 shadow-2xs sm:px-6 sm:py-2 lg:px-8">
       <Breadcrumb>
         <BreadcrumbList className="flex-nowrap overflow-x-auto text-xs sm:text-sm scrollbar-none">
           {nodes.map((node, index) => {

@@ -136,8 +136,8 @@ export function Section02Ecosystem({ selectedCompany, viewTier, setViewTier }: P
       <CardContent className="p-4 sm:p-7 relative min-h-[220px]">
         {viewTier === "public" && (
           <ProLockOverlay
-            title="قسم المحيط التنافسي حصري لباقة مؤسس وقائد"
-            subtitle="ترقية حسابك إلى باقة مؤسس أو قائد للوصول إلى قائمة المنافسين، الشركات التابعة، والقطاعات الاقتصادية المرتبطة."
+            title="قسم المحيط التنافسي متاح ضمن الوصول الكامل"
+            subtitle="فعّل الوصول الكامل مقابل $99 دفعة واحدة للوصول إلى قائمة المنافسين، الشركات التابعة، والقطاعات الاقتصادية المرتبطة."
             onUnlock={() => setViewTier("pro")}
           />
         )}

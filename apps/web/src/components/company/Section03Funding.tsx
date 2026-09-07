@@ -69,8 +69,8 @@ export function Section03Funding({ selectedCompany, viewTier, setViewTier }: Pro
       <CardContent className="p-4 sm:p-7 relative min-h-[220px]">
         {viewTier === "public" && (
           <ProLockOverlay
-            title="قسم التمويل والمعاملات الاستثمارية حصري لباقة مؤسس وقائد"
-            subtitle="ترقية حسابك إلى باقة مؤسس أو قائد للوصول إلى تفاصيل جولات التمويل، قائمة المستثمرين، والاستثمارات الصادرة."
+            title="قسم التمويل والمعاملات الاستثمارية متاح ضمن الوصول الكامل"
+            subtitle="فعّل الوصول الكامل مقابل $99 دفعة واحدة للوصول إلى تفاصيل جولات التمويل، قائمة المستثمرين، والاستثمارات الصادرة."
             onUnlock={() => setViewTier?.("pro")}
           />
         )}

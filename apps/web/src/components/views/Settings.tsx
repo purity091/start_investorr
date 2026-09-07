@@ -76,7 +76,7 @@ export const Settings: React.FC<SettingsProps> = ({ user }) => {
   // System preferences state
   const [language, setLanguage] = useState(authUser?.user_metadata?.language || 'ar');
   const [density, setDensity] = useState(authUser?.user_metadata?.density || 'comfortable');
-  const [defaultReport, setDefaultReport] = useState(authUser?.user_metadata?.default_report || 'pdf');
+  const [defaultReport, setDefaultReport] = useState(authUser?.user_metadata?.default_report || 'interactive');
   const [defaultPage, setDefaultPage] = useState(authUser?.user_metadata?.default_page || 'customer-dashboard');
 
   // Notification checkboxes state

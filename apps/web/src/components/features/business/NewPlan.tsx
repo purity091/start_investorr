@@ -23,7 +23,7 @@ import LeanStartupWizard from '@/features/business/LeanStartupWizard';
 import { useAuth } from '@/features/auth/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
-import { getProjectEditPath } from '@/features/workspace/workspaceNavigation';
+import { getProjectEditPath, getProjectResultsPath } from '@/features/workspace/workspaceNavigation';
 import { cn } from '@/lib/utils';
 import { shareProject } from '@/lib/projectSharing';
 import { ErrorState, OfflineState, PageSectionSkeleton } from '@/components/ui/PageStates';
@@ -1219,8 +1219,16 @@ function ModeProjectsSection({
 }) {
   const intro = TOOL_INTROS[mode];
   const { user } = useAuth();
-  const { clearActiveProject } = useProjectWorkspace();
+  const { clearActiveProject, loadProject } = useProjectWorkspace();
   const [projectsList, setProjectsList] = useState<SectionProject[]>([]);
+
+  const handleViewProjectResults = async (project: SectionProject) => {
+    if (project.id && !project.id.startsWith('example')) {
+      window.location.assign(getProjectResultsPath(project.id));
+    } else {
+      onViewExample();
+    }
+  };
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
   const [isOffline, setIsOffline] = useState(false);
@@ -1444,7 +1452,7 @@ function ModeProjectsSection({
                   project={project} 
                   onDelete={handleDelete}
                   onShare={handleShare}
-                  onViewExample={onViewExample}
+                  onViewExample={() => handleViewProjectResults(project)}
                 />
               ))}
             </TableBody>
@@ -1564,10 +1572,21 @@ function ProjectRow({
               className="gap-1 font-bold text-xs bg-emerald-500/10 text-emerald-700 hover:bg-emerald-500/20 dark:text-emerald-400 border-0 rounded-lg h-7 px-2"
             >
               <Eye className="size-3.5" />
-              <span>معاينة</span>
+              <span>عرض النتائج ✨</span>
             </Button>
           ) : (
             <>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                onClick={onViewExample}
+                className="gap-1 font-bold text-xs bg-primary/10 text-primary hover:bg-primary/20 border-0 rounded-lg h-7 px-2"
+                title="عرض التقرير والنتائج"
+              >
+                <Eye className="size-3.5" />
+                <span>عرض النتائج</span>
+              </Button>
               <Button
                 asChild
                 variant="ghost"

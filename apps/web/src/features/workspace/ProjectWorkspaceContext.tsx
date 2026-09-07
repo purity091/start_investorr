@@ -12,7 +12,7 @@ import { getWorkspaceMetadata } from './workspacePersistence';
 import { supabase } from '@/lib/supabase';
 import { withSupabaseRetry } from '@/lib/supabaseRetry';
 import { useAuth } from '@/features/auth/AuthContext';
-import { getProjectIdFromEditPath } from '@/utils/routes';
+import { getProjectIdFromAnyPath } from '@/utils/routes';
 import { getSubscriptionPlan } from '@/lib/subscriptionPlans';
 import { invalidateProjectCountCache } from '@/lib/projectCache';
 
@@ -243,7 +243,7 @@ export const ProjectWorkspaceProvider: React.FC<{
     }
 
     const ownsStoredWorkspace = localStorage.getItem(WORKSPACE_OWNER_STORAGE_KEY) === nextUserId;
-    const routeProjectId = getProjectIdFromEditPath(window.location.pathname);
+    const routeProjectId = getProjectIdFromAnyPath(window.location.pathname);
     const restoredWorkspace = routeProjectId
       ? initialWorkspace
       : ownsStoredWorkspace
@@ -591,7 +591,7 @@ export const ProjectWorkspaceProvider: React.FC<{
 
         if ((count ?? 0) >= plan.projectLimit) {
           window.alert(
-            `وصلت إلى حد ${plan.name}: ${plan.projectLimitLabel}. يمكنك حذف مشروع قديم أو ترقية الباقة لإنشاء مشروع جديد.`
+            `وصلت إلى حد ${plan.name}: ${plan.projectLimitLabel}. يمكنك مراجعة المشاريع المحفوظة قبل إنشاء مشروع جديد.`
           );
           return null;
         }

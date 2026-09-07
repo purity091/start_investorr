@@ -35,6 +35,7 @@ import { cn } from '../../../lib/utils';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { getProjectEditPath } from '@/features/workspace/workspaceNavigation';
 import { AIPromptHelper } from './AIPromptHelper';
+import { FormattedStudyContent } from '../../ui/FormattedStudyContent';
 
 type CanvasKey =
   | 'customerSegments'
@@ -552,6 +553,7 @@ export const BusinessModelCanvas: React.FC<{
   const [projectCreationError, setProjectCreationError] = useState<string | null>(null);
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const [currentBlock, setCurrentBlock] = useState<CanvasKey | null>(null);
+  const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
 
   useEffect(() => {
     if (workspaceProjectId) return;
@@ -914,48 +916,43 @@ export const BusinessModelCanvas: React.FC<{
       </Dialog>
 
       <Dialog open={!!currentBlock} onOpenChange={(open) => !open && setCurrentBlock(null)}>
-        <DialogContent className="max-h-[90vh] overflow-hidden p-0 sm:max-w-3xl">
-          <DialogHeader className="border-b border-border px-4 py-4 sm:px-6 sm:py-5">
-            <div className="flex items-start justify-between gap-3">
-              <div className="min-w-0 text-right">
-                <div className="space-y-3">
-                  {currentBlock ? (
-                    <div className={cn('flex size-10 items-center justify-center rounded-lg border', BLOCK_META[currentBlock].iconClassName)}>
-                      {React.createElement(BLOCK_META[currentBlock].icon, { size: 18 })}
-                    </div>
-                  ) : null}
-                  <Badge variant="outline">{currentBlock ? BLOCK_META[currentBlock].title : ''}</Badge>
+        <DialogContent className="max-h-[90vh] overflow-hidden p-0 sm:max-w-3xl border-0 shadow-2xs">
+          <DialogHeader className="border-b border-border/40 px-4 py-3 sm:px-6 sm:py-3.5 bg-muted/20 text-right pr-12 sm:pr-14">
+            <div className="flex items-center gap-3 min-w-0">
+              {currentBlock && (
+                <div className={cn('flex size-9 shrink-0 items-center justify-center rounded-lg border shadow-2xs', BLOCK_META[currentBlock].iconClassName)}>
+                  {React.createElement(BLOCK_META[currentBlock].icon, { size: 18 })}
                 </div>
-                <DialogTitle className="mt-3 text-right">
-                  أسئلة القسم وإجابات نموذج العمل
-                </DialogTitle>
-                <DialogDescription className="mt-2 text-right">
-                  اكتب إجابات واضحة وقابلة للتحويل لاحقاً إلى قرارات تنفيذية داخل دراسة الجدوى أو وثيقة العمل.
+              )}
+              <div className="min-w-0 flex-1 text-right">
+                <div className="flex items-center gap-2 flex-wrap">
+                  <DialogTitle className="text-base sm:text-lg font-bold text-foreground">
+                    {currentBlock ? BLOCK_META[currentBlock].title : ''}
+                  </DialogTitle>
+                  {activeProject?.brief.name && (
+                    <Badge variant="secondary" className="text-[11px] font-semibold">
+                      {activeProject.brief.name}
+                    </Badge>
+                  )}
+                </div>
+                <DialogDescription className="text-xs text-muted-foreground mt-0.5 leading-relaxed truncate">
+                  {currentBlock ? BLOCK_META[currentBlock].objective : ''}
                 </DialogDescription>
-              </div>
-              <div className="hidden rounded-lg border border-border bg-background px-3 py-2 text-right sm:block">
-                <p className="text-[11px] font-semibold text-muted-foreground">المشروع</p>
-                <p className="text-sm font-medium text-foreground">{activeProject?.brief.name || 'بدون اسم'}</p>
               </div>
             </div>
           </DialogHeader>
-          <div className="max-h-[calc(90vh-180px)] space-y-4 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
-            <div className="rounded-lg border border-border bg-accent/30 p-4 text-right">
-              <p className="text-xs font-semibold text-muted-foreground">الهدف من هذا القسم</p>
-              <p className="mt-2 text-sm leading-7 text-foreground">
-                {currentBlock ? BLOCK_META[currentBlock].objective : ''}
-              </p>
-            </div>
+          <div className="max-h-[calc(90vh-130px)] space-y-4 overflow-y-auto px-4 py-4 sm:px-6 sm:py-5">
             <div className="space-y-3">
               {currentBlockQuestions.map((question, index) => {
                 const hasAnswer = question.answer.trim().length > 0;
+                const isPreviewOpen = activePreviewId === question.id;
                 return (
                   <div key={question.id} className="rounded-lg border border-border bg-background p-3 sm:p-4 text-right">
-                    <div className="space-y-3">
-                      <Badge variant={hasAnswer ? 'secondary' : 'outline'} className="mt-0.5 shrink-0">
+                    <div className="flex items-start gap-3">
+                      <Badge variant={hasAnswer ? 'secondary' : 'outline'} className="mt-1 shrink-0 font-bold">
                         {index + 1}
                       </Badge>
-                      <div className="min-w-0 space-y-2">
+                      <div className="min-w-0 flex-1 space-y-2">
                         <div className="flex items-center justify-between gap-2 flex-wrap border-b border-border/40 pb-1.5">
                           <label className="block text-sm font-medium leading-7 text-foreground">
                             {question.question}
@@ -985,8 +982,35 @@ export const BusinessModelCanvas: React.FC<{
                             handleBlockQuestionAnswerChange(currentBlock, question.id, event.target.value)
                           }
                           placeholder="اكتب الإجابة بصياغة واضحة ومباشرة..."
-                          className="min-h-28 resize-y"
+                          className="min-h-24 resize-y font-medium text-sm leading-relaxed"
                         />
+                        <div className="flex items-center justify-between text-xs text-muted-foreground px-1 pt-1">
+                          <span>عدد الأحرف: <strong className="font-mono text-foreground">{question.answer.length}</strong></span>
+                          {hasAnswer && (
+                            <button
+                              type="button"
+                              onClick={() => setActivePreviewId(isPreviewOpen ? null : question.id)}
+                              className={cn(
+                                "text-xs font-bold transition-all flex items-center gap-1.5 px-2.5 py-1 rounded-lg border-0 cursor-pointer",
+                                isPreviewOpen
+                                  ? "bg-primary text-primary-foreground shadow-2xs"
+                                  : "bg-primary/10 text-primary hover:bg-primary/20"
+                              )}
+                            >
+                              <Sparkles size={12} />
+                              <span>{isPreviewOpen ? 'إخفاء المعاينة' : 'إظهار المعاينة المنسقة ✨'}</span>
+                            </button>
+                          )}
+                        </div>
+                        {hasAnswer && isPreviewOpen && (
+                          <div className="mt-2.5 rounded-xl border-0 bg-muted/30 p-3.5 space-y-2 animate-in fade-in-50 duration-200">
+                            <div className="text-[11px] font-bold text-muted-foreground mb-1 flex items-center gap-1">
+                              <Sparkles size={12} className="text-primary" />
+                              <span>المعاينة المنسقة في التقرير النهائي:</span>
+                            </div>
+                            <FormattedStudyContent content={question.answer} compact showControls />
+                          </div>
+                        )}
                       </div>
                     </div>
                   </div>

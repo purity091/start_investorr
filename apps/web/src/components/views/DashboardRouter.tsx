@@ -21,7 +21,24 @@ import { Profile } from './Profile';
 import { MobileSiteMap } from './MobileSiteMap';
 import { useProjectWorkspace } from '../../features/workspace/ProjectWorkspaceContext';
 import { FeatureErrorBoundary } from '@/components/common/FeatureErrorBoundary';
-import { getProjectIdFromEditPath } from '@/utils/routes';
+import {
+  getProjectIdFromEditPath,
+  getProjectIdFromResultsPath,
+  getProjectIdFromWorkspacePath,
+  getProjectIdFromBmcPath,
+  getProjectIdFromBrandPath,
+  getProblemIdFromPath,
+  getCompanyIdFromPath,
+} from '@/utils/routes';
+import {
+  getProjectEditPath,
+  getProjectResultsPath,
+  getProjectWorkspacePath,
+  getProjectBmcPath,
+  getProjectBrandPath,
+  getProblemDetailPath,
+  getCompanyDetailPath,
+} from '@/features/workspace/workspaceNavigation';
 import { Globe, ArrowLeft } from 'lucide-react';
 import { Badge } from '../ui/Badge';
 import { Button } from '../ui/Button';
@@ -99,6 +116,11 @@ const AdminAnalyticsDashboard = lazyNamedPage(() => import('../sectors/Admin/Adm
 const AdminSecurityDashboard = lazyNamedPage(() => import('../sectors/Admin/AdminSecurityDashboard'), 'AdminSecurityDashboard');
 const HackathonView = lazyPage(() => import('../features/hackathon/HackathonView'));
 const ResultPage = lazyPage(() => import('../../features/easy-mode/ResultPage'));
+const FamilyResultView = lazyNamedPage(() => import('../../features/results/FamilyResultView'), 'FamilyResultView');
+const ProResultView = lazyNamedPage(() => import('../../features/results/ProResultView'), 'ProResultView');
+const MIT24ResultView = lazyNamedPage(() => import('../../features/results/MIT24ResultView'), 'MIT24ResultView');
+const BMCResultView = lazyNamedPage(() => import('../../features/results/BMCResultView'), 'BMCResultView');
+const LeanResultView = lazyNamedPage(() => import('../../features/results/LeanResultView'), 'LeanResultView');
 const BusinessModelCanvas = lazyNamedPage(() => import('../features/business/BusinessModelCanvas'), 'BusinessModelCanvas');
 const UnifiedWorkspace = lazyNamedPage(() => import('../../features/workspace/UnifiedWorkspace'), 'UnifiedWorkspace');
 const CompanyDeepDive = lazyNamedPage(() => import('../features/discovery/CompanyDeepDive'), 'CompanyDeepDive');
@@ -468,7 +490,28 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
             />
           );
         case 'strategic-dashboard':
-          return <ResultPage />;
+        case 'project-results':
+          return <ProjectResultsRouteWrapper setActiveTab={setActiveTab} />;
+        case 'project-workspace':
+          return <ProjectWorkspaceRouteWrapper setActiveTab={setActiveTab} sections={sections} handleSectionUpdate={handleSectionUpdate} expandedSectionId={expandedSectionId} onSectionExpand={onSectionExpand} setPlanSections={setPlanSections} setSubTabLabel={setSubTabLabel} />;
+        case 'project-bmc':
+          return <ProjectBmcRouteWrapper setActiveTab={setActiveTab} />;
+        case 'project-brand':
+          return <ProjectBrandRouteWrapper setActiveTab={setActiveTab} handleBrandDraftChange={handleBrandDraftChange} />;
+        case 'problem-deep-dive-route':
+          return <ProblemDeepDiveRouteWrapper setActiveTab={setActiveTab} />;
+        case 'company-deep-dive-route':
+          return <CompanyDeepDiveRouteWrapper setActiveTab={setActiveTab} />;
+        case 'results-family':
+          return <FamilyResultView onBackToEdit={() => setActiveTab('new-plan-family')} onNavigateTab={setActiveTab} />;
+        case 'results-pro':
+          return <ProResultView onBackToEdit={() => setActiveTab('new-plan-pro')} onNavigateTab={setActiveTab} />;
+        case 'results-mit24':
+          return <MIT24ResultView onBackToEdit={() => setActiveTab('new-plan-mit24')} onNavigateTab={setActiveTab} />;
+        case 'results-bmc':
+          return <BMCResultView onBackToEdit={() => setActiveTab('new-plan-bmc')} onNavigateTab={setActiveTab} />;
+        case 'results-lean':
+          return <LeanResultView onBackToEdit={() => setActiveTab('new-plan-lean')} onNavigateTab={setActiveTab} />;
         case 'new-plan-mit24':
           return (
             <NewPlan
@@ -961,3 +1004,187 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
     </div>
   );
 };
+
+function ProjectResultsRouteWrapper({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
+  const { workspace, activeProjectId, loadProject } = useProjectWorkspace();
+  const routeProjectId = getProjectIdFromResultsPath(typeof window !== 'undefined' ? window.location.pathname : '');
+  const targetId = routeProjectId || activeProjectId;
+
+  const [isLoading, setIsLoading] = React.useState(Boolean(routeProjectId));
+
+  React.useEffect(() => {
+    if (!routeProjectId) return;
+
+    void loadProject(routeProjectId).finally(() => setIsLoading(false));
+  }, [routeProjectId, loadProject]);
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px] text-muted-foreground text-sm font-bold gap-2" dir="rtl">
+        <div className="animate-spin size-5 border-2 border-primary border-t-transparent rounded-full" />
+        <span>جاري تحميل نتائج دراسة الجدوى للمشروع...</span>
+      </div>
+    );
+  }
+
+  const modelType =
+    workspace.feasibilityModelType ||
+    (Object.keys(workspace.feasibilityModels || {})[0] as string | undefined) ||
+    'family';
+
+  const handleBackToEdit = () => {
+    if (targetId) {
+      window.location.assign(getProjectEditPath(targetId));
+    } else {
+      setActiveTab('my-plans');
+    }
+  };
+
+  switch (modelType) {
+    case 'easy':
+    case 'pro':
+    case 'professional':
+      return <ProResultView onBackToEdit={handleBackToEdit} onNavigateTab={setActiveTab} />;
+    case 'mit24':
+    case 'mit':
+      return <MIT24ResultView onBackToEdit={handleBackToEdit} onNavigateTab={setActiveTab} />;
+    case 'bmc':
+      return <BMCResultView onBackToEdit={handleBackToEdit} onNavigateTab={setActiveTab} />;
+    case 'lean':
+    case 'lean_startup':
+      return <LeanResultView onBackToEdit={handleBackToEdit} onNavigateTab={setActiveTab} />;
+    case 'family':
+    default:
+      return <FamilyResultView onBackToEdit={handleBackToEdit} onNavigateTab={setActiveTab} />;
+  }
+}
+
+interface ProjectWorkspaceRouteWrapperProps {
+  setActiveTab: (tab: string) => void;
+  sections: PlanSection[];
+  handleSectionUpdate: (id: string, updates: Partial<PlanSection>) => void;
+  expandedSectionId: string | null;
+  onSectionExpand: (id: string | null) => void;
+  setPlanSections: (sections: PlanSection[]) => void;
+  setSubTabLabel: (label: string | null) => void;
+}
+
+interface BrandDraft {
+  prompt: string;
+  personality: string;
+  palette: string;
+}
+
+function ProjectWorkspaceRouteWrapper({
+  setActiveTab,
+  sections,
+  handleSectionUpdate,
+  expandedSectionId,
+  onSectionExpand,
+  setPlanSections,
+  setSubTabLabel,
+}: ProjectWorkspaceRouteWrapperProps) {
+  const { activeProjectId, loadProject } = useProjectWorkspace();
+  const routeProjectId = getProjectIdFromWorkspacePath(typeof window !== 'undefined' ? window.location.pathname : '');
+  const projectId = routeProjectId || activeProjectId;
+
+  const [isLoading, setIsLoading] = React.useState(Boolean(routeProjectId));
+
+  React.useEffect(() => {
+    if (!routeProjectId) return;
+
+    void loadProject(routeProjectId).finally(() => setIsLoading(false));
+  }, [routeProjectId, loadProject]);
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px] text-muted-foreground text-sm font-bold gap-2" dir="rtl">
+        <div className="animate-spin size-5 border-2 border-primary border-t-transparent rounded-full" />
+        <span>جاري تحميل مساحة العمل ومحرر الخطة...</span>
+      </div>
+    );
+  }
+
+  return (
+    <NewPlan
+      key={`project-workspace-${projectId || 'missing'}`}
+      editProjectId={projectId || undefined}
+      onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')}
+      onBuildPlan={() => setActiveTab('workspace')}
+      setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
+      fallbackEditor={(
+        <BusinessPlanEditor
+          sections={sections}
+          onSectionUpdate={handleSectionUpdate}
+          expandedSectionId={expandedSectionId}
+          onSectionExpand={onSectionExpand}
+          setActiveTab={setActiveTab}
+          onWorkspaceSync={setPlanSections}
+        />
+      )}
+    />
+  );
+}
+
+function ProjectBmcRouteWrapper({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
+  const { loadProject } = useProjectWorkspace();
+  const routeProjectId = getProjectIdFromBmcPath(typeof window !== 'undefined' ? window.location.pathname : '');
+
+  const [isLoading, setIsLoading] = React.useState(Boolean(routeProjectId));
+
+  React.useEffect(() => {
+    if (!routeProjectId) return;
+
+    void loadProject(routeProjectId).finally(() => setIsLoading(false));
+  }, [routeProjectId, loadProject]);
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px] text-muted-foreground text-sm font-bold gap-2" dir="rtl">
+        <div className="animate-spin size-5 border-2 border-primary border-t-transparent rounded-full" />
+        <span>جاري تحميل مخطط نموذج العمل BMC...</span>
+      </div>
+    );
+  }
+
+  return <BusinessModelCanvas onComplete={() => setActiveTab('workspace')} />;
+}
+
+function ProjectBrandRouteWrapper({
+  setActiveTab,
+  handleBrandDraftChange,
+}: {
+  setActiveTab: (tab: string) => void;
+  handleBrandDraftChange?: (draft: BrandDraft) => void;
+}) {
+  const { loadProject } = useProjectWorkspace();
+  const routeProjectId = getProjectIdFromBrandPath(typeof window !== 'undefined' ? window.location.pathname : '');
+
+  const [isLoading, setIsLoading] = React.useState(Boolean(routeProjectId));
+
+  React.useEffect(() => {
+    if (!routeProjectId) return;
+
+    void loadProject(routeProjectId).finally(() => setIsLoading(false));
+  }, [routeProjectId, loadProject]);
+
+  if (isLoading) {
+    return (
+      <div className="flex items-center justify-center min-h-[400px] text-muted-foreground text-sm font-bold gap-2" dir="rtl">
+        <div className="animate-spin size-5 border-2 border-primary border-t-transparent rounded-full" />
+        <span>جاري تحميل استوديو الهوية البصرية للمشروع...</span>
+      </div>
+    );
+  }
+
+  return <BrandIdentityStudio setActiveTab={setActiveTab} onBrandDraftChange={handleBrandDraftChange} />;
+}
+
+function ProblemDeepDiveRouteWrapper({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
+  return <ProblemDeepDive onBack={() => setActiveTab('problem-engine')} />;
+}
+
+function CompanyDeepDiveRouteWrapper({ setActiveTab }: { setActiveTab: (tab: string) => void }) {
+  const companyId = getCompanyIdFromPath(typeof window !== 'undefined' ? window.location.pathname : '');
+  return <CompanyDeepDive companyId={companyId || undefined} onBack={() => setActiveTab('home')} />;
+}

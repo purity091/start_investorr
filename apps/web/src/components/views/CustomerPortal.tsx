@@ -109,9 +109,7 @@ const ACTIVITY_FEED = [
 ];
 
 const INVOICES = [
-  { id: 'INV-2026-071', date: '21 يوليو 2026', amount: '149 ر.س', status: 'مدفوعة' },
-  { id: 'INV-2026-061', date: '21 يونيو 2026', amount: '149 ر.س', status: 'مدفوعة' },
-  { id: 'INV-2026-051', date: '21 مايو 2026', amount: '149 ر.س', status: 'مدفوعة' },
+  { id: 'INV-2026-071', date: '21 يوليو 2026', amount: '$99', status: 'مدفوعة' },
 ];
 
 const STATE_OPTIONS: Array<{ id: PortalState; label: string }> = [
@@ -226,7 +224,7 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({ user, setActiveT
         <Metric
           label="المشاريع"
           value={subscriptionPlan.projectLimit ? `${activeProjectsCount}/${subscriptionPlan.projectLimit}` : `${activeProjectsCount}`}
-          hint={subscriptionPlan.projectLimit ? 'ضمن حد الباقة' : 'غير محدود'}
+          hint={subscriptionPlan.projectLimit ? 'ضمن الحد' : 'غير محدود'}
         />
         <Metric label="جاهزية المشروع" value={`${readinessScore}%`} hint="مرتبطة بالمساحة الحالية" />
         <Metric label="أقسام الخطة" value={`${completedSections}/${totalSections}`} hint="مكتملة حتى الآن" />
@@ -296,7 +294,7 @@ function SectionContent({
           <div className="grid gap-3 sm:grid-cols-2">
             <ActionTile title="إدارة المشاريع" desc="مراجعة المشاريع والعودة إلى آخر نقطة عمل." cta="فتح المشاريع" onClick={() => setActiveTab('customer-projects')} />
             <ActionTile title="الفوترة والاشتراك" desc="الخطة الحالية، التجديد القادم، والفواتير." cta="الفوترة" onClick={() => setActiveTab('customer-subscription')} />
-            <ActionTile title="الاستخدام والصلاحيات" desc="رصيد الأدوات وحدود الباقة." cta="الاستخدام" onClick={() => setActiveTab('customer-usage')} />
+            <ActionTile title="الاستخدام والصلاحيات" desc="رصيد الأدوات وحدود الوصول." cta="الاستخدام" onClick={() => setActiveTab('customer-usage')} />
             <ActionTile title="الدعم والطلبات" desc="طلب مساعدة أو الانتقال إلى صفحة التواصل." cta="الدعم" onClick={() => setActiveTab('customer-support')} />
           </div>
         </Panel>
@@ -353,7 +351,7 @@ function SectionContent({
               التجديد القادم في 21 أغسطس 2026، ووسيلة الدفع الأساسية تنتهي بـ 4242.
             </p>
             <div className="flex flex-wrap gap-2">
-              <Button onClick={() => setActiveTab('pricing')} size="sm">مقارنة الخطط</Button>
+          <Button onClick={() => setActiveTab('pricing')} size="sm">عرض السعر والمزايا</Button>
               <Button onClick={() => setActiveTab('settings')} variant="outline" size="sm">إعدادات الدفع</Button>
             </div>
           </div>
@@ -431,7 +429,7 @@ function SectionContent({
           <ActionTile title="التواصل مع مستشار" desc="للاستفسار عن الترقية أو استخدام المنصة." cta="تواصل" onClick={() => setActiveTab('contact-us')} />
           <ActionTile title="الأسئلة المتكررة" desc="إجابات عامة حول الحساب والاشتراك." cta="فتح" onClick={() => setActiveTab('site-map')} />
           <ActionTile title="إعدادات الحساب" desc="تعديل بيانات الوصول والتفضيلات." cta="الإعدادات" onClick={() => setActiveTab('settings')} />
-          <ActionTile title="التسعير والترقية" desc="معرفة الفروقات بين الباقات." cta="الخطط" onClick={() => setActiveTab('pricing')} />
+            <ActionTile title="السعر والمزايا" desc="عرض الدفعة الموحدة والمزايا المشمولة." cta="عرض التفاصيل" onClick={() => setActiveTab('pricing')} />
         </div>
       </Panel>
       <Panel title="حالة الدعم" subtitle="ملخص تشغيلي للحساب">

@@ -8,6 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Input } from '@/components/ui/Input';
 import { createClient } from '@/utils/supabase/client';
 import { useAuthModal } from '@/features/auth/AuthModalContext';
+import { getFriendlyAuthError } from '@/features/auth/authErrorMessages';
 
 export default function ResetPasswordPage() {
   const { openAuthModal } = useAuthModal();
@@ -143,7 +144,7 @@ export default function ResetPasswordPage() {
         setError('انتهت صلاحية جلسة التغيير أو أن الرابط قديم. أعد طلب رابط جديد لاستعادة كلمة المرور.');
         setHasSession(false);
       } else {
-        setError(msg || 'تعذر تحديث كلمة المرور. قد تكون انتهت صلاحية الرابط، اطلب رابطاً جديداً.');
+        setError(getFriendlyAuthError(err));
       }
     } finally {
       setIsLoading(false);

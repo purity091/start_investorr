@@ -9,7 +9,8 @@ import {
   Layers, 
   Target, 
   Users, 
-  Lightbulb
+  Lightbulb,
+  Sparkles
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/Badge';
@@ -18,6 +19,7 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/com
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
+import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 
 interface FamilyFriendsData {
@@ -219,6 +221,15 @@ export const FamilyFriendsMode: React.FC<{
                   placeholder={current.placeholder}
                   className="min-h-[180px] resize-y bg-background text-right leading-relaxed text-sm text-foreground border-input rounded-lg p-4 font-medium"
                 />
+                {hasValue && (
+                  <div className="mt-2.5 rounded-xl border-0 bg-muted/30 p-3">
+                    <div className="text-[11px] font-bold text-muted-foreground mb-1.5 flex items-center gap-1">
+                      <Sparkles className="size-3 text-primary" />
+                      <span>المعاينة المنسقة في ملخص التقرير النهائي:</span>
+                    </div>
+                    <FormattedStudyContent content={currentValue} compact showControls />
+                  </div>
+                )}
                 
                 <div className="flex items-center justify-between text-xs text-muted-foreground px-1">
                   <span>عدد الأحرف: <strong className="font-mono text-foreground">{currentValue.length}</strong></span>

@@ -154,7 +154,7 @@ export const OpportunityDetail: React.FC<OpportunityDetailProps> = ({
             <div className="lg:col-span-8 space-y-8">
               <div>
                 {/* Breadcrumbs Trail */}
-                <div className="flex items-center gap-2 text-[10px] font-black text-slate-400 mb-6 overflow-x-auto no-scrollbar whitespace-nowrap">
+                <nav aria-label="breadcrumb" dir="rtl" className="flex items-center gap-2 text-[10px] font-black text-slate-400 mb-6 overflow-x-auto no-scrollbar whitespace-nowrap">
                   {lastView === 'sectors' || lastView === 'problems' || lastView === 'subs' ? (
                     <>
                       <button onClick={() => setView('sectors')} className="hover:text-indigo-600 transition-colors uppercase">بوابة القطاعات</button>
@@ -188,7 +188,7 @@ export const OpportunityDetail: React.FC<OpportunityDetailProps> = ({
                   ) : null}
                   <ArrowLeft size={10} className="shrink-0 rotate-180" />
                   <span className="text-indigo-600 uppercase">تحليل الثغرة</span>
-                </div>
+                </nav>
 
                 <div className="flex flex-wrap items-center gap-3 mb-6">
                   <div className="flex items-center gap-2 px-3 py-1.5 bg-slate-100 text-slate-600 rounded-lg text-[10px] font-black border border-slate-200">

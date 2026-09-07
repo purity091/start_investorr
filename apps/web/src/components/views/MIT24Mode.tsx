@@ -24,6 +24,7 @@ import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContex
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
+import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
 
 type Step = {
   id: number;
@@ -542,6 +543,15 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
                         rows={3}
                         className="min-h-24 w-full resize-y rounded-xl border-0 bg-muted/30 focus:bg-background p-3.5 text-xs sm:text-sm font-medium leading-relaxed text-foreground transition-all shadow-2xs focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60"
                       />
+                      {isFilled && (
+                        <div className="mt-2.5 rounded-xl border-0 bg-muted/30 p-3">
+                          <div className="text-[11px] font-bold text-muted-foreground mb-1.5 flex items-center gap-1">
+                            <Sparkles className="size-3 text-primary" />
+                            <span>المعاينة المنسقة في التقرير:</span>
+                          </div>
+                          <FormattedStudyContent content={value} compact showControls />
+                        </div>
+                      )}
                       <div className="flex items-center justify-end text-[11px] text-muted-foreground px-1 font-mono">
                         <span>عدد الأحرف: {value.length}</span>
                       </div>

@@ -138,7 +138,7 @@ export const Profile: React.FC<ProfileProps> = ({ user, setActiveTab }) => {
 
   const accountFacts = [
     { label: 'اسم الحساب', value: displayName },
-    { label: 'الباقة الحالية', value: subscriptionPlan.name },
+    { label: 'الوصول الحالي', value: subscriptionPlan.name },
     { label: 'الدور في المنصة', value: userRole === 'admin' ? 'مدير النظام (Admin)' : 'مستخدم (User)' },
     { label: 'حد المشاريع', value: subscriptionPlan.projectLimit ? `${projectCount} من ${subscriptionPlan.projectLimit}` : `${projectCount} / مفتوح` },
     { label: 'أولوية الدعم', value: 'قياسي' },

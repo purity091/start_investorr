@@ -6,6 +6,8 @@ import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
+import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
+import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
 
 export const SECTION_CONFIG: Record<string, { icon: React.ElementType; label: string }> = {
   الملخص: { icon: FileText, label: 'الملخص التنفيذي' },
@@ -184,13 +186,28 @@ export const BusinessPlanEditor: React.FC<BusinessPlanEditorProps> = ({
           <CardContent className="p-4 sm:p-6 pt-0 sm:pt-0">
             {editingId === activeSection.id ? (
               <div className="space-y-4">
+                <div className="flex items-center justify-between gap-2 border-b border-border/40 pb-2">
+                  <span className="text-xs font-bold text-muted-foreground">توليد أو تحسين القسم بالذكاء الاصطناعي:</span>
+                  <AIPromptHelper
+                    sectionTitle={activeSection.title}
+                    questionText={`كتابة قسم ${activeSection.title} بخطة العمل`}
+                    onApplyAnswer={(ans) => setDraft(ans)}
+                    compact
+                  />
+                </div>
                 <Textarea
                   value={draft}
                   onChange={(event) => setDraft(event.target.value)}
                   rows={14}
-                  className="min-h-[360px] resize-y leading-7"
+                  className="min-h-[360px] resize-y leading-7 font-medium text-sm"
                   placeholder="اكتب محتوى هذا القسم بطريقة واضحة وقابلة للتسليم..."
                 />
+                {draft.trim().length > 0 && (
+                  <div className="rounded-xl border-0 bg-muted/30 p-3">
+                    <p className="text-xs font-bold text-muted-foreground mb-2">معاينة التنسيق قبل الحفظ:</p>
+                    <FormattedStudyContent content={draft} compact />
+                  </div>
+                )}
                 <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
                   <Button variant="outline" onClick={() => setEditingId(null)}>إلغاء</Button>
                   <Button onClick={saveDraft}>
@@ -202,18 +219,18 @@ export const BusinessPlanEditor: React.FC<BusinessPlanEditorProps> = ({
             ) : (
               <div
                 className={cn(
-                  'min-h-[360px] rounded-lg bg-muted/35 p-4 sm:p-5 text-sm leading-8 text-muted-foreground',
-                  activeSection.content && 'bg-transparent text-foreground ring-1 ring-border/60',
+                  'min-h-[360px] rounded-lg p-4 sm:p-5 text-sm leading-8',
+                  activeSection.content ? 'bg-transparent text-foreground' : 'bg-muted/35 text-muted-foreground',
                 )}
               >
                 {activeSection.content ? (
-                  <p className="whitespace-pre-wrap">{activeSection.content}</p>
+                  <FormattedStudyContent content={activeSection.content} showControls />
                 ) : (
                   <div className="flex h-full min-h-[300px] flex-col items-center justify-center text-center">
                     <FileText className="mb-3 size-10 text-muted-foreground" />
                     <h3 className="text-base font-semibold text-foreground">القسم فارغ حالياً</h3>
                     <p className="mt-2 max-w-md text-sm leading-6 text-muted-foreground">
-                      ابدأ بكتابة مسودة أولى. الواجهة هنا مخصصة للتصميم وتجهيز تجربة المستخدم، ويمكن ربطها بالمنطق لاحقاً.
+                      ابدأ بكتابة مسودة أولى أو استخدم المساعد الذكي لتوليد المحتوى مباشرة.
                     </p>
                     <Button className="mt-5" onClick={startEditing}>بدء الكتابة</Button>
                   </div>

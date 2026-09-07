@@ -112,8 +112,8 @@ export function Section04Strategy({ selectedCompany, viewTier, setViewTier }: Pr
       <CardContent className="p-4 sm:p-7 relative min-h-[220px]">
         {viewTier === "public" && (
           <ProLockOverlay
-            title="قسم التحليل الاستراتيجي وهيكلية النمو حصري لباقة مؤسس وقائد"
-            subtitle="ترقية حسابك إلى باقة مؤسس أو قائد للوصول إلى تحليل SWOT، نموذج العمل والحل، استراتيجيات التوسع والدروس الاعتمادية."
+            title="قسم التحليل الاستراتيجي وهيكلية النمو متاح ضمن الوصول الكامل"
+            subtitle="فعّل الوصول الكامل مقابل $99 دفعة واحدة للوصول إلى تحليل SWOT، نموذج العمل والحل، استراتيجيات التوسع والدروس الاعتمادية."
             onUnlock={() => setViewTier("pro")}
           />
         )}

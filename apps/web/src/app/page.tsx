@@ -186,7 +186,7 @@ export default function LandingPage() {
 
             <div className="mt-8 flex flex-col sm:flex-row items-center justify-center gap-3">
               <Button onClick={() => handleCtaClick('register')} size="lg" className="w-full sm:w-auto text-sm font-bold px-8 h-12 gap-2 shadow-2xs cursor-pointer">
-                {user ? 'الذهاب لصفحة البناء' : 'ابدأ بناء مشروعك بـ 99 ر.س'}
+                {user ? 'الذهاب لصفحة البناء' : 'ابدأ بناء مشروعك بـ $99'}
                 <Rocket className="size-4" />
               </Button>
               <a href="#table-preview">
@@ -676,12 +676,12 @@ export default function LandingPage() {
                     هناك أكثر من +500 شركة وفكرة مشروع SaaS مكتملة البيانات في الجدول!
                   </h3>
                   <p className="text-xs sm:text-sm text-muted-foreground font-medium leading-relaxed">
-                    ابدأ بالباقة الأولى مقابل 99 ر.س شهرياً (ما يعادل 26.40 دولاراً) للوصول الكامل لكافة الصفوف والبيانات المالية وتحليلات المنافسين.
+                    ابدأ بالوصول الكامل مقابل 99 دولاراً دفعة واحدة للوصول إلى كافة الأدوات والبيانات المالية وتحليلات المنافسين.
                   </p>
                 </div>
                 <div className="pt-2">
                   <Button onClick={() => handleCtaClick('register')} size="lg" className="w-full sm:w-auto font-bold text-xs sm:text-sm h-11 px-8 gap-2 shadow-2xs bg-primary hover:bg-primary/90 cursor-pointer">
-                    {user ? 'الانتقال لقواعد بيانات المشاريع' : 'إنشاء حساب بـ 99 ر.س لفتح كافة الصفوف'}
+                    {user ? 'الانتقال لقواعد بيانات المشاريع' : 'إنشاء حساب بـ $99 لفتح كامل المزايا'}
                     <ArrowLeft className="size-4" />
                   </Button>
                 </div>
@@ -991,7 +991,7 @@ export default function LandingPage() {
                 a: 'تمكنك الحاسبة التفاعلية من إدخال أعداد المشتركين المتوقعين، قيمة الاشتراك الشهري، ومعدل التسرب (Churn Rate) لحساب الإيرادات الشهرية والسنوية المتكررة تلقائياً، بالإضافة لحساب قيمة العميل مدى الحياة (LTV) وتوقع الفترة الزمنية لاسترداد التكاليف.'
               },
               {
-                q: 'هل يمكنني بناء دراسة نموذج العمل التجاري (BMC) وتصديرها؟',
+                q: 'هل يمكنني بناء دراسة نموذج العمل التجاري (BMC) ومشاركة رابطها؟',
                 a: 'نعم، يتيح لك استوديو نموذج العمل (BMC Studio) بناء العناصر التسعة لمشروعك (عرض القيمة، قنوات التوزيع، شرائح العملاء، مصادر الإيرادات...) بمساعدة محرك الذكاء الاصطناعي، ثم حفظ التقرير أو مشاركته مع فريقك والمستثمرين عبر رابط مشاركة آمن.'
               },
               {
@@ -999,8 +999,8 @@ export default function LandingPage() {
                 a: 'تُحفظ جميع مشاريعك ونماذج عملك سحابياً بتقنيات التشفير المتقدمة والحماية المشددة على مستوى الصفوف (Row Level Security - RLS). بياناتك خاصة 100% ولن يستطيع أي طرف ثالث الاطلاع عليها إلا إذا اخترت بنفسك إنشاء رابط مشاركة عمومي.'
               },
               {
-                q: 'كم تبلغ تكلفة الباقة الأولى وهل تتطلب وسيلة دفع؟',
-                a: 'تبلغ تكلفة الباقة الأولى 99 ر.س شهرياً، بما يعادل 26.40 دولاراً، ويتم تفعيل الحساب بعد إكمال خطوات الدفع وإرفاق بيانات العملية عند الحاجة.'
+                q: 'كم تبلغ تكلفة الوصول الكامل وهل تتطلب وسيلة دفع؟',
+                a: 'تبلغ تكلفة الوصول الكامل 99 دولاراً دفعة واحدة، ويتم تفعيل الحساب بعد إكمال خطوات الدفع وإرفاق بيانات العملية عند الحاجة.'
               }
             ].map((faq, idx) => {
               const isOpen = openFaq === idx;
@@ -1047,7 +1047,7 @@ export default function LandingPage() {
             </p>
             <div className="pt-2">
               <Button onClick={() => handleCtaClick('register')} size="lg" variant="secondary" className="font-extrabold text-sm px-8 h-12 gap-2 shadow-sm cursor-pointer">
-                {user ? 'الذهاب لصفحة البناء في لوحة التحكم' : 'أنشئ حسابك بـ 99 ر.س الآن'}
+                {user ? 'الذهاب لصفحة البناء في لوحة التحكم' : 'أنشئ حسابك بـ $99 الآن'}
                 <ArrowLeft className="size-4" />
               </Button>
             </div>

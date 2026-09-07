@@ -1,5 +1,5 @@
 import React from 'react';
-import { Download, Eye, FileText, Lock, Printer, Scale, Shield, UserCheck } from 'lucide-react';
+import { Eye, FileText, Lock, Share2, Scale, Shield, UserCheck } from 'lucide-react';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Separator } from '@/components/ui/separator';
@@ -44,6 +44,15 @@ const sections = [
 ];
 
 export const PrivacyTerms: React.FC = () => {
+  const sharePage = async () => {
+    const url = window.location.href;
+    if (navigator.share) {
+      await navigator.share({ title: document.title, url });
+      return;
+    }
+    await navigator.clipboard?.writeText(url);
+  };
+
   return (
     <main className="app-page-shell-wide space-y-6 text-right" dir="rtl">
       <section className="rounded-xl bg-card p-5 shadow-sm ring-1 ring-border/60">
@@ -56,16 +65,10 @@ export const PrivacyTerms: React.FC = () => {
               </p>
             </div>
           </div>
-          <div className="flex flex-col gap-2 sm:flex-row">
-            <Button variant="outline" size="sm">
-              <Printer className="size-4" />
-              طباعة
-            </Button>
-            <Button size="sm">
-              <Download className="size-4" />
-              تنزيل نسخة
-            </Button>
-          </div>
+          <Button size="sm" onClick={() => void sharePage()}>
+            <Share2 className="size-4" />
+            مشاركة الصفحة
+          </Button>
         </div>
       </section>
 

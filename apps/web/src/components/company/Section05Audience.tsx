@@ -50,8 +50,8 @@ export function Section05Audience({ selectedCompany, viewTier, setViewTier }: Pr
       <CardContent className="p-3.5 sm:p-7 relative min-h-[220px]">
         {viewTier === "public" && (
           <ProLockOverlay
-            title="قسم مصفوفة العملاء والجمهور المستهدف حصري لباقة مؤسس وقائد"
-            subtitle="ترقية حسابك إلى باقة مؤسس أو قائد للوصول إلى مصفوفة 8-Layer ICP للعميل المثالي ومصفوفة التمركز التنافسي."
+            title="قسم مصفوفة العملاء والجمهور المستهدف متاح ضمن الوصول الكامل"
+            subtitle="فعّل الوصول الكامل مقابل $99 دفعة واحدة للوصول إلى مصفوفة 8-Layer ICP للعميل المثالي ومصفوفة التمركز التنافسي."
             onUnlock={() => setViewTier("pro")}
           />
         )}

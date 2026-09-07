@@ -39,7 +39,7 @@ export const B2XView: React.FC<B2XViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-2 text-xs font-bold text-slate-400 overflow-x-auto no-scrollbar py-2 mb-2">
+      <nav aria-label="breadcrumb" dir="rtl" className="flex items-center gap-2 text-xs font-bold text-slate-400 overflow-x-auto no-scrollbar py-2 mb-2">
           <button onClick={() => { setView('b2x_gateway'); setSelectedB2X(null); }} className={`hover:text-indigo-600 transition-colors shrink-0 ${view === 'b2x_gateway' ? 'text-indigo-600' : ''}`}>نماذج الأعمال الاستراتيجية</button>
           {view === 'b2x_problems' && activeModel && (
              <>
@@ -47,7 +47,7 @@ export const B2XView: React.FC<B2XViewProps> = ({
                 <span className="text-indigo-600 shrink-0">{activeModel.title}</span>
              </>
           )}
-      </div>
+      </nav>
 
       <motion.div 
         key={view}

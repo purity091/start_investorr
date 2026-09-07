@@ -53,7 +53,7 @@ export const MarketsView: React.FC<MarketsViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-2 text-xs font-bold text-slate-400 overflow-x-auto no-scrollbar py-2 mb-2">
+      <nav aria-label="breadcrumb" dir="rtl" className="flex items-center gap-2 text-xs font-bold text-slate-400 overflow-x-auto no-scrollbar py-2 mb-2">
           <button onClick={() => { setView('continents_gateway'); setSelectedMarket(''); }} className={`hover:text-indigo-600 transition-colors shrink-0 ${view === 'continents_gateway' ? 'text-indigo-600' : ''}`}>استخبارات الأسواق</button>
           
           {view === 'market_problems' && continent && (
@@ -68,7 +68,7 @@ export const MarketsView: React.FC<MarketsViewProps> = ({
                 <span className="text-indigo-600 shrink-0">{country.name}</span>
              </>
           )}
-      </div>
+      </nav>
 
       <motion.div 
         key={view}

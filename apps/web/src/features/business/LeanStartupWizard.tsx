@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Star, Target, Zap, Beaker, PieChart, ArrowRightCircle, Lightbulb, Users, Workflow, LayoutGrid, Clock, Rocket } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Star, Target, Zap, Beaker, PieChart, ArrowRightCircle, Lightbulb, Users, Workflow, LayoutGrid, Clock, Rocket, Sparkles } from 'lucide-react';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -8,6 +8,8 @@ import { Badge } from '@/components/ui/Badge';
 import { Textarea } from '@/components/ui/textarea';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
+import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
+import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
 
 const Label = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <label className={`text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 ${className}`}>
@@ -185,16 +187,61 @@ export default function LeanStartupWizard() {
                   <Input placeholder="مثال: مناديب" value={idea.name} onChange={(e) => setIdea({ ...idea, name: e.target.value })} />
                 </div>
                 <div className="space-y-2">
-                  <Label>صف المشروع في سطر واحد</Label>
+                  <div className="flex items-center justify-between gap-2 flex-wrap border-b border-border/40 pb-1">
+                    <Label>صف المشروع في سطر واحد</Label>
+                    <AIPromptHelper
+                      sectionTitle="فكرة المشروع"
+                      questionText="وصف مختصر ومشرّف للمشروع"
+                      projectName={idea.name || 'مشروع جديد'}
+                      formData={{ idea }}
+                      onApplyAnswer={(ans) => setIdea((prev) => ({ ...prev, pitch: ans }))}
+                      compact
+                    />
+                  </div>
                   <Textarea placeholder="مثال: منصة تربط المطاعم بمندوبي التوصيل المستقلين." value={idea.pitch} onChange={(e) => setIdea({ ...idea, pitch: e.target.value })} />
+                  {idea.pitch.trim().length > 0 && (
+                    <div className="mt-2 rounded-lg bg-muted/30 p-2.5">
+                      <FormattedStudyContent content={idea.pitch} compact />
+                    </div>
+                  )}
                 </div>
                 <div className="space-y-2">
-                  <Label>ما المشكلة التي يحلها؟</Label>
+                  <div className="flex items-center justify-between gap-2 flex-wrap border-b border-border/40 pb-1">
+                    <Label>ما المشكلة التي يحلها؟</Label>
+                    <AIPromptHelper
+                      sectionTitle="مشكلة المشروع"
+                      questionText="وصف المشكلة الرئيسية للعملاء"
+                      projectName={idea.name || 'مشروع جديد'}
+                      formData={{ idea }}
+                      onApplyAnswer={(ans) => setIdea((prev) => ({ ...prev, problem: ans }))}
+                      compact
+                    />
+                  </div>
                   <Textarea placeholder="مثال: أصحاب المطاعم يقضون ساعات في البحث عن مناديب وقت الذروة." value={idea.problem} onChange={(e) => setIdea({ ...idea, problem: e.target.value })} />
+                  {idea.problem.trim().length > 0 && (
+                    <div className="mt-2 rounded-lg bg-muted/30 p-2.5">
+                      <FormattedStudyContent content={idea.problem} compact />
+                    </div>
+                  )}
                 </div>
                 <div className="space-y-2">
-                  <Label>ما الحل المقترح؟</Label>
+                  <div className="flex items-center justify-between gap-2 flex-wrap border-b border-border/40 pb-1">
+                    <Label>ما الحل المقترح؟</Label>
+                    <AIPromptHelper
+                      sectionTitle="حل المشروع"
+                      questionText="صياغة الحل والتجربة المقترحة"
+                      projectName={idea.name || 'مشروع جديد'}
+                      formData={{ idea }}
+                      onApplyAnswer={(ans) => setIdea((prev) => ({ ...prev, solution: ans }))}
+                      compact
+                    />
+                  </div>
                   <Textarea placeholder="مثال: تطبيق يرسل طلب توصيل لأقرب 10 مناديب فوراً." value={idea.solution} onChange={(e) => setIdea({ ...idea, solution: e.target.value })} />
+                  {idea.solution.trim().length > 0 && (
+                    <div className="mt-2 rounded-lg bg-muted/30 p-2.5">
+                      <FormattedStudyContent content={idea.solution} compact />
+                    </div>
+                  )}
                 </div>
               </CardContent>
             </Card>
@@ -528,7 +575,11 @@ export default function LeanStartupWizard() {
                           نسبة التحقق: {h.analysis?.successRate}%
                         </Badge>
                         <p className="font-semibold text-foreground text-sm mt-2">{h.text}</p>
-                        <p className="text-sm text-muted-foreground leading-6">{h.analysis?.explanation}</p>
+                        {h.analysis?.explanation && (
+                          <div className="mt-2">
+                            <FormattedStudyContent content={h.analysis.explanation} compact />
+                          </div>
+                        )}
                       </div>
                       <div className="shrink-0 text-center space-y-2">
                         <div className={`text-4xl font-black ${isSuccess ? 'text-emerald-600' : isFail ? 'text-red-600' : 'text-amber-600'}`}>

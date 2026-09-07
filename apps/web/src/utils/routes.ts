@@ -88,9 +88,16 @@ const STATIC_TABS = new Set([
   'arab-maps',
   'startup-financing',
   'financial-calculator',
+  'financial-calculator',
   'first-90-days',
   'new-plan-lean',
   'project-ideas',
+  'project-results',
+  'project-workspace',
+  'project-bmc',
+  'project-brand',
+  'problem-deep-dive-route',
+  'company-deep-dive-route',
 ]);
 
 const hasTabShape = (segment: string) =>
@@ -99,7 +106,9 @@ const hasTabShape = (segment: string) =>
   segment.startsWith('admin-');
 
 export const isKnownTabPath = (pathname: string) => {
-  if (getProjectIdFromEditPath(pathname)) return true;
+  if (getProjectIdFromAnyPath(pathname)) return true;
+  if (getProblemIdFromPath(pathname)) return true;
+  if (getCompanyIdFromPath(pathname)) return true;
   if (getFirst90DaysProjectId(pathname)) return true;
 
   const segments = getSegments(pathname);
@@ -124,6 +133,65 @@ export const getProjectIdFromEditPath = (pathname: string) => {
   return segments[1] || null;
 };
 
+export const getProjectIdFromResultsPath = (pathname: string) => {
+  const segments = getSegments(pathname);
+  if (segments.length < 3 || segments[0] !== 'projects') {
+    return null;
+  }
+  if (segments[2] === 'results' || segments[2] === 'view') {
+    return segments[1] || null;
+  }
+
+  return null;
+};
+
+export const getProjectIdFromWorkspacePath = (pathname: string) => {
+  const segments = getSegments(pathname);
+  if (segments.length >= 3 && segments[0] === 'projects' && segments[2] === 'workspace') {
+    return segments[1] || null;
+  }
+  return null;
+};
+
+export const getProjectIdFromBmcPath = (pathname: string) => {
+  const segments = getSegments(pathname);
+  if (segments.length >= 3 && segments[0] === 'projects' && segments[2] === 'bmc') {
+    return segments[1] || null;
+  }
+  return null;
+};
+
+export const getProjectIdFromBrandPath = (pathname: string) => {
+  const segments = getSegments(pathname);
+  if (segments.length >= 3 && segments[0] === 'projects' && segments[2] === 'brand') {
+    return segments[1] || null;
+  }
+  return null;
+};
+
+export const getProblemIdFromPath = (pathname: string) => {
+  const segments = getSegments(pathname);
+  if (segments.length >= 2 && segments[0] === 'problems') {
+    return segments[1] || null;
+  }
+  return null;
+};
+
+export const getCompanyIdFromPath = (pathname: string) => {
+  const segments = getSegments(pathname);
+  if (segments.length >= 2 && segments[0] === 'companies') {
+    return segments[1] || null;
+  }
+  return null;
+};
+
+export const getProjectIdFromAnyPath = (pathname: string) =>
+  getProjectIdFromEditPath(pathname) ||
+  getProjectIdFromResultsPath(pathname) ||
+  getProjectIdFromWorkspacePath(pathname) ||
+  getProjectIdFromBmcPath(pathname) ||
+  getProjectIdFromBrandPath(pathname);
+
 export const getFirst90DaysProjectId = (pathname: string) => {
   const segments = getSegments(pathname);
   if (segments.length !== 2 || segments[0] !== 'first-90-days') return null;
@@ -136,6 +204,12 @@ export const getFirst90DaysProjectPath = (projectId: string) =>
 
 export const getTabFromPathname = (pathname: string) => {
   if (getProjectIdFromEditPath(pathname)) return 'project-edit';
+  if (getProjectIdFromResultsPath(pathname)) return 'project-results';
+  if (getProjectIdFromWorkspacePath(pathname)) return 'project-workspace';
+  if (getProjectIdFromBmcPath(pathname)) return 'project-bmc';
+  if (getProjectIdFromBrandPath(pathname)) return 'project-brand';
+  if (getProblemIdFromPath(pathname)) return 'problem-deep-dive-route';
+  if (getCompanyIdFromPath(pathname)) return 'company-deep-dive-route';
   if (getFirst90DaysProjectId(pathname)) return 'first-90-days';
 
   const segments = getSegments(pathname);
@@ -147,7 +221,7 @@ export const getTabFromPathname = (pathname: string) => {
 };
 
 const getBasePath = (pathname: string) => {
-  if (getProjectIdFromEditPath(pathname)) return '';
+  if (getProjectIdFromAnyPath(pathname) || getProblemIdFromPath(pathname) || getCompanyIdFromPath(pathname)) return '';
 
   const segments = getSegments(pathname);
   if (!segments.length) return '';
@@ -165,6 +239,30 @@ const getBasePath = (pathname: string) => {
 
 export const getTabPath = (tab: string, pathname = window.location.pathname) => {
   if (tab === 'project-edit' && getProjectIdFromEditPath(pathname)) {
+    return pathname;
+  }
+
+  if (tab === 'project-results' && getProjectIdFromResultsPath(pathname)) {
+    return pathname;
+  }
+
+  if (tab === 'project-workspace' && getProjectIdFromWorkspacePath(pathname)) {
+    return pathname;
+  }
+
+  if (tab === 'project-bmc' && getProjectIdFromBmcPath(pathname)) {
+    return pathname;
+  }
+
+  if (tab === 'project-brand' && getProjectIdFromBrandPath(pathname)) {
+    return pathname;
+  }
+
+  if (tab === 'problem-deep-dive-route' && getProblemIdFromPath(pathname)) {
+    return pathname;
+  }
+
+  if (tab === 'company-deep-dive-route' && getCompanyIdFromPath(pathname)) {
     return pathname;
   }
 

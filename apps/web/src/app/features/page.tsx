@@ -83,13 +83,13 @@ export default function FeaturesPage() {
           <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
             <Link href="/login">
               <Button size="lg" className="gap-2 shadow-md">
-                ابدأ تجربة المنصة بـ 99 ر.س
+                ابدأ الوصول الكامل بـ $99
                 <ArrowLeft className="size-4" />
               </Button>
             </Link>
             <Link href="/pricing">
               <Button size="lg" variant="outline">
-                عرض خطط الأسعار
+                عرض السعر والمزايا
               </Button>
             </Link>
           </div>
@@ -187,7 +187,7 @@ export default function FeaturesPage() {
           </p>
           <Link href="/login">
             <Button size="lg" className="gap-2 text-base px-8 mt-2">
-               ابدأ الآن بـ 99 ر.س
+                    ابدأ الآن بـ $99 دفعة واحدة
               <ArrowLeft className="size-5" />
             </Button>
           </Link>

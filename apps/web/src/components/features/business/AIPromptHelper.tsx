@@ -6,6 +6,7 @@ import { Badge } from '@/components/ui/Badge';
 import { cn } from '@/lib/utils';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { Sparkles, Copy, Check, ClipboardPaste, AlertCircle, Maximize2, Minimize2, X } from 'lucide-react';
+import { sanitizeLLMText } from '@/components/ui/FormattedStudyContent';
 
 export function ChatGPTLogo({ className = 'size-4' }: { className?: string }) {
   return (
@@ -186,34 +187,13 @@ ${serializedProjectContext}
       return;
     }
 
-    let cleaned = pastedText.trim();
-
-    if (cleaned.includes('```')) {
-      cleaned = cleaned.replace(/```json/gi, '').replace(/```/g, '').trim();
-    }
-
-    try {
-      const parsed = JSON.parse(cleaned);
-      if (parsed && typeof parsed === 'object') {
-        const resultText = parsed.answer || parsed.response || parsed.result || JSON.stringify(parsed, null, 2);
-        onApplyAnswer(resultText);
-        setModalOpen(false);
-        setPastedText('');
-        return;
-      }
-    } catch {
-      const answerMatch = cleaned.match(/"answer"\s*:\s*"([\s\S]*?)"\s*(?:,|\})/);
-      if (answerMatch && answerMatch[1]) {
-        const cleanAnswer = answerMatch[1].replace(/\\n/g, '\n').replace(/\\"/g, '"');
-        onApplyAnswer(cleanAnswer);
-        setModalOpen(false);
-        setPastedText('');
-        return;
-      }
-
-      onApplyAnswer(cleaned);
+    const sanitizedResult = sanitizeLLMText(pastedText);
+    if (sanitizedResult) {
+      onApplyAnswer(sanitizedResult);
       setModalOpen(false);
       setPastedText('');
+    } else {
+      setParseError('تعذر قراءة النص المنسوخ. يرجى التأكد من نسخ إجابة الذكاء الاصطناعي وإعادة المحاولة.');
     }
   };
 

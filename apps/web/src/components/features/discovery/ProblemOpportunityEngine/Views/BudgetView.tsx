@@ -39,7 +39,7 @@ export const BudgetView: React.FC<BudgetViewProps> = ({
   return (
     <div className="space-y-6">
       {/* Breadcrumbs */}
-      <div className="flex items-center gap-2 text-xs font-bold text-slate-400 overflow-x-auto no-scrollbar py-2 mb-2">
+      <nav aria-label="breadcrumb" dir="rtl" className="flex items-center gap-2 text-xs font-bold text-slate-400 overflow-x-auto no-scrollbar py-2 mb-2">
           <button onClick={() => { setView('budget_tiers'); setSelectedBudget(null); }} className={`hover:text-indigo-600 transition-colors shrink-0 ${view === 'budget_tiers' ? 'text-indigo-600' : ''}`}>ميزانيات الاستثمار</button>
           {view === 'budget_problems' && activeTier && (
              <>
@@ -47,7 +47,7 @@ export const BudgetView: React.FC<BudgetViewProps> = ({
                 <span className="text-indigo-600 shrink-0">{activeTier.title}</span>
              </>
           )}
-      </div>
+      </nav>
 
       <motion.div 
         key={view}
