@@ -53,7 +53,7 @@ const isPublicTab = (tab: string) =>
 const getCurrentPath = () => `${window.location.pathname}${window.location.search}`;
 const getLoginPath = (targetPath: string) => `/login?next=${encodeURIComponent(targetPath)}`;
 const shouldCollapseSidebar = (tab: string) =>
-  window.innerWidth < 1024 || tab === 'project-edit' || tab.startsWith('new-plan-');
+  window.innerWidth < 1024 || tab === 'project-edit' || tab.startsWith('new-plan-') || tab.startsWith('study-example-');
 
 const AppShell: React.FC = () => {
   const { session, user: authUser, profile, loading: authLoading } = useAuth();

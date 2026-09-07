@@ -308,7 +308,7 @@ export const IdeaCreation: React.FC<{
                 </Button>
                 <Button onClick={onBuildPlan}>
                   <Rocket className="size-4" />
-                  بناء خطة العمل
+                  الانتقال إلى مساحة العمل
                 </Button>
               </div>
             </div>
@@ -354,7 +354,7 @@ export const IdeaCreation: React.FC<{
           </Card>
 
           <Button variant="outline" onClick={onBuildPlan} className="w-full sm:w-fit">
-            استكمال داخل مساحة المشروع
+            استكمال الدراسة داخل مساحة العمل
             <ArrowUpRight className="size-4" />
           </Button>
         </>

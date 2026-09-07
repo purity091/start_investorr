@@ -8,6 +8,7 @@ import { SaaSIdeasGallery } from './SaaSIdeasGallery';
 import { MicroSaaSIdeasGallery } from './MicroSaaSIdeasGallery';
 import { ProjectIdeasHub } from './ProjectIdeasHub';
 import { NewPlan } from '../features/business/NewPlan';
+import { ExampleViewer } from '../features/business/ExampleViewer';
 import '../features/discovery/UnicornBenchmarking';
 import { BusinessPlanEditor } from '../features/business/BusinessPlanEditor';
 import { PricingPlans } from './PricingPlans';
@@ -29,6 +30,9 @@ import {
   getProjectIdFromBrandPath,
   getProblemIdFromPath,
   getCompanyIdFromPath,
+  getStudyExampleModeFromTab,
+  getStudyExampleParentTab,
+  getStudyExampleTab,
 } from '@/utils/routes';
 import {
   getProjectEditPath,
@@ -319,7 +323,7 @@ const RouteLoadingState: React.FC = () => (
 
 interface DashboardRouterProps {
   activeTab: string;
-  setActiveTab: (tab: string) => void;
+  setActiveTab: (tab: string, options?: { replace?: boolean; path?: string }) => void;
   user: User;
   sections: PlanSection[];
   handleSectionUpdate: (id: string, updates: Partial<PlanSection>) => void;
@@ -344,7 +348,7 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
   selectedCompanyId,
   setSelectedCompanyId
 }) => {
-  const { updateProfile, updateBrand, setPlanSections } = useProjectWorkspace();
+  const { updateProfile, updateBrand, setPlanSections, setStage } = useProjectWorkspace();
   const handleBrandDraftChange = React.useCallback((draft: { prompt: string; personality: string; palette: string }) => {
     updateBrand({
       prompt: draft.prompt,
@@ -352,6 +356,10 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
       palette: draft.palette,
     });
   }, [updateBrand]);
+
+  const handleViewExample = React.useCallback((mode: 'family' | 'easy' | 'mit24' | 'bmc' | 'lean') => {
+    setActiveTab(getStudyExampleTab(mode));
+  }, [setActiveTab]);
   
   React.useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'instant' });
@@ -361,7 +369,7 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
     }
   }, [activeTab]);
 
-  const containerClass = ['home', 'editor', 'strategic-dashboard', 'contact-us', 'market-discovery', 'problem-engine', 'problem-detail', 'saved-market-items', 'hackathon', 'workspace', 'first-90-days', 'platform-academy', 'financial-calculator', 'company-deep-dive', 'site-map', 'discovery-center', 'subscriber-hub', 'customer-dashboard', 'customer-projects', 'customer-subscription', 'customer-usage', 'customer-activity', 'customer-account', 'customer-support', 'proven-projects', 'failed-projects', 'saas-ideas', 'micro-saas-ideas', 'project-ideas', 'project-edit', 'arab-maps'].includes(activeTab) || activeTab.endsWith('-dashboard') || activeTab.startsWith('new-plan')
+  const containerClass = ['home', 'editor', 'strategic-dashboard', 'contact-us', 'market-discovery', 'problem-engine', 'problem-detail', 'saved-market-items', 'hackathon', 'workspace', 'first-90-days', 'platform-academy', 'financial-calculator', 'company-deep-dive', 'site-map', 'discovery-center', 'subscriber-hub', 'customer-dashboard', 'customer-projects', 'customer-subscription', 'customer-usage', 'customer-activity', 'customer-account', 'customer-support', 'proven-projects', 'failed-projects', 'saas-ideas', 'micro-saas-ideas', 'project-ideas', 'project-edit', 'arab-maps'].includes(activeTab) || activeTab.endsWith('-dashboard') || activeTab.startsWith('new-plan') || activeTab.startsWith('study-example-')
     ? 'w-full flex-1 flex flex-col' 
     : 'app-page-shell-wide flex-1 flex flex-col py-4 sm:py-6 pb-8';
 
@@ -369,6 +377,7 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
     if (projectName) {
       updateProfile({ name: projectName });
     }
+    setStage('execution');
     setActiveTab('workspace');
   };
 
@@ -380,6 +389,16 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
   };
 
   const renderContent = () => {
+    const studyExampleMode = getStudyExampleModeFromTab(activeTab);
+    if (studyExampleMode) {
+      return (
+        <ExampleViewer
+          mode={studyExampleMode}
+          onBack={() => setActiveTab(getStudyExampleParentTab(studyExampleMode))}
+        />
+      );
+    }
+
     switch (activeTab) {
       case 'financial-calculator':
         return <RevenueCalculatorView setActiveTab={setActiveTab} />;
@@ -429,7 +448,7 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
             key={`project-edit-${projectId || 'missing'}`}
             editProjectId={projectId}
             onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')}
-            onBuildPlan={() => setActiveTab('workspace')}
+            onBuildPlan={handleBuildPlan}
             setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
             fallbackEditor={(
               <BusinessPlanEditor
@@ -462,7 +481,8 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
           <NewPlan 
             key={`${activeTab}-${subTabLabel ? 'sub' : 'root'}`}
             onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')} 
-            onBuildPlan={() => setActiveTab('workspace')}
+            onBuildPlan={handleBuildPlan}
+            onViewExample={handleViewExample}
               setSubTabLabel={setSubTabLabelSafe} 
               subTabLabel={subTabLabelSafe}
             />
@@ -473,7 +493,8 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
               key="new-plan-family"
               initialMode="family"
               onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')}
-              onBuildPlan={() => setActiveTab('workspace')}
+              onBuildPlan={handleBuildPlan}
+              onViewExample={handleViewExample}
               setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
               subTabLabel="النموذج السهل"
             />
@@ -484,7 +505,8 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
               key="new-plan-pro"
               initialMode="easy"
               onStart={() => setActiveTab('strategic-dashboard')}
-              onBuildPlan={() => setActiveTab('workspace')}
+              onBuildPlan={handleBuildPlan}
+              onViewExample={handleViewExample}
               setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
               subTabLabel="النموذج الاحترافي"
             />
@@ -518,7 +540,8 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
               key="new-plan-mit24"
               initialMode="mit24"
               onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')}
-              onBuildPlan={() => setActiveTab('workspace')}
+              onBuildPlan={handleBuildPlan}
+              onViewExample={handleViewExample}
               setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
               subTabLabel="MIT 24 Steps"
             />
@@ -529,7 +552,8 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
               key="new-plan-bmc"
               initialMode="bmc"
               onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')}
-              onBuildPlan={() => setActiveTab('workspace')}
+              onBuildPlan={handleBuildPlan}
+              onViewExample={handleViewExample}
               setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
               subTabLabel="بناء نموذج العمل BMC"
             />
@@ -540,7 +564,8 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
               key="new-plan-lean"
               initialMode="lean"
               onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')}
-              onBuildPlan={() => setActiveTab('workspace')}
+              onBuildPlan={handleBuildPlan}
+              onViewExample={handleViewExample}
               setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
               subTabLabel="منهجية Lean Startup"
             />

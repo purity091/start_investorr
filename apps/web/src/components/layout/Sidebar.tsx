@@ -36,6 +36,7 @@ import type { User } from '../../types';
 import { useAuth } from '@/features/auth/AuthContext';
 import { supabase } from '@/lib/supabase';
 import { getTabPath } from '../../utils/routes';
+import { BrandLogo } from './BrandLogo';
 import {
   Collapsible,
   CollapsibleContent,
@@ -127,16 +128,16 @@ const QUICK_ACCESS: NavItemConfig[] = [
 ];
 
 const PROJECT_BUILD: NavItemConfig[] = [
-  { tab: 'new-plan-family', label: 'النموذج السهل', icon: Heart, id: 'tour-new-plan', iconColor: 'text-rose-500', tooltipText: 'بناء خطة عمل سريعة ومبسطة للمشاريع الناشئة' },
+  { tab: 'new-plan-family', label: 'النموذج السهل', icon: Heart, id: 'tour-new-plan', iconColor: 'text-rose-500', tooltipText: 'بناء خطة عمل سريعة ومبسطة للمشاريع الناشئة', active: (tab) => tab === 'new-plan-family' || tab === 'study-example-family' },
   {
     tab: 'new-plan-pro',
     label: 'النموذج الاحترافي',
     icon: Zap,
     iconColor: 'text-amber-500',
     tooltipText: 'دراسة جدوى شمولية ودقيقة مع تحليلات استراتيجية ومالية متقدمة',
-    active: (tab) => tab === 'new-plan-pro' || tab === 'strategic-dashboard',
+    active: (tab) => tab === 'new-plan-pro' || tab === 'strategic-dashboard' || tab === 'study-example-easy',
   },
-  { tab: 'new-plan-mit24', label: 'MIT 24 Steps', icon: Rocket, iconColor: 'text-purple-500', tooltipText: 'تطبيق منهجية معهد MIT الـ 24 خطوة لبناء المشاريع سريعة النمو' },
+  { tab: 'new-plan-mit24', label: 'MIT 24 Steps', icon: Rocket, iconColor: 'text-purple-500', tooltipText: 'تطبيق منهجية معهد MIT الـ 24 خطوة لبناء المشاريع سريعة النمو', active: (tab) => tab === 'new-plan-mit24' || tab === 'study-example-mit24' },
   {
     tab: 'new-plan-bmc',
     label: 'بناء نموذج العمل BMC',
@@ -144,9 +145,9 @@ const PROJECT_BUILD: NavItemConfig[] = [
     id: 'tour-bmc',
     iconColor: 'text-blue-500',
     tooltipText: 'استوديو بناء نموذج العمل التجاري تفاعلياً وتحديد العناصر التسعة',
-    active: (tab) => tab === 'new-plan-bmc' || tab === 'bmc',
+    active: (tab) => tab === 'new-plan-bmc' || tab === 'bmc' || tab === 'study-example-bmc',
   },
-  { tab: 'new-plan-lean', label: 'منهجية Lean Startup', icon: Activity, badge: 'جديد', iconColor: 'text-emerald-500', tooltipText: 'منهجية اختبار الفرضيات وتقليل المخاطر قبل إطلاق المنتج' },
+  { tab: 'new-plan-lean', label: 'منهجية Lean Startup', icon: Activity, badge: 'جديد', iconColor: 'text-emerald-500', tooltipText: 'منهجية اختبار الفرضيات وتقليل المخاطر قبل إطلاق المنتج', active: (tab) => tab === 'new-plan-lean' || tab === 'study-example-lean' },
 ];
 
 const PROJECT_IDEAS: NavItemConfig[] = [
@@ -154,6 +155,7 @@ const PROJECT_IDEAS: NavItemConfig[] = [
   { tab: 'failed-projects', label: 'شركات فشلت', icon: TrendingDown, iconColor: 'text-rose-400', tooltipText: 'دراسة أسباب تعثر وفشل الشركات لتوثيق الدروس وتجنب الأخطاء المكلفة' },
   { tab: 'saas-ideas', label: 'أفكار SaaS', icon: CloudCog, iconColor: 'text-cyan-500', tooltipText: 'استكشاف أفكار المشاريع السحابية ونماذج الاشتراك الأكثر ربحية عالمياً' },
   { tab: 'micro-saas-ideas', label: 'أفكار Micro-SaaS', icon: Settings2, iconColor: 'text-teal-500', tooltipText: 'أفكار مشاريع برمجية مصغرة مناسبة للمطورين المستقلين ورواد الأعمال' },
+  { tab: 'arab-maps', label: 'التوزيعات السكانية والاقتصادية', icon: Globe2, badge: 'جديد', iconColor: 'text-teal-600', tooltipText: 'مرصد تحليلي تفاعلي للدول العربية الـ 22 يغطي التوزيع السكاني والناتج المحلي ودخل الفرد' },
   {
     tab: 'market-discovery',
     label: 'استكشاف قطاعات السوق',
@@ -170,9 +172,13 @@ const KNOWLEDGE_CENTER: NavItemConfig[] = [
   { tab: 'platform-academy', label: 'أكاديمية المنصة', icon: BookOpen, badge: 'جديد', id: 'tour-academy', iconColor: 'text-indigo-500', tooltipText: 'مركز المقالات والأدلة التعليمية لفهم المؤشرات المالية واستراتيجيات النمو' },
 ];
 
-const PROJECT_ATTACHMENTS: NavItemConfig[] = [
+const FEASIBILITY_EXECUTION: NavItemConfig[] = [
   { tab: 'financial-calculator', label: 'حاسبة الأرباح والمؤشرات', icon: Calculator, badge: 'جديد', id: 'tour-calculator', iconColor: 'text-emerald-500', tooltipText: 'حساب مؤشرات الإيرادات المتكررة والأرباح (MRR, ARR, LTV, Churn)' },
-  { tab: 'first-90-days', label: 'أول 90 يوم للمشروع', icon: Calendar, badge: 'جديد', id: 'tour-first-90-days', iconColor: 'text-sky-500', tooltipText: 'خطة عمل تنفذية وجدول زمني لأهم خطوات إطلاق المشروع في أول 3 أشهر' },
+  { tab: 'first-90-days', label: 'تخطيط تنفيذ المشروع', icon: Calendar, badge: 'جديد', id: 'tour-first-90-days', iconColor: 'text-sky-500', tooltipText: 'خطة عمل تنفذية وجدول زمني لأهم خطوات إطلاق المشروع في أول 3 أشهر' },
+  { tab: 'startup-financing', label: 'شركات تمويل المشاريع', icon: Building2, badge: 'جديد', iconColor: 'text-emerald-500', tooltipText: 'دليل ورادار شركات رأس المال الجريء (VC)، المسرعات والمستثمرين الملائكيين في الشرق الأوسط' },
+];
+
+const PROJECT_ATTACHMENTS: NavItemConfig[] = [
   {
     tab: 'unicorn-benchmark',
     label: 'رادار اليونيكورن',
@@ -185,8 +191,6 @@ const PROJECT_ATTACHMENTS: NavItemConfig[] = [
     tooltipText: 'مقيم ومستشار جاهزية اليونيكورن للمشاريع الواعدة — قريباً في المنصة لتوفير المقارنات المتقدمة والتنبؤات الاستثمارية.',
   },
   { tab: 'brand-identity', label: 'الهوية البصرية', icon: Palette, id: 'tour-brand', iconColor: 'text-pink-500', tooltipText: 'استوديو تصميم الهوية التجارية وتنسيق شعار وألوان تقارير الدراسة' },
-  { tab: 'arab-maps', label: 'التوزيعات السكانية والاقتصادية', icon: Globe2, badge: 'جديد', iconColor: 'text-teal-600', tooltipText: 'مرصد تحليلي تفاعلي للدول العربية الـ 22 يغطي التوزيع السكاني والناتج المحلي ودخل الفرد' },
-  { tab: 'startup-financing', label: 'شركات تمويل الناشئة', icon: Building2, badge: 'جديد', iconColor: 'text-emerald-500', tooltipText: 'دليل ورادار شركات رأس المال الجريء (VC)، المسرعات والمستثمرين الملائكيين في الشرق الأوسط' },
 ];
 
 const ADMIN_CORE: NavItemConfig[] = [
@@ -347,17 +351,19 @@ function SidebarSection({
   items,
   activeTab,
   setActiveTab,
+  defaultOpen = true,
 }: {
   title: string;
   items: NavItemConfig[];
   activeTab: string;
   setActiveTab?: (tab: string) => void;
+  defaultOpen?: boolean;
 }) {
   const { isMobile, setOpenMobile } = useSidebar();
   const isAnyActive = items.some((item) => isItemActive(item, activeTab));
 
   return (
-    <Collapsible defaultOpen={true} className="group/collapsible">
+    <Collapsible defaultOpen={defaultOpen} className="group/collapsible">
       <SidebarGroup className="py-0.5 px-2">
         <SidebarGroupLabel asChild className="bg-transparent font-bold text-[10px] uppercase tracking-wider text-slate-400 hover:text-slate-600 cursor-pointer transition-colors w-full flex items-center justify-between h-6 py-0 px-2 my-0.5">
           <CollapsibleTrigger>
@@ -525,9 +531,7 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab = 'home', setActiveT
                 }}
                 title="الرئيسية"
               >
-                <span className="flex size-7 shrink-0 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground font-black">
-                  {isAdminMode ? <Shield className="size-3.5" /> : <Zap className="size-3.5" />}
-                </span>
+                <BrandLogo size="xs" />
                 <span className="grid min-w-0 flex-1 text-right leading-tight">
                   <span className="truncate text-xs font-extrabold text-sidebar-foreground">
                     {isAdminMode ? 'لوحة الإدارة' : 'خطة.'}
@@ -553,10 +557,11 @@ export const Sidebar: React.FC<SidebarProps> = ({ activeTab = 'home', setActiveT
         ) : (
           <>
             <SidebarSection title="الوصول السريع" items={quickAccessItems} activeTab={activeTab} setActiveTab={setActiveTab} />
-            <SidebarSection title="بناء دراسة جدوى مشروع" items={projectBuildItems} activeTab={activeTab} setActiveTab={setActiveTab} />
             <SidebarSection title="أفكار مشاريع" items={PROJECT_IDEAS} activeTab={activeTab} setActiveTab={setActiveTab} />
-            <SidebarSection title="ملحقات المشروع" items={PROJECT_ATTACHMENTS} activeTab={activeTab} setActiveTab={setActiveTab} />
-            <SidebarSection title="المركز المعرفي" items={KNOWLEDGE_CENTER} activeTab={activeTab} setActiveTab={setActiveTab} />
+            <SidebarSection title="بناء دراسة جدوى مشروع" items={projectBuildItems} activeTab={activeTab} setActiveTab={setActiveTab} />
+            <SidebarSection title="تنفيذ دراسة الجدوى" items={FEASIBILITY_EXECUTION} activeTab={activeTab} setActiveTab={setActiveTab} />
+            <SidebarSection title="ملحقات المشروع" items={PROJECT_ATTACHMENTS} activeTab={activeTab} setActiveTab={setActiveTab} defaultOpen={false} />
+            <SidebarSection title="المركز المعرفي" items={KNOWLEDGE_CENTER} activeTab={activeTab} setActiveTab={setActiveTab} defaultOpen={false} />
           </>
         )}
       </SidebarContent>

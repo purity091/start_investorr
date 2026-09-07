@@ -28,6 +28,11 @@ export const metadata: Metadata = {
   creator: "خطة",
   publisher: "خطة.",
   metadataBase: new URL(siteConfig.url),
+  icons: {
+    icon: "/khotta-logo.png",
+    shortcut: "/khotta-logo.png",
+    apple: "/khotta-logo.png",
+  },
 };
 
 export default function RootLayout({

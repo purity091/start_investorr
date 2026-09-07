@@ -342,6 +342,12 @@ export interface WorkspaceFinancialEstimate {
   feasibilityGrade: string;
   savedAt: string;
   notes?: string;
+  subscribers?: number;
+  pricePerMonth?: number;
+  churnRate?: number;
+  monthlyOrders?: number;
+  avgOrderValue?: number;
+  cogsPercentage?: number;
 }
 
 export interface ProjectWorkspace {

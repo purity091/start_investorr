@@ -366,6 +366,7 @@ const ToolIntroPanel: React.FC<{
 export const NewPlan: React.FC<{
   onStart: (id: string) => void;
   onBuildPlan?: () => void;
+  onViewExample?: (mode: IntroMode) => void;
   setSubTabLabel: (label: string | null) => void;
   subTabLabel?: string | null;
   initialMode?: 'selection' | 'easy' | 'family' | 'bmc' | 'mit24' | 'lean';
@@ -373,6 +374,7 @@ export const NewPlan: React.FC<{
   fallbackEditor?: React.ReactNode;
 }> = ({
   onBuildPlan,
+  onViewExample,
   setSubTabLabel,
   initialMode = 'selection',
   editProjectId = null,
@@ -397,6 +399,15 @@ export const NewPlan: React.FC<{
     { type: 'mode'; mode: IntroMode } | { type: 'template'; template: Template } | null
   >(null);
   const canUseFallbackEditor = Boolean(fallbackEditor);
+
+  const handleViewExample = () => {
+    if (onViewExample && isIntroMode) {
+      onViewExample(mode as IntroMode);
+      return;
+    }
+
+    setIsViewingExample(true);
+  };
 
   const ALL_INDIVIDUAL_COUNTRIES = [
     'المملكة العربية السعودية',
@@ -830,7 +841,10 @@ export const NewPlan: React.FC<{
     return (
       <div className="flex w-full flex-col gap-4" dir="rtl">
         {editProjectId ? <ProjectBasicsEditor /> : null}
-        <SmartBeginnerPro />
+        <SmartBeginnerPro
+          initialTab={editProjectId ? 'inputs' : undefined}
+          onBuildPlan={onBuildPlan}
+        />
       </div>
     );
   }
@@ -869,7 +883,7 @@ export const NewPlan: React.FC<{
           mode={mode as IntroMode}
           onStart={startProject}
           onBack={initialMode === 'selection' ? () => setMode('selection') : undefined}
-          onViewExample={() => setIsViewingExample(true)}
+          onViewExample={handleViewExample}
           isStarting={isStartingProject}
         />
         {projectNameDialog}

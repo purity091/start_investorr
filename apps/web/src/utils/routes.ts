@@ -91,6 +91,11 @@ const STATIC_TABS = new Set([
   'financial-calculator',
   'first-90-days',
   'new-plan-lean',
+  'study-example-family',
+  'study-example-easy',
+  'study-example-mit24',
+  'study-example-bmc',
+  'study-example-lean',
   'project-ideas',
   'project-results',
   'project-workspace',
@@ -105,11 +110,48 @@ const hasTabShape = (segment: string) =>
   segment.endsWith('-dashboard') ||
   segment.startsWith('admin-');
 
+export type StudyExampleMode = 'family' | 'easy' | 'mit24' | 'bmc' | 'lean';
+
+const STUDY_EXAMPLE_PARENT_TABS: Record<StudyExampleMode, string> = {
+  family: 'new-plan-family',
+  easy: 'new-plan-pro',
+  mit24: 'new-plan-mit24',
+  bmc: 'new-plan-bmc',
+  lean: 'new-plan-lean',
+};
+
+export const getStudyExampleTab = (mode: StudyExampleMode) => `study-example-${mode}`;
+
+export const getStudyExampleModeFromTab = (tab: string): StudyExampleMode | null => {
+  const mode = tab.replace('study-example-', '');
+  return Object.prototype.hasOwnProperty.call(STUDY_EXAMPLE_PARENT_TABS, mode)
+    ? mode as StudyExampleMode
+    : null;
+};
+
+export const getStudyExampleParentTab = (mode: StudyExampleMode) =>
+  STUDY_EXAMPLE_PARENT_TABS[mode];
+
+export const getStudyExamplePath = (mode: StudyExampleMode) =>
+  `/${getStudyExampleParentTab(mode)}/example`;
+
+export const getStudyExampleModeFromPathname = (pathname: string): StudyExampleMode | null => {
+  const segments = getSegments(pathname);
+  if (segments.length !== 2 || segments[1] !== 'example') return null;
+
+  const parentEntry = Object.entries(STUDY_EXAMPLE_PARENT_TABS).find(
+    ([, parentTab]) => parentTab === segments[0]
+  );
+  return parentEntry ? parentEntry[0] as StudyExampleMode : null;
+};
+
 export const isKnownTabPath = (pathname: string) => {
   if (getProjectIdFromAnyPath(pathname)) return true;
   if (getProblemIdFromPath(pathname)) return true;
   if (getCompanyIdFromPath(pathname)) return true;
   if (getFirst90DaysProjectId(pathname)) return true;
+  if (getFinancialCalculatorProjectId(pathname)) return true;
+  if (getStudyExampleModeFromPathname(pathname)) return true;
 
   const segments = getSegments(pathname);
   if (!segments.length) return true;
@@ -190,7 +232,8 @@ export const getProjectIdFromAnyPath = (pathname: string) =>
   getProjectIdFromResultsPath(pathname) ||
   getProjectIdFromWorkspacePath(pathname) ||
   getProjectIdFromBmcPath(pathname) ||
-  getProjectIdFromBrandPath(pathname);
+  getProjectIdFromBrandPath(pathname) ||
+  getFinancialCalculatorProjectId(pathname);
 
 export const getFirst90DaysProjectId = (pathname: string) => {
   const segments = getSegments(pathname);
@@ -202,6 +245,16 @@ export const getFirst90DaysProjectId = (pathname: string) => {
 export const getFirst90DaysProjectPath = (projectId: string) =>
   `/first-90-days/${encodeURIComponent(projectId)}`;
 
+export const getFinancialCalculatorProjectId = (pathname: string) => {
+  const segments = getSegments(pathname);
+  if (segments.length !== 2 || segments[0] !== 'financial-calculator') return null;
+
+  return segments[1] || null;
+};
+
+export const getFinancialCalculatorProjectPath = (projectId: string) =>
+  `/financial-calculator/${encodeURIComponent(projectId)}`;
+
 export const getTabFromPathname = (pathname: string) => {
   if (getProjectIdFromEditPath(pathname)) return 'project-edit';
   if (getProjectIdFromResultsPath(pathname)) return 'project-results';
@@ -211,6 +264,9 @@ export const getTabFromPathname = (pathname: string) => {
   if (getProblemIdFromPath(pathname)) return 'problem-deep-dive-route';
   if (getCompanyIdFromPath(pathname)) return 'company-deep-dive-route';
   if (getFirst90DaysProjectId(pathname)) return 'first-90-days';
+  if (getFinancialCalculatorProjectId(pathname)) return 'financial-calculator';
+  const studyExampleMode = getStudyExampleModeFromPathname(pathname);
+  if (studyExampleMode) return getStudyExampleTab(studyExampleMode);
 
   const segments = getSegments(pathname);
   if (!segments.length) return 'home';
@@ -238,6 +294,9 @@ const getBasePath = (pathname: string) => {
 };
 
 export const getTabPath = (tab: string, pathname = window.location.pathname) => {
+  const studyExampleMode = getStudyExampleModeFromTab(tab);
+  if (studyExampleMode) return getStudyExamplePath(studyExampleMode);
+
   if (tab === 'project-edit' && getProjectIdFromEditPath(pathname)) {
     return pathname;
   }
@@ -270,6 +329,13 @@ export const getTabPath = (tab: string, pathname = window.location.pathname) => 
     const projectId = getFirst90DaysProjectId(pathname);
     if (projectId) return getFirst90DaysProjectPath(projectId);
     return '/first-90-days';
+  }
+
+  if (tab === 'financial-calculator') {
+    const projectId = getFinancialCalculatorProjectId(pathname)
+      || getFirst90DaysProjectId(pathname)
+      || getProjectIdFromAnyPath(pathname);
+    return projectId ? getFinancialCalculatorProjectPath(projectId) : '/financial-calculator';
   }
 
   const basePath = getBasePath(pathname);

@@ -408,8 +408,8 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
 
       {/* Main Tabs Container */}
       <Tabs value={activePhaseTab} onValueChange={setActivePhaseTab} dir="rtl" className="w-full space-y-4 sm:space-y-6">
-        {/* Phase Tabs Switcher - Borderless */}
-        <TabsList className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 h-auto w-full gap-2 bg-transparent p-0">
+        {/* Phase Tabs Switcher - clear horizontal navigation */}
+        <TabsList className="flex h-auto w-full max-w-full justify-start gap-4 overflow-x-auto rounded-none bg-transparent px-0 pt-2 pb-1 text-right scrollbar-none sm:gap-6">
           {PHASES.map((phase) => {
             const progress = phaseProgress(phase);
             const tabKey = `phase-${phase.id}`;
@@ -421,25 +421,17 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
                 key={phase.id}
                 value={tabKey}
                 className={cn(
-                  "flex flex-col items-end gap-2 p-3 sm:p-3.5 rounded-xl border-0 text-right transition-all cursor-pointer h-auto shadow-2xs data-[state=active]:bg-card data-[state=active]:shadow-xs",
-                  isCompleted ? "bg-emerald-500/10" : "bg-card hover:bg-muted/60"
+                  "relative flex h-auto shrink-0 items-center gap-2 rounded-none border-0 px-0 pb-3 text-[11px] font-bold whitespace-nowrap text-muted-foreground shadow-none transition-all after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-sky-500 after:opacity-0 after:transition-opacity hover:bg-transparent hover:text-foreground sm:text-sm",
+                  "data-[state=active]:bg-transparent data-[state=active]:text-sky-600 data-[state=active]:shadow-none dark:data-[state=active]:text-sky-400",
+                  "data-[state=active]:after:opacity-100"
                 )}
               >
-                <div className="flex items-center justify-between w-full flex-row-reverse">
-                  <div className={cn("size-7 rounded-lg flex items-center justify-center shrink-0", phase.tone.soft, phase.tone.text)}>
-                    <Icon className="size-4" />
-                  </div>
-                  <Badge variant="secondary" className={cn(
-                    "text-[10px] font-bold px-2 py-0.5 border-0",
-                    isCompleted ? "bg-emerald-500/20 text-emerald-700 dark:text-emerald-300" : "bg-muted text-muted-foreground"
-                  )}>
-                    {progress.filled}/{phase.steps.length}
-                  </Badge>
-                </div>
-                <div className="space-y-0.5 w-full text-right">
-                  <div className="text-xs font-bold text-foreground truncate">{phase.shortLabel}</div>
-                  <div className="text-[10px] text-muted-foreground font-medium">{progress.percent}% مكتمل</div>
-                </div>
+                <Icon className="size-4 shrink-0" />
+                <span>{phase.shortLabel}</span>
+                <span className="text-[10px] font-semibold opacity-70">{progress.filled}/{phase.steps.length}</span>
+                {isCompleted ? (
+                  <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
+                ) : null}
               </TabsTrigger>
             );
           })}

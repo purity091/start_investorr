@@ -29,6 +29,7 @@ import {
   DialogTitle,
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/Input';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import {
   ChevronDown,
   Sparkles,
@@ -166,9 +167,7 @@ export const LandingNavbar: React.FC = () => {
         {/* Brand Logo & Tag */}
         <div className="flex items-center gap-3 shrink-0">
           <Link href="/" className="flex items-center gap-2.5 group whitespace-nowrap">
-            <div className="flex items-center justify-center size-9 rounded-xl bg-primary text-primary-foreground font-black text-lg shadow-sm transition-transform group-hover:scale-105">
-              خ
-            </div>
+            <BrandLogo size="sm" priority className="transition-transform group-hover:scale-105" />
             <div className="flex flex-col">
               <span className="text-xl font-black tracking-tight text-foreground">
                 خطة<span className="text-primary">.</span>
@@ -644,9 +643,7 @@ export const LandingNavbar: React.FC = () => {
                 <SheetHeader className="p-0 border-b border-border pb-4">
                   <SheetTitle className="flex items-center justify-between text-right">
                     <div className="flex items-center gap-2">
-                      <div className="flex items-center justify-center size-8 rounded-lg bg-primary text-primary-foreground font-black text-base">
-                        خ
-                      </div>
+                      <BrandLogo size="xs" />
                       <span className="text-lg font-black text-foreground">خطة<span className="text-primary">.</span></span>
                     </div>
                   </SheetTitle>

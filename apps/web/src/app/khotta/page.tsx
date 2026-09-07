@@ -7,6 +7,7 @@ import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent } from '@/components/ui/Card';
 import { useAuthModal } from '@/features/auth/AuthModalContext';
 import { useAuth } from '@/features/auth/AuthContext';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import {
   ArrowLeft,
   ArrowRight,
@@ -360,9 +361,7 @@ export default function KhottaLandingPage() {
           
           {/* Logo */}
           <Link href="/khotta" className="flex items-center gap-2.5 group">
-            <div className="flex items-center justify-center size-9 rounded-xl bg-primary text-primary-foreground font-black text-lg shadow-2xs group-hover:scale-105 transition-transform">
-              خ
-            </div>
+            <BrandLogo size="sm" className="transition-transform group-hover:scale-105" />
             <span className="text-xl font-black tracking-tight text-foreground">
               خطة<span className="text-primary">.</span>
             </span>
@@ -1312,9 +1311,7 @@ export default function KhottaLandingPage() {
       <footer className="bg-card border-0 py-8 text-center text-xs text-muted-foreground font-medium shadow-2xs">
         <div className="container mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
-            <div className="size-6 rounded-lg bg-primary text-primary-foreground font-black text-xs flex items-center justify-center">
-              خ
-            </div>
+            <BrandLogo size="xs" />
             <span className="font-extrabold text-foreground">خطة — المنظومة العربية لتخطيط اتخاذ القرار للمشاريع</span>
           </div>
           <span>جميع الحقوق محفوظة © {new Date().getFullYear()} خطة.</span>

@@ -8,7 +8,10 @@ import {
   BreadcrumbPage,
   BreadcrumbSeparator,
 } from '../ui/breadcrumb';
-import '../../utils/routes';
+import {
+  getStudyExampleModeFromTab,
+  getStudyExampleParentTab,
+} from '../../utils/routes';
 import { DISCOVERY_DATA } from '../features/discovery/DiscoveryCenter';
 
 const SECTOR_BREADCRUMB_MAP: Record<string, { label: string; groupTitle: string }> = {};
@@ -42,6 +45,11 @@ const TAB_LABELS: Record<string, string> = {
   'new-plan-mit24': 'MIT 24 Steps',
   'new-plan-bmc': 'بناء نموذج العمل BMC',
   'new-plan-lean': 'منهجية Lean Startup',
+  'study-example-family': 'مثال النموذج السهل',
+  'study-example-easy': 'مثال النموذج الاحترافي',
+  'study-example-mit24': 'مثال MIT 24 Steps',
+  'study-example-bmc': 'مثال نموذج العمل BMC',
+  'study-example-lean': 'مثال Lean Startup',
   'market-discovery': 'استكشاف قطاعات السوق',
   'advertising-dashboard': 'قطاع الإعلانات والتسويق',
   'agriculture-dashboard': 'قطاع الزراعة والأغذية',
@@ -258,6 +266,17 @@ function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): Bre
     ];
     if (subTabLabel) nodes.push({ label: subTabLabel, tab: 'new-plan' });
     return nodes;
+  }
+
+  const studyExampleMode = getStudyExampleModeFromTab(activeTab);
+  if (studyExampleMode) {
+    const parentTab = getStudyExampleParentTab(studyExampleMode);
+    return [
+      { label: 'الرئيسية', tab: 'home' },
+      { label: 'بناء دراسة جدوى مشروع', tab: 'new-plan' },
+      { label: TAB_LABELS[parentTab] || parentTab, tab: parentTab },
+      { label: currentLabel },
+    ];
   }
 
   const studyBuildTabs = new Set([

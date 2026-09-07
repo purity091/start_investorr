@@ -8,6 +8,7 @@ import { cn } from '@/lib/utils';
 import { supabase } from '@/lib/supabase';
 import { DEFAULT_SUBSCRIPTION_PLAN_ID } from '@/lib/subscriptionPlans';
 import { getFriendlyAuthError } from './authErrorMessages';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 export type AuthMode = 'login' | 'register' | 'forgot_password';
 
@@ -129,7 +130,7 @@ export const AuthForm: React.FC<AuthFormProps> = ({ initialMode = 'login' }) => 
   return (
     <div className="space-y-6" dir="rtl">
       <div className="space-y-2 text-center">
-        <div className="mx-auto flex size-11 items-center justify-center rounded-2xl bg-primary text-lg font-black text-primary-foreground">L</div>
+        <BrandLogo size="md" className="mx-auto" />
         <h2 className="text-xl font-black">{isRegister ? 'ابدأ باستخدام المنصة' : isForgot ? 'استعادة كلمة المرور' : 'مرحباً بعودتك'}</h2>
         <p className="text-xs leading-6 text-muted-foreground">
           {isRegister ? <>وصول كامل لكل المزايا بسعر ثابت <strong className="text-foreground">$99 دفعة واحدة</strong> دون باقات.</> : 'أدخل بياناتك للمتابعة إلى حسابك.'}

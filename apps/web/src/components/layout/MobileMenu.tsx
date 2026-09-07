@@ -3,13 +3,18 @@ import 'next/link';
 import {
   Activity,
   AreaChart,
+  Bookmark,
+  BookOpen,
   Briefcase,
+  Building2,
+  Calendar,
   Calculator,
   ChevronDown,
   Compass,
   CreditCard,
   Crown,
   Globe,
+  Globe2,
   Heart,
   Home,
   Layers,
@@ -29,6 +34,7 @@ import {
 } from 'lucide-react';
 
 import { getTabPath } from '../../utils/routes';
+import { BrandLogo } from './BrandLogo';
 import { Button } from '../ui/Button';
 
 interface MobileMenuProps {
@@ -48,11 +54,11 @@ type NavItem = {
 };
 
 const buildItems: NavItem[] = [
-  { icon: Heart, label: 'النموذج السهل', tab: 'new-plan-family' },
-  { icon: Zap, label: 'النموذج الاحترافي', tab: 'new-plan-pro', active: (tab) => tab === 'new-plan-pro' || tab === 'strategic-dashboard' },
-  { icon: Rocket, label: 'MIT 24 Steps', tab: 'new-plan-mit24' },
-  { icon: LayoutGrid, label: 'بناء نموذج العمل BMC', tab: 'new-plan-bmc', active: (tab) => tab === 'new-plan-bmc' || tab === 'bmc' },
-  { icon: Activity, label: 'منهجية Lean Startup', tab: 'new-plan-lean' },
+  { icon: Heart, label: 'النموذج السهل', tab: 'new-plan-family', active: (tab) => tab === 'new-plan-family' || tab === 'study-example-family' },
+  { icon: Zap, label: 'النموذج الاحترافي', tab: 'new-plan-pro', active: (tab) => tab === 'new-plan-pro' || tab === 'strategic-dashboard' || tab === 'study-example-easy' },
+  { icon: Rocket, label: 'MIT 24 Steps', tab: 'new-plan-mit24', active: (tab) => tab === 'new-plan-mit24' || tab === 'study-example-mit24' },
+  { icon: LayoutGrid, label: 'بناء نموذج العمل BMC', tab: 'new-plan-bmc', active: (tab) => tab === 'new-plan-bmc' || tab === 'bmc' || tab === 'study-example-bmc' },
+  { icon: Activity, label: 'منهجية Lean Startup', tab: 'new-plan-lean', active: (tab) => tab === 'new-plan-lean' || tab === 'study-example-lean' },
 ];
 
 const discoveryItems: NavItem[] = [
@@ -60,14 +66,24 @@ const discoveryItems: NavItem[] = [
   { icon: TrendingDown, label: 'شركات فشلت', tab: 'failed-projects' },
   { icon: CloudCog, label: 'أفكار SaaS', tab: 'saas-ideas' },
   { icon: Settings2, label: 'أفكار Micro-SaaS', tab: 'micro-saas-ideas' },
+  { icon: Globe2, label: 'التوزيعات السكانية والاقتصادية', tab: 'arab-maps', badge: 'جديد' },
   { icon: Compass, label: 'استكشاف قطاعات السوق', tab: 'market-discovery', active: (tab) => tab === 'market-discovery' || tab.endsWith('-dashboard') },
   { icon: Activity, label: 'المشكلات والفرص', tab: 'problem-engine', active: (tab) => tab === 'problem-engine' || tab === 'problem-detail' },
 ];
 
-const addOnItems: NavItem[] = [
+const executionItems: NavItem[] = [
   { icon: Calculator, label: 'حاسبة الأرباح والمؤشرات', tab: 'financial-calculator', badge: 'جديد' },
+  { icon: Calendar, label: 'تخطيط تنفيذ المشروع', tab: 'first-90-days', badge: 'جديد' },
+  { icon: Building2, label: 'شركات تمويل المشاريع', tab: 'startup-financing', badge: 'جديد' },
+];
+
+const attachmentItems: NavItem[] = [
   { icon: Globe, label: 'رادار اليونيكورن', tab: 'unicorn-benchmark' },
   { icon: Palette, label: 'الهوية البصرية', tab: 'brand-identity' },
+];
+
+const knowledgeItems: NavItem[] = [
+  { icon: BookOpen, label: 'أكاديمية المنصة', tab: 'platform-academy', badge: 'جديد' },
 ];
 
 const accountItems: NavItem[] = [
@@ -134,9 +150,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, activeT
             className="flex min-w-0 items-center gap-3 hover:opacity-80 transition-opacity cursor-pointer"
             title="الانتقال إلى الرئيسية"
           >
-            <span className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-              {isAdminMode ? <Shield className="size-5" /> : <Zap className="size-5" />}
-            </span>
+            <BrandLogo size="md" />
             <div className="min-w-0">
               <h2 className="truncate text-sm font-semibold text-foreground">
                 {isAdminMode ? 'واجهة الإدارة' : 'خطة.'}
@@ -163,12 +177,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, activeT
               <NavGroup title="الوصول السريع">
                 <MenuItem item={{ icon: Home, label: 'الرئيسية', tab: 'home' }} activeTab={activeTab} onNavigate={handleNavigate} />
                 <MenuItem item={{ icon: Briefcase, label: 'مشاريعي', tab: 'my-plans' }} activeTab={activeTab} onNavigate={handleNavigate} />
-              </NavGroup>
-
-              <NavGroup title="بناء دراسة جدوى مشروع">
-                {buildItems.map((item) => (
-                  <MenuItem key={item.tab} item={item} activeTab={activeTab} onNavigate={handleNavigate} />
-                ))}
+                <MenuItem item={{ icon: Bookmark, label: 'المحفوظات', tab: 'saved-market-items' }} activeTab={activeTab} onNavigate={handleNavigate} />
               </NavGroup>
 
               <NavGroup title="أفكار مشاريع">
@@ -177,11 +186,29 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, activeT
                 ))}
               </NavGroup>
 
-              <NavGroup title="ملحقات المشروع">
-                {addOnItems.map((item) => (
+              <NavGroup title="بناء دراسة جدوى مشروع">
+                {buildItems.map((item) => (
                   <MenuItem key={item.tab} item={item} activeTab={activeTab} onNavigate={handleNavigate} />
                 ))}
               </NavGroup>
+
+              <NavGroup title="تنفيذ دراسة الجدوى">
+                {executionItems.map((item) => (
+                  <MenuItem key={item.tab} item={item} activeTab={activeTab} onNavigate={handleNavigate} />
+                ))}
+              </NavGroup>
+
+              <CollapsibleNavGroup title="ملحقات المشروع">
+                {attachmentItems.map((item) => (
+                  <MenuItem key={item.tab} item={item} activeTab={activeTab} onNavigate={handleNavigate} />
+                ))}
+              </CollapsibleNavGroup>
+
+              <CollapsibleNavGroup title="المركز المعرفي">
+                {knowledgeItems.map((item) => (
+                  <MenuItem key={item.tab} item={item} activeTab={activeTab} onNavigate={handleNavigate} />
+                ))}
+              </CollapsibleNavGroup>
 
               <div>
                 <button
@@ -224,6 +251,25 @@ function NavGroup({ title, children }: { title: string; children: React.ReactNod
     <section>
       <h3 className="mb-2 px-3 text-xs font-semibold text-muted-foreground">{title}</h3>
       <div className="space-y-1">{children}</div>
+    </section>
+  );
+}
+
+function CollapsibleNavGroup({ title, children }: { title: string; children: React.ReactNode }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  return (
+    <section>
+      <button
+        type="button"
+        onClick={() => setIsOpen((value) => !value)}
+        className="flex w-full items-center justify-between rounded-lg px-3 py-2 text-xs font-semibold text-muted-foreground hover:bg-muted hover:text-foreground"
+        aria-expanded={isOpen}
+      >
+        <span>{title}</span>
+        <ChevronDown className={`size-4 transition-transform ${isOpen ? 'rotate-180' : ''}`} />
+      </button>
+      {isOpen ? <div className="mt-2 space-y-1">{children}</div> : null}
     </section>
   );
 }

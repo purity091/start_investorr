@@ -14,6 +14,7 @@ import { ArrowLeft, BarChart3, BrainCircuit, CheckCircle2, Compass, Layers, Rock
 import { useAuthModal } from '@/features/auth/AuthModalContext';
 import { useAuth } from '@/features/auth/AuthContext';
 import { BottomNavBar } from '@/components/layout/BottomNavBar';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 const INITIAL_PREVIEW_PROJECTS = [
   {
@@ -1065,9 +1066,7 @@ export default function LandingPage() {
             {/* Brand Intro Column */}
             <div className="lg:col-span-2 space-y-3">
               <div className="flex items-center gap-2 mb-1">
-                <div className="flex items-center justify-center size-9 rounded-xl bg-primary text-primary-foreground font-black text-base shadow-xs">
-                  خ
-                </div>
+                <BrandLogo size="sm" />
                 <span className="text-xl font-black tracking-tight text-foreground">
                   خطة<span className="text-primary">.</span>
                 </span>

@@ -4,6 +4,7 @@ import React from 'react';
 import Link from 'next/link';
 import { LandingNavbar } from '@/components/layout/LandingNavbar';
 import { BottomNavBar } from '@/components/layout/BottomNavBar';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 import { useAuth } from '@/features/auth/AuthContext';
 
 export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -26,9 +27,7 @@ export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children
             {/* Brand Intro Column */}
             <div className="lg:col-span-2 space-y-3">
               <div className="flex items-center gap-2 mb-1">
-                <div className="flex items-center justify-center size-9 rounded-xl bg-primary text-primary-foreground font-black text-base shadow-xs">
-                  خ
-                </div>
+                <BrandLogo size="sm" />
                 <span className="text-xl font-black tracking-tight text-foreground">
                   خطة<span className="text-primary">.</span>
                 </span>

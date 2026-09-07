@@ -115,7 +115,7 @@ export const organizationJsonLd = {
   name: siteConfig.legalName,
   alternateName: siteConfig.name,
   url: siteConfig.url,
-  logo: absoluteUrl("/favicon.ico"),
+  logo: absoluteUrl("/khotta-logo.png"),
   sameAs: [siteConfig.url],
 };
 

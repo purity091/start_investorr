@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { AlertTriangle, ArrowRight, BarChart3, BriefcaseBusiness, CheckCircle2, ChevronLeft, Gauge, Layers, Lightbulb, LineChart, Loader2, ShieldAlert, Share2, Target, Users, XCircle } from 'lucide-react';
 
 import { Badge } from '@/components/ui/Badge';
@@ -85,6 +85,7 @@ export const PRO_STEPS: ProStep[] = [
       { id: 'sam_som', label: 'السوق القابل للخدمة والمستهدف (SAM / SOM)', type: 'textarea', placeholder: 'حدد الشريحة التي يمكنك خدمتها فعلياً (SAM) والحصة التي تستهدفها في أول 3 سنوات (SOM).' },
       { id: 'growth_rate', label: 'معدل النمو السنوي (CAGR)', placeholder: 'كم نسبة نمو هذا السوق سنوياً؟' },
       { id: 'market_trends', label: 'التوجهات والفرص (Market Trends)', type: 'textarea', placeholder: 'ما هي أهم التغيرات في سلوك العملاء أو التقنية في هذا القطاع؟' },
+      { id: 'competitors', label: 'المنافسون المعروفون', type: 'textarea', placeholder: 'من هم أبرز المنافسين؟ وما البدائل التي يستخدمها العميل حالياً؟' },
       { id: 'barriers', label: 'عوائق الدخول (Barriers to Entry)', type: 'textarea', placeholder: 'تراخيص، تكلفة تقنية عالية، عقود حصرية للمنافسين...' },
     ],
   },
@@ -188,15 +189,87 @@ export function answerKey(stepId: string, fieldId: string) {
   return `${stepId}.${fieldId}`;
 }
 
-function getAnswerText(value: string | string[] | undefined) {
-  if (!value) return EMPTY_MESSAGE;
-  if (Array.isArray(value)) return value.length ? value.join('، ') : 'لم يتم اختيار عناصر';
-  return value.trim() || EMPTY_MESSAGE;
+function formatAnswerKey(key: string) {
+  return key
+    .replace(/[_.-]+/g, ' ')
+    .replace(/\b\w/g, (letter) => letter.toUpperCase());
+}
+
+function formatAnswerValue(value: unknown): string {
+  if (value === null || value === undefined || value === '') return '';
+  if (typeof value === 'string') {
+    const trimmedValue = value.trim();
+    if (
+      (trimmedValue.startsWith('{') && trimmedValue.endsWith('}'))
+      || (trimmedValue.startsWith('[') && trimmedValue.endsWith(']'))
+    ) {
+      try {
+        return formatAnswerValue(JSON.parse(trimmedValue));
+      } catch {
+        // Keep it as regular text when it only happens to start with JSON punctuation.
+      }
+    }
+    return trimmedValue;
+  }
+  if (typeof value === 'number' || typeof value === 'boolean') return String(value);
+  if (Array.isArray(value)) {
+    return value.map(formatAnswerValue).filter(Boolean).join('، ');
+  }
+  if (typeof value === 'object') {
+    const entries = Object.entries(value as Record<string, unknown>)
+      .map(([key, nestedValue]) => {
+        const formattedValue = formatAnswerValue(nestedValue);
+        return formattedValue ? `${formatAnswerKey(key)}: ${formattedValue}` : '';
+      })
+      .filter(Boolean);
+    return entries.join('\n');
+  }
+  return String(value);
+}
+
+function normalizeEasyAnswers(raw: unknown): Answers {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return {};
+
+  const normalized: Answers = {};
+  Object.entries(raw as Record<string, unknown>).forEach(([key, value]) => {
+    if (!key.includes('.') && value && typeof value === 'object' && !Array.isArray(value)) {
+      Object.entries(value as Record<string, unknown>).forEach(([fieldKey, fieldValue]) => {
+        normalized[answerKey(key, fieldKey)] = Array.isArray(fieldValue)
+          ? fieldValue.map(formatAnswerValue).filter(Boolean)
+          : formatAnswerValue(fieldValue);
+      });
+      return;
+    }
+
+    normalized[key] = Array.isArray(value)
+      ? value.map(formatAnswerValue).filter(Boolean)
+      : formatAnswerValue(value);
+  });
+
+  return normalized;
+}
+
+function getAnswerText(value: unknown) {
+  const formattedValue = formatAnswerValue(value);
+  return formattedValue || EMPTY_MESSAGE;
 }
 
 function getFieldValue(answers: Answers, stepId: string, fieldId: string) {
   const value = answers[answerKey(stepId, fieldId)];
-  return typeof value === 'string' ? value : '';
+  return formatAnswerValue(value);
+}
+
+const KNOWN_EASY_ANSWER_KEYS = new Set(
+  PRO_STEPS.flatMap((step) => [
+    ...step.fields.map((field) => answerKey(step.id, field.id)),
+    ...(step.options?.length ? [`${step.id}.options`] : []),
+  ])
+);
+
+function getAdditionalAnswerEntries(answers: Answers) {
+  return Object.entries(answers).filter(([key, value]) => {
+    return !KNOWN_EASY_ANSWER_KEYS.has(key) && Boolean(formatAnswerValue(value));
+  });
 }
 
 function getStepCompletion(step: ProStep, answers: Answers) {
@@ -310,10 +383,14 @@ function ProjectDashboard({
   answers,
   onEdit,
   onRestart,
+  onBuildPlan,
+  initialTab = 'overview',
 }: {
   answers: Answers;
   onEdit: (index: number) => void;
   onRestart: () => void;
+  onBuildPlan?: () => void;
+  initialTab?: 'overview' | 'inputs' | 'gaps' | 'mvp';
 }) {
   const { profile } = useAuth();
   const { activeProjectId } = useProjectWorkspace();
@@ -327,6 +404,7 @@ function ProjectDashboard({
   });
 
   const gaps = useMemo(() => analyzeGaps(answers), [answers]);
+  const additionalAnswers = useMemo(() => getAdditionalAnswerEntries(answers), [answers]);
   const dangerGaps = gaps.filter(g => g.type === 'danger').length;
 
   return (
@@ -353,7 +431,7 @@ function ProjectDashboard({
           </CardHeader>
         </Card>
 
-        <Tabs defaultValue="overview" dir="rtl" className="gap-4">
+        <Tabs defaultValue={initialTab} dir="rtl" className="gap-4">
           <TabsList className="flex overflow-x-auto whitespace-nowrap scrollbar-none h-auto w-full p-1 rounded-xl bg-muted/80 gap-1 sm:grid sm:grid-cols-4 sm:w-fit">
             <TabsTrigger value="overview">الملخص</TabsTrigger>
             <TabsTrigger value="inputs">كل الإدخالات</TabsTrigger>
@@ -574,6 +652,14 @@ function ProjectDashboard({
                                   <FormattedStudyContent content={getAnswerText(answers[answerKey(step.id, field.id)])} compact />
                                 </div>
                               ))}
+                              {step.options?.length ? (
+                                <div className="rounded-lg bg-primary/5 p-2.5 sm:p-3 border-0 shadow-2xs">
+                                  <div className="text-[11px] sm:text-xs font-semibold text-foreground mb-1">
+                                    {step.optionsLabel || 'الخيارات المحددة'}
+                                  </div>
+                                  <FormattedStudyContent content={getAnswerText(answers[`${step.id}.options`])} compact />
+                                </div>
+                              ) : null}
                             </div>
                           </TableCell>
                           <TableCell className="text-center">
@@ -586,6 +672,19 @@ function ProjectDashboard({
                     </TableBody>
                   </Table>
                 </div>
+                {additionalAnswers.length > 0 ? (
+                  <div className="mt-4 rounded-xl bg-amber-500/5 p-4">
+                    <h3 className="mb-3 text-sm font-bold text-foreground">مدخلات محفوظة إضافية</h3>
+                    <div className="grid gap-2 sm:grid-cols-2">
+                      {additionalAnswers.map(([key, value]) => (
+                        <div key={key} className="rounded-lg bg-background p-3 shadow-2xs">
+                          <div className="mb-1 text-[11px] font-semibold text-muted-foreground">{formatAnswerKey(key)}</div>
+                          <FormattedStudyContent content={getAnswerText(value)} compact />
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                ) : null}
               </CardContent>
             </Card>
           </TabsContent>
@@ -669,6 +768,12 @@ function ProjectDashboard({
 
         <div className="flex flex-col gap-2 sm:flex-row sm:justify-end">
           <Button variant="outline" onClick={onRestart}>إعادة بناء الرحلة</Button>
+          {onBuildPlan ? (
+            <Button onClick={onBuildPlan} className="gap-2 font-bold">
+              استكمال المشروع في مساحة العمل
+              <ArrowRight className="size-4" />
+            </Button>
+          ) : null}
           <Button
             onClick={() => {
               if (!canSharePlan) {
@@ -871,24 +976,31 @@ function SaveStatusBadge({ status, lastSaved }: { status: 'saving' | 'saved' | '
   );
 }
 
-export default function SmartBeginnerPro() {
-  const { workspace, updateWorkspace, syncStatus, lastSyncedAt } = useProjectWorkspace();
+export default function SmartBeginnerPro({
+  initialTab,
+  onBuildPlan,
+}: {
+  initialTab?: 'overview' | 'inputs' | 'gaps' | 'mvp';
+  onBuildPlan?: () => void;
+} = {}) {
+  const { workspace, updateWorkspace, syncStatus, lastSyncedAt, activeProjectId } = useProjectWorkspace();
   type ExtendedWorkspace = typeof workspace & {
     feasibilityModels?: {
       easy?: {
         phase?: 'form' | 'dashboard';
         stepIndex?: number;
-        answers?: Answers;
+        answers?: unknown;
       };
       [key: string]: unknown;
     };
   };
   const extWorkspace = workspace as ExtendedWorkspace;
   const savedModel = extWorkspace.feasibilityModels?.easy;
+  const hydratedProjectRef = useRef<string | null>(null);
 
   const [phase, setPhase] = useState<'form' | 'dashboard'>(savedModel?.phase ?? 'form');
   const [stepIndex, setStepIndex] = useState(savedModel?.stepIndex ?? 0);
-  const [answers, setAnswers] = useState<Answers>(savedModel?.answers ?? {});
+  const [answers, setAnswers] = useState<Answers>(() => normalizeEasyAnswers(savedModel?.answers));
   const [isMethodologyModalOpen, setIsMethodologyModalOpen] = useState(false);
   const saveStatus = syncStatus === 'conflict'
     ? 'conflict'
@@ -900,6 +1012,19 @@ export default function SmartBeginnerPro() {
   const lastSaved = lastSyncedAt
     ? new Date(lastSyncedAt).toLocaleTimeString('ar-SA-u-nu-latn', { hour: '2-digit', minute: '2-digit', second: '2-digit' })
     : null;
+
+  useEffect(() => {
+    if (!activeProjectId || hydratedProjectRef.current === activeProjectId) return;
+
+    setPhase(savedModel?.phase === 'dashboard' ? 'dashboard' : 'form');
+    setStepIndex(
+      typeof savedModel?.stepIndex === 'number'
+        ? Math.min(Math.max(savedModel.stepIndex, 0), PRO_STEPS.length - 1)
+        : 0
+    );
+    setAnswers(normalizeEasyAnswers(savedModel?.answers));
+    hydratedProjectRef.current = activeProjectId;
+  }, [activeProjectId, savedModel]);
 
   const currentStep = PRO_STEPS[stepIndex];
   const completedCount = getCompletedCount(answers);
@@ -967,6 +1092,8 @@ export default function SmartBeginnerPro() {
     return (
       <ProjectDashboard
         answers={answers}
+        onBuildPlan={onBuildPlan}
+        initialTab={initialTab}
         onEdit={(index) => {
           setStepIndex(index);
           setPhase('form');

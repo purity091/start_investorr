@@ -9,6 +9,7 @@ import { Input } from '@/components/ui/Input';
 import { createClient } from '@/utils/supabase/client';
 import { useAuthModal } from '@/features/auth/AuthModalContext';
 import { getFriendlyAuthError } from '@/features/auth/authErrorMessages';
+import { BrandLogo } from '@/components/layout/BrandLogo';
 
 export default function ResetPasswordPage() {
   const { openAuthModal } = useAuthModal();
@@ -164,9 +165,7 @@ export default function ResetPasswordPage() {
         {/* Brand Logo */}
         <div className="flex flex-col items-center justify-center space-y-2 text-center">
           <Link href="/" className="flex items-center gap-2.5 group">
-            <div className="flex items-center justify-center size-11 rounded-2xl bg-gradient-to-br from-primary to-indigo-600 text-primary-foreground font-black text-2xl shadow-lg shadow-primary/20 group-hover:scale-105 transition-transform">
-              خ
-            </div>
+            <BrandLogo size="md" className="transition-transform group-hover:scale-105" />
             <span className="text-3xl font-black tracking-tight text-white">خطة<span className="text-primary">.</span></span>
           </Link>
         </div>

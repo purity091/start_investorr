@@ -1,22 +1,191 @@
 "use client";
 
-import React, { useState, useMemo } from 'react';
+import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Button } from '@/components/ui/Button';
 import { Badge } from '@/components/ui/Badge';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/Card';
 import { Input } from '@/components/ui/Input';
+import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
 import { cn } from '@/lib/utils';
-import { Calculator, TrendingUp, DollarSign, ArrowLeft, Save, Sparkles, CheckCircle2, PieChart, RefreshCw, Target, FileSpreadsheet, ShieldCheck, Info } from 'lucide-react';
+import { Calculator, TrendingUp, DollarSign, ArrowLeft, Save, Sparkles, CheckCircle2, PieChart, RefreshCw, Target, FileSpreadsheet, ShieldCheck, Info, BriefcaseBusiness, Loader2, Plus } from 'lucide-react';
 
 import { useOptionalProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
+import { useAuth } from '@/features/auth/AuthContext';
+import { supabase } from '@/lib/supabase';
 import { WorkspaceFinancialEstimate } from '@/types';
+import { getFinancialCalculatorProjectId, getFinancialCalculatorProjectPath } from '@/utils/routes';
 
 interface RevenueCalculatorViewProps {
-  setActiveTab?: (tab: string) => void;
+  setActiveTab?: (tab: string, options?: { replace?: boolean; path?: string }) => void;
 }
+
+interface CalculatorProject {
+  id: string;
+  project_title: string | null;
+  sector_label: string | null;
+  current_stage: string | null;
+  readiness_score: number | null;
+  updated_at: string;
+}
+
+const PROJECT_STAGE_LABELS: Record<string, string> = {
+  discovery: 'اكتشاف',
+  analysis: 'تحليل',
+  decision: 'قرار',
+  planning: 'تخطيط',
+  execution: 'تنفيذ',
+};
+
+const ProjectSelection: React.FC<{
+  projects: CalculatorProject[];
+  isLoading: boolean;
+  error: string | null;
+  onSelect: (project: CalculatorProject) => void;
+  onRetry: () => void;
+  onCreateProject: () => void;
+}> = ({ projects, isLoading, error, onSelect, onRetry, onCreateProject }) => (
+  <main dir="rtl" className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-3 py-6 text-right sm:px-6 sm:py-10 lg:px-8">
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2 text-xs font-bold text-primary">
+        <Calculator className="size-4" />
+        <span>تنفيذ دراسة الجدوى</span>
+      </div>
+      <h1 className="text-3xl font-black tracking-tight text-foreground sm:text-4xl">اختر مشروعاً للحساب المالي</h1>
+      <p className="max-w-2xl text-sm font-medium leading-7 text-muted-foreground sm:text-base">
+        احفظ الأرباح والمؤشرات داخل المشروع الصحيح، وارجع إلى نفس التقديرات عند متابعة التنفيذ أو تحديث دراسة الجدوى.
+      </p>
+    </div>
+
+    {isLoading ? (
+      <Card className="border-0 shadow-2xs">
+        <CardContent className="flex min-h-44 items-center justify-center gap-2 text-sm font-semibold text-muted-foreground">
+          <Loader2 className="size-5 animate-spin text-primary" /> جاري تحميل مشاريعك...
+        </CardContent>
+      </Card>
+    ) : error ? (
+      <Card className="border-0 shadow-2xs">
+        <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+          <Info className="size-8 text-destructive" />
+          <p className="text-sm font-bold text-foreground">تعذر تحميل المشاريع</p>
+          <p className="text-xs text-muted-foreground">{error}</p>
+          <Button type="button" size="sm" onClick={onRetry}>إعادة المحاولة</Button>
+        </CardContent>
+      </Card>
+    ) : projects.length === 0 ? (
+      <Card className="border-0 shadow-2xs">
+        <CardContent className="flex flex-col items-center gap-3 py-12 text-center">
+          <BriefcaseBusiness className="size-9 text-muted-foreground" />
+          <p className="text-sm font-bold text-foreground">لا توجد مشاريع محفوظة بعد</p>
+          <p className="max-w-md text-xs leading-6 text-muted-foreground">أنشئ دراسة جدوى أولاً، ثم عد إلى الحاسبة لتوثيق توقعاتها المالية داخل المشروع.</p>
+          <Button type="button" size="sm" onClick={onCreateProject} className="gap-1.5"><Plus className="size-4" /> إنشاء مشروع</Button>
+        </CardContent>
+      </Card>
+    ) : (
+      <Table containerClassName="border-0 bg-card shadow-2xs" className="min-w-[760px]" dir="rtl">
+        <TableHeader>
+          <TableRow className="hover:bg-transparent">
+            <TableHead className="min-w-[230px]">المشروع</TableHead>
+            <TableHead>القطاع</TableHead>
+            <TableHead>المرحلة</TableHead>
+            <TableHead className="text-center">الجاهزية</TableHead>
+            <TableHead>آخر تحديث</TableHead>
+            <TableHead className="text-left">الإجراء</TableHead>
+          </TableRow>
+        </TableHeader>
+        <TableBody>
+          {projects.map((project) => (
+            <TableRow key={project.id} className="group">
+              <TableCell>
+                <div className="flex items-center gap-3">
+                  <div className="flex size-9 shrink-0 items-center justify-center rounded-lg bg-primary/10 text-primary">
+                    <BriefcaseBusiness className="size-4" />
+                  </div>
+                  <span className="max-w-[260px] truncate font-bold text-foreground">{project.project_title || 'مشروع بدون اسم'}</span>
+                </div>
+              </TableCell>
+              <TableCell className="text-xs font-medium text-muted-foreground">{project.sector_label || 'قطاع غير محدد'}</TableCell>
+              <TableCell>
+                <Badge variant="secondary" className="rounded-md border-0 bg-muted/60 text-[10px]">
+                  {PROJECT_STAGE_LABELS[project.current_stage || ''] || 'غير محددة'}
+                </Badge>
+              </TableCell>
+              <TableCell className="text-center">
+                <span className="font-bold tabular-nums text-foreground">{project.readiness_score ?? 0}%</span>
+              </TableCell>
+              <TableCell className="text-xs font-medium tabular-nums text-muted-foreground">
+                {project.updated_at ? new Date(project.updated_at).toLocaleDateString('ar-SA-u-nu-latn') : '—'}
+              </TableCell>
+              <TableCell className="text-left">
+                <Button type="button" size="sm" onClick={() => onSelect(project)} className="gap-1.5 whitespace-nowrap font-bold">
+                  <Calculator className="size-3.5" /> فتح الحاسبة
+                </Button>
+              </TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    )}
+  </main>
+);
 
 export const RevenueCalculatorView: React.FC<RevenueCalculatorViewProps> = ({ setActiveTab }) => {
   const projectWorkspaceContext = useOptionalProjectWorkspace();
+  const loadProject = projectWorkspaceContext?.loadProject;
+  const { user, loading: authLoading } = useAuth();
+  const routeProjectId = getFinancialCalculatorProjectId(window.location.pathname);
+  const [projects, setProjects] = useState<CalculatorProject[]>([]);
+  const [isProjectsLoading, setIsProjectsLoading] = useState(true);
+  const [projectsError, setProjectsError] = useState<string | null>(null);
+  const [projectsReloadToken, setProjectsReloadToken] = useState(0);
+  const [selectedProjectId, setSelectedProjectId] = useState<string | null>(routeProjectId);
+  const [isProjectLoading, setIsProjectLoading] = useState(Boolean(routeProjectId));
+  const hydratedEstimateRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    if (authLoading) return;
+    if (!user?.id) {
+      return;
+    }
+
+    let cancelled = false;
+    const loadProjects = async () => {
+      setIsProjectsLoading(true);
+      setProjectsError(null);
+      const { data, error } = await supabase
+        .from('business_canvas')
+        .select('id, project_title, sector_label, current_stage, readiness_score, updated_at')
+        .eq('user_id', user.id)
+        .is('deleted_at', null)
+        .order('updated_at', { ascending: false })
+        .limit(50);
+
+      if (cancelled) return;
+      if (error) {
+        setProjectsError('تحقق من الاتصال ثم حاول مرة أخرى.');
+      } else {
+        setProjects((data || []) as CalculatorProject[]);
+      }
+      setIsProjectsLoading(false);
+    };
+
+    void loadProjects();
+    return () => {
+      cancelled = true;
+    };
+  }, [authLoading, projectsReloadToken, user?.id]);
+
+  useEffect(() => {
+    if (!routeProjectId || !loadProject || !user) return;
+
+    let cancelled = false;
+    void loadProject(routeProjectId).finally(() => {
+      if (!cancelled) setIsProjectLoading(false);
+    });
+
+    return () => {
+      cancelled = true;
+    };
+  }, [loadProject, routeProjectId, user]);
 
   // Calculator Model Type
   const [modelType, setModelType] = useState<'saas' | 'sales'>('saas');
@@ -35,7 +204,7 @@ export const RevenueCalculatorView: React.FC<RevenueCalculatorViewProps> = ({ se
 
   const [isSaved, setIsSaved] = useState(false);
 
-  // Calculations
+  // Calculations stay above the conditional project screens so the hook order remains stable.
   const metrics = useMemo(() => {
     if (modelType === 'saas') {
       const mrr = subscribers * pricePerMonth;
@@ -57,32 +226,100 @@ export const RevenueCalculatorView: React.FC<RevenueCalculatorViewProps> = ({ se
         netProfitAnnual: Math.round(netProfitAnnual),
         netMargin: Math.round(netMargin)
       };
-    } else {
-      const grossMonthlyRevenue = monthlyOrders * avgOrderValue;
-      const grossAnnualRevenue = grossMonthlyRevenue * 12;
-      const cogsMonthly = grossMonthlyRevenue * (cogsPercentage / 100);
-      const grossProfitMonthly = grossMonthlyRevenue - cogsMonthly;
-      const annualOpEx = monthlyExpense * 12;
-      const netProfitAnnual = Math.max(0, (grossProfitMonthly * 12) - annualOpEx);
-      const netMargin = grossAnnualRevenue > 0 ? ((netProfitAnnual / grossAnnualRevenue) * 100) : 0;
-
-      return {
-        mrr: Math.round(grossMonthlyRevenue),
-        arr: Math.round(grossAnnualRevenue),
-        ltv: Math.round(avgOrderValue * 2.5),
-        ltvCacRatio: 3.2,
-        paybackMonths: 1,
-        annualOpEx: Math.round(annualOpEx),
-        netProfitAnnual: Math.round(netProfitAnnual),
-        netMargin: Math.round(netMargin)
-      };
     }
+
+    const grossMonthlyRevenue = monthlyOrders * avgOrderValue;
+    const grossAnnualRevenue = grossMonthlyRevenue * 12;
+    const cogsMonthly = grossMonthlyRevenue * (cogsPercentage / 100);
+    const grossProfitMonthly = grossMonthlyRevenue - cogsMonthly;
+    const annualOpEx = monthlyExpense * 12;
+    const netProfitAnnual = Math.max(0, (grossProfitMonthly * 12) - annualOpEx);
+    const netMargin = grossAnnualRevenue > 0 ? ((netProfitAnnual / grossAnnualRevenue) * 100) : 0;
+
+    return {
+      mrr: Math.round(grossMonthlyRevenue),
+      arr: Math.round(grossAnnualRevenue),
+      ltv: Math.round(avgOrderValue * 2.5),
+      ltvCacRatio: 3.2,
+      paybackMonths: 1,
+      annualOpEx: Math.round(annualOpEx),
+      netProfitAnnual: Math.round(netProfitAnnual),
+      netMargin: Math.round(netMargin)
+    };
   }, [modelType, subscribers, pricePerMonth, churnRate, cac, monthlyExpense, monthlyOrders, avgOrderValue, cogsPercentage]);
 
+  const selectedProject = projects.find((project) => project.id === selectedProjectId) || null;
+  const activeProjectId = projectWorkspaceContext?.activeProjectId || null;
+  const isProjectReady = Boolean(selectedProjectId && activeProjectId === selectedProjectId && !isProjectLoading);
+
+  useEffect(() => {
+    if (!isProjectReady || !selectedProjectId || !projectWorkspaceContext || hydratedEstimateRef.current === selectedProjectId) return;
+
+    const savedEstimate = projectWorkspaceContext.workspace.financialEstimates?.[0];
+    hydratedEstimateRef.current = selectedProjectId;
+
+    queueMicrotask(() => {
+      if (!savedEstimate || hydratedEstimateRef.current !== selectedProjectId) return;
+      setModelType(savedEstimate.modelType);
+      if (typeof savedEstimate.subscribers === 'number') setSubscribers(savedEstimate.subscribers);
+      if (typeof savedEstimate.pricePerMonth === 'number') setPricePerMonth(savedEstimate.pricePerMonth);
+      if (typeof savedEstimate.churnRate === 'number') setChurnRate(savedEstimate.churnRate);
+      if (typeof savedEstimate.cac === 'number') setCac(savedEstimate.cac);
+      if (typeof savedEstimate.monthlyExpense === 'number') setMonthlyExpense(savedEstimate.monthlyExpense);
+      if (typeof savedEstimate.monthlyOrders === 'number') setMonthlyOrders(savedEstimate.monthlyOrders);
+      if (typeof savedEstimate.avgOrderValue === 'number') setAvgOrderValue(savedEstimate.avgOrderValue);
+      if (typeof savedEstimate.cogsPercentage === 'number') setCogsPercentage(savedEstimate.cogsPercentage);
+    });
+  }, [isProjectReady, projectWorkspaceContext, selectedProjectId]);
+
+  const handleSelectProject = (project: CalculatorProject) => {
+    setSelectedProjectId(project.id);
+    setIsProjectLoading(true);
+    hydratedEstimateRef.current = null;
+    setActiveTab?.('financial-calculator', { path: getFinancialCalculatorProjectPath(project.id) });
+  };
+
+  const handleChangeProject = () => {
+    setSelectedProjectId(null);
+    setIsProjectLoading(false);
+    hydratedEstimateRef.current = null;
+    setActiveTab?.('financial-calculator', { path: '/financial-calculator', replace: true });
+  };
+
+  if (authLoading) {
+    return <ProjectSelection projects={[]} isLoading error={null} onSelect={() => undefined} onRetry={() => undefined} onCreateProject={() => undefined} />;
+  }
+
+  if (!user) {
+    return <ProjectSelection projects={[]} isLoading={false} error="يجب تسجيل الدخول للوصول إلى مشاريعك وتقديراتها المالية." onSelect={() => undefined} onRetry={() => undefined} onCreateProject={() => setActiveTab?.('login')} />;
+  }
+
+  if (!selectedProjectId || !selectedProject) {
+    return (
+      <ProjectSelection
+        projects={projects}
+        isLoading={isProjectsLoading}
+        error={projectsError}
+        onSelect={handleSelectProject}
+        onRetry={() => setProjectsReloadToken((current) => current + 1)}
+        onCreateProject={() => setActiveTab?.('new-plan')}
+      />
+    );
+  }
+
+  if (isProjectLoading || !isProjectReady) {
+    return (
+      <div dir="rtl" className="flex min-h-[420px] items-center justify-center gap-2 text-sm font-bold text-muted-foreground">
+        <Loader2 className="size-5 animate-spin text-primary" /> جاري تحميل مساحة المشروع المالية...
+      </div>
+    );
+  }
+
   const handleSaveToWorkspace = () => {
+    if (!projectWorkspaceContext || !selectedProjectId || !isProjectReady || activeProjectId !== selectedProjectId) return;
     setIsSaved(true);
 
-    if (projectWorkspaceContext) {
+    {
       const { workspace, updateWorkspace } = projectWorkspaceContext;
       const existingEstimates = workspace.financialEstimates || [];
 
@@ -102,6 +339,12 @@ export const RevenueCalculatorView: React.FC<RevenueCalculatorViewProps> = ({ se
         netMargin: metrics.netMargin,
         feasibilityGrade: metrics.ltvCacRatio >= 3.0 ? 'ممتازة (3x+)' : 'تستدعي التحسين',
         savedAt: new Date().toISOString(),
+        subscribers,
+        pricePerMonth,
+        churnRate,
+        monthlyOrders,
+        avgOrderValue,
+        cogsPercentage,
       };
 
       const filtered = existingEstimates.filter((est) => est.modelType !== modelType);
@@ -142,6 +385,13 @@ export const RevenueCalculatorView: React.FC<RevenueCalculatorViewProps> = ({ se
 
       <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 mb-2">
         <div className="flex flex-col gap-3">
+          <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-muted-foreground">
+            <BriefcaseBusiness className="size-3.5 text-primary" />
+            <span>المشروع الحالي: <strong className="text-foreground">{selectedProject.project_title || 'مشروع بدون اسم'}</strong></span>
+            <Button type="button" variant="ghost" size="xs" onClick={handleChangeProject} className="h-7 rounded-md px-2 text-[11px] text-primary">
+              تغيير المشروع
+            </Button>
+          </div>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
             حاسبة الأرباح والمؤشرات المالية
           </h1>
@@ -182,6 +432,7 @@ export const RevenueCalculatorView: React.FC<RevenueCalculatorViewProps> = ({ se
             onClick={handleSaveToWorkspace}
             variant={isSaved ? "secondary" : "default"}
             size="sm"
+            disabled={!isProjectReady || isSaved}
             className="font-bold text-xs h-9 gap-1.5 shadow-2xs cursor-pointer"
           >
             {isSaved ? <CheckCircle2 className="size-4 text-emerald-600" /> : <Save className="size-4" />}
