@@ -722,7 +722,7 @@ function ProjectsTable({
       return;
     }
 
-    window.location.assign(getProjectEditPath(project.id));
+    window.location.assign(getProjectEditPath(project.id, project.modelType));
   };
 
   return (
@@ -773,7 +773,7 @@ function ProjectTableRow({
   onOpen: () => void;
 }) {
   const ProjectIcon = PROJECT_TYPE_META[project.type].icon;
-  const editHref = project.isMockExample ? null : getProjectEditPath(project.id);
+  const editHref = project.isMockExample ? null : getProjectEditPath(project.id, project.modelType);
 
   const formattedDate = project.lastEdited === 'مثال' || !project.lastEdited
     ? 'منذ يومين'
@@ -895,7 +895,7 @@ function ProjectsMobileList({
       return;
     }
 
-    window.location.assign(getProjectEditPath(project.id));
+    window.location.assign(getProjectEditPath(project.id, project.modelType));
   };
 
   return (
@@ -924,7 +924,7 @@ function ProjectsMobileList({
               </Button>
               {!project.id.startsWith('p') && !project.id.startsWith('example') ? (
                 <Button asChild variant="ghost" size="icon-sm" className="text-muted-foreground hover:text-primary rounded-lg">
-                  <a href={getProjectEditPath(project.id)} title="تعديل">
+                  <a href={getProjectEditPath(project.id, project.modelType)} title="تعديل">
                     <Pencil className="size-4" />
                   </a>
                 </Button>
@@ -981,7 +981,7 @@ function ProjectsMobileList({
 
           {!project.id.startsWith('p') && !project.id.startsWith('example') ? (
             <Button asChild className="w-full font-bold text-xs shadow-2xs rounded-lg h-9">
-              <a href={getProjectEditPath(project.id)}>فتح المشروع</a>
+              <a href={getProjectEditPath(project.id, project.modelType)}>فتح المشروع</a>
             </Button>
           ) : (
             <Button className="w-full font-bold text-xs shadow-2xs rounded-lg h-9" onClick={() => handleOpenProject(project)}>

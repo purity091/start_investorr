@@ -28,6 +28,7 @@ import {
   CloudCog,
   Settings2,
   Building2,
+  FolderKanban,
 } from 'lucide-react';
 import { cn } from '../../lib/utils';
 import '../ui/tooltip';
@@ -124,6 +125,7 @@ const ADMIN_TABS = [
 const QUICK_ACCESS: NavItemConfig[] = [
   { tab: 'home', label: 'الرئيسية', icon: Home, id: 'tour-home', iconColor: 'text-sky-500', tooltipText: 'اللوحة الرئيسية ونظرة عامة على نشاطك ومشاريعك الحالية' },
   { tab: 'my-plans', label: 'مشاريعي', icon: Layers, id: 'tour-projects', iconColor: 'text-indigo-500', tooltipText: 'استعراض كافة دراسات الجدوى ونماذج الأعمال المحفوظة في حسابك' },
+  { tab: 'workspace', label: 'مساحة المشروع', icon: FolderKanban, iconColor: 'text-emerald-500', tooltipText: 'اختيار مشروع وفتح مساحة العمل الخاصة به', active: (tab) => tab === 'workspace' || tab === 'project-workspace' },
   { tab: 'saved-market-items', label: 'المحفوظات', icon: Bookmark, iconColor: 'text-amber-500', tooltipText: 'مكتبة الأفكار والفرص التي قمت بتفضيلها وحفظها' },
 ];
 

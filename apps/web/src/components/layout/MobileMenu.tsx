@@ -177,6 +177,7 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({ isOpen, onClose, activeT
               <NavGroup title="الوصول السريع">
                 <MenuItem item={{ icon: Home, label: 'الرئيسية', tab: 'home' }} activeTab={activeTab} onNavigate={handleNavigate} />
                 <MenuItem item={{ icon: Briefcase, label: 'مشاريعي', tab: 'my-plans' }} activeTab={activeTab} onNavigate={handleNavigate} />
+                <MenuItem item={{ icon: Layers, label: 'مساحة المشروع', tab: 'workspace', active: (tab) => tab === 'workspace' || tab === 'project-workspace' }} activeTab={activeTab} onNavigate={handleNavigate} />
                 <MenuItem item={{ icon: Bookmark, label: 'المحفوظات', tab: 'saved-market-items' }} activeTab={activeTab} onNavigate={handleNavigate} />
               </NavGroup>
 

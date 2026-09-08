@@ -127,6 +127,7 @@ const BMCResultView = lazyNamedPage(() => import('../../features/results/BMCResu
 const LeanResultView = lazyNamedPage(() => import('../../features/results/LeanResultView'), 'LeanResultView');
 const BusinessModelCanvas = lazyNamedPage(() => import('../features/business/BusinessModelCanvas'), 'BusinessModelCanvas');
 const UnifiedWorkspace = lazyNamedPage(() => import('../../features/workspace/UnifiedWorkspace'), 'UnifiedWorkspace');
+const WorkspaceProjectSelector = lazyNamedPage(() => import('../../features/workspace/WorkspaceProjectSelector'), 'WorkspaceProjectSelector');
 const CompanyDeepDive = lazyNamedPage(() => import('../features/discovery/CompanyDeepDive'), 'CompanyDeepDive');
 const ProblemDeepDive = lazyNamedPage(() => import('../features/discovery/ProblemDeepDive'), 'ProblemDeepDive');
 const SavedMarketItems = lazyNamedPage(() => import('../features/discovery/SavedMarketItems'), 'SavedMarketItems');
@@ -430,7 +431,7 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
       case 'pricing':
         return <PricingPlans setActiveTab={setActiveTab} />;
       case 'workspace':
-        return <UnifiedWorkspace setActiveTab={setActiveTab} />;
+        return <WorkspaceProjectSelector setActiveTab={setActiveTab} />;
       case 'users-management':
         return <UsersManagement />;
       case 'admin-plans':
@@ -515,7 +516,7 @@ export const DashboardRouter: React.FC<DashboardRouterProps> = ({
         case 'project-results':
           return <ProjectResultsRouteWrapper setActiveTab={setActiveTab} />;
         case 'project-workspace':
-          return <ProjectWorkspaceRouteWrapper setActiveTab={setActiveTab} sections={sections} handleSectionUpdate={handleSectionUpdate} expandedSectionId={expandedSectionId} onSectionExpand={onSectionExpand} setPlanSections={setPlanSections} setSubTabLabel={setSubTabLabel} />;
+          return <ProjectWorkspaceRouteWrapper setActiveTab={setActiveTab} />;
         case 'project-bmc':
           return <ProjectBmcRouteWrapper setActiveTab={setActiveTab} />;
         case 'project-brand':
@@ -1085,13 +1086,7 @@ function ProjectResultsRouteWrapper({ setActiveTab }: { setActiveTab: (tab: stri
 }
 
 interface ProjectWorkspaceRouteWrapperProps {
-  setActiveTab: (tab: string) => void;
-  sections: PlanSection[];
-  handleSectionUpdate: (id: string, updates: Partial<PlanSection>) => void;
-  expandedSectionId: string | null;
-  onSectionExpand: (id: string | null) => void;
-  setPlanSections: (sections: PlanSection[]) => void;
-  setSubTabLabel: (label: string | null) => void;
+  setActiveTab: (tab: string, options?: { replace?: boolean; path?: string }) => void;
 }
 
 interface BrandDraft {
@@ -1102,16 +1097,9 @@ interface BrandDraft {
 
 function ProjectWorkspaceRouteWrapper({
   setActiveTab,
-  sections,
-  handleSectionUpdate,
-  expandedSectionId,
-  onSectionExpand,
-  setPlanSections,
-  setSubTabLabel,
 }: ProjectWorkspaceRouteWrapperProps) {
-  const { activeProjectId, loadProject } = useProjectWorkspace();
+  const { loadProject } = useProjectWorkspace();
   const routeProjectId = getProjectIdFromWorkspacePath(typeof window !== 'undefined' ? window.location.pathname : '');
-  const projectId = routeProjectId || activeProjectId;
 
   const [isLoading, setIsLoading] = React.useState(Boolean(routeProjectId));
 
@@ -1130,25 +1118,7 @@ function ProjectWorkspaceRouteWrapper({
     );
   }
 
-  return (
-    <NewPlan
-      key={`project-workspace-${projectId || 'missing'}`}
-      editProjectId={projectId || undefined}
-      onStart={(id) => id === 'easy' ? setActiveTab('strategic-dashboard') : setActiveTab('editor')}
-      onBuildPlan={() => setActiveTab('workspace')}
-      setSubTabLabel={typeof setSubTabLabel === 'function' ? setSubTabLabel : (() => {})}
-      fallbackEditor={(
-        <BusinessPlanEditor
-          sections={sections}
-          onSectionUpdate={handleSectionUpdate}
-          expandedSectionId={expandedSectionId}
-          onSectionExpand={onSectionExpand}
-          setActiveTab={setActiveTab}
-          onWorkspaceSync={setPlanSections}
-        />
-      )}
-    />
-  );
+  return <UnifiedWorkspace setActiveTab={setActiveTab} />;
 }
 
 function ProjectBmcRouteWrapper({ setActiveTab }: { setActiveTab: (tab: string) => void }) {

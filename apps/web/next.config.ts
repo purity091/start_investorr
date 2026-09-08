@@ -16,7 +16,7 @@ const contentSecurityPolicy = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "style-src-elem 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "img-src 'self' data: blob: https: https://mc.yandex.ru https://*.yandex.ru https://mc.yandex.com https://*.yandex.com",
-  "font-src 'self' data: https://fonts.gstatic.com",
+  "font-src 'self' data: https://fonts.gstatic.com https://cdn.svar.dev",
   "connect-src 'self' https://*.supabase.co wss://*.supabase.co https://api.dicebear.com https://images.unsplash.com https://mc.yandex.ru wss://mc.yandex.ru https://*.yandex.ru wss://*.yandex.ru https://mc.yandex.com wss://mc.yandex.com https://*.yandex.com wss://*.yandex.com",
   "media-src 'self' blob: https:",
   "frame-src 'self' https://mc.yandex.ru https://*.yandex.ru https://mc.yandex.com https://*.yandex.com",

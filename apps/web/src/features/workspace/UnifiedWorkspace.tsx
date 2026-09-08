@@ -1,25 +1,13 @@
 import React, { useMemo, useState } from 'react';
 import {
   ArrowLeft,
-  BookOpen,
-  Building2,
-  Calculator,
   Check,
   CheckCircle2,
-  Compass,
   Edit3,
-  FileText,
   FolderKanban,
-  Globe,
-  Heart,
-  LayoutGrid,
-  Lightbulb,
   ListChecks,
-  Palette,
   Rocket,
-  Search,
   Target,
-  Zap,
 } from 'lucide-react';
 
 import { Badge } from '@/components/ui/Badge';
@@ -29,14 +17,27 @@ import { cn } from '@/lib/utils';
 import { useProjectWorkspace } from './ProjectWorkspaceContext';
 import type { WorkspaceJourneyStage } from '@/types';
 import { getFinancialCalculatorProjectPath, getFirst90DaysProjectPath } from '@/utils/routes';
+import { getProjectEditPath } from './workspaceNavigation';
 
-const STAGES: Array<{ id: WorkspaceJourneyStage; label: string }> = [
-  { id: 'discovery', label: 'اكتشاف' },
-  { id: 'analysis', label: 'تحليل' },
-  { id: 'decision', label: 'قرار' },
-  { id: 'planning', label: 'تخطيط' },
-  { id: 'execution', label: 'تنفيذ' },
+type WorkspacePhase = 'build' | 'planning' | 'execution';
+
+const STAGES: Array<{ id: WorkspacePhase; label: string }> = [
+  { id: 'build', label: 'بناء المشروع' },
+  { id: 'planning', label: 'التخطيط' },
+  { id: 'execution', label: 'التنفيذ' },
 ];
+
+const PHASE_STAGES: Record<WorkspacePhase, WorkspaceJourneyStage> = {
+  build: 'decision',
+  planning: 'planning',
+  execution: 'execution',
+};
+
+const getWorkspacePhase = (stage: WorkspaceJourneyStage): WorkspacePhase => {
+  if (stage === 'execution') return 'execution';
+  if (stage === 'planning') return 'planning';
+  return 'build';
+};
 
 const STAGE_DETAILS: Record<WorkspaceJourneyStage, { title: string; description: string }> = {
   discovery: {
@@ -61,73 +62,6 @@ const STAGE_DETAILS: Record<WorkspaceJourneyStage, { title: string; description:
   },
 };
 
-type WorkspaceNavItem = {
-  tab: string;
-  label: string;
-  icon: React.ElementType;
-};
-
-type WorkspaceNavGroup = {
-  title: string;
-  icon: React.ElementType;
-  items: WorkspaceNavItem[];
-};
-
-const NAV_GROUPS: WorkspaceNavGroup[] = [
-  {
-    title: 'الوصول السريع',
-    icon: FolderKanban,
-    items: [
-      { tab: 'my-plans', label: 'مشاريعي', icon: FolderKanban },
-      { tab: 'saved-market-items', label: 'المحفوظات', icon: ListChecks },
-    ],
-  },
-  {
-    title: 'أفكار مشاريع',
-    icon: Lightbulb,
-    items: [
-      { tab: 'project-ideas', label: 'كل الأفكار', icon: Lightbulb },
-      { tab: 'proven-projects', label: 'أفكار ناجحة', icon: CheckCircle2 },
-      { tab: 'saas-ideas', label: 'أفكار SaaS', icon: Zap },
-      { tab: 'market-discovery', label: 'استكشاف السوق', icon: Search },
-    ],
-  },
-  {
-    title: 'بناء دراسة جدوى مشروع',
-    icon: FileText,
-    items: [
-      { tab: 'new-plan-family', label: 'النموذج السهل', icon: Heart },
-      { tab: 'new-plan-pro', label: 'النموذج الاحترافي', icon: Zap },
-      { tab: 'new-plan-mit24', label: 'MIT 24 Steps', icon: Rocket },
-      { tab: 'new-plan-bmc', label: 'نموذج العمل BMC', icon: LayoutGrid },
-      { tab: 'new-plan-lean', label: 'Lean Startup', icon: Compass },
-    ],
-  },
-  {
-    title: 'تنفيذ دراسة الجدوى',
-    icon: Rocket,
-    items: [
-      { tab: 'editor', label: 'محرر دراسة الجدوى', icon: FileText },
-      { tab: 'financial-calculator', label: 'حاسبة الأرباح والمؤشرات', icon: Calculator },
-      { tab: 'first-90-days', label: 'تخطيط تنفيذ المشروع', icon: ListChecks },
-      { tab: 'startup-financing', label: 'شركات تمويل المشاريع', icon: Building2 },
-    ],
-  },
-  {
-    title: 'ملحقات المشروع',
-    icon: Palette,
-    items: [
-      { tab: 'unicorn-benchmark', label: 'رادار اليونيكورن', icon: Globe },
-      { tab: 'brand-identity', label: 'الهوية البصرية', icon: Palette },
-    ],
-  },
-  {
-    title: 'المركز المعرفي',
-    icon: BookOpen,
-    items: [{ tab: 'platform-academy', label: 'أكاديمية المنصة', icon: BookOpen }],
-  },
-];
-
 function getNextStep(
   stage: WorkspaceJourneyStage,
   validationScore: number,
@@ -144,7 +78,7 @@ function getNextStep(
         }
       : {
           title: 'راجع خطة التنفيذ التالية',
-          description: 'لا توجد مهمة معلقة واضحة؛ راجع خطة 30-60-90 وحدد أقرب إنجاز قابل للقياس.',
+          description: 'لا توجد مهمة معلقة واضحة؛ راجع خطة التنفيذ وحدد أقرب إنجاز قابل للقياس.',
           actionLabel: 'فتح تخطيط التنفيذ',
           targetTab: 'first-90-days',
         };
@@ -170,17 +104,19 @@ function getNextStep(
 export const UnifiedWorkspace: React.FC<{
   setActiveTab: (tab: string, options?: { replace?: boolean; path?: string }) => void;
 }> = ({ setActiveTab }) => {
-  const { workspace, updateProfile, activeProjectId } = useProjectWorkspace();
+  const { workspace, updateProfile, setStage, activeProjectId } = useProjectWorkspace();
   const [isEditingName, setIsEditingName] = useState(false);
   const [projectNameInput, setProjectNameInput] = useState(workspace.profile.name || '');
 
   const projectName = workspace.profile.name || 'المشروع النشط الحالي';
   const stage = workspace.currentStage || 'discovery';
+  const currentPhase = getWorkspacePhase(stage);
   const stageDetails = STAGE_DETAILS[stage];
-  const currentStageIndex = STAGES.findIndex((item) => item.id === stage);
+  const currentStageIndex = STAGES.findIndex((item) => item.id === currentPhase);
   const sections = workspace.planSections || [];
   const completedSections = sections.filter((item) => item.content && item.content.trim().length > 30).length;
   const totalSections = sections.length || 10;
+  const projectBuildMode = workspace.feasibilityModelType || Object.keys(workspace.feasibilityModels || {})[0] || null;
   const executionTasks = [
     ...(workspace.execution.autoTasks || []),
     ...(workspace.execution.firstCustomerSprint || []),
@@ -198,12 +134,25 @@ export const UnifiedWorkspace: React.FC<{
       return;
     }
 
+    if (tab === 'editor') {
+      setActiveTab('project-edit', { path: getProjectEditPath(activeProjectId, projectBuildMode) });
+      return;
+    }
+
     const path = tab === 'financial-calculator'
       ? getFinancialCalculatorProjectPath(activeProjectId)
       : tab === 'first-90-days'
         ? getFirst90DaysProjectPath(activeProjectId)
         : undefined;
     setActiveTab(tab, path ? { path } : undefined);
+  };
+
+  const handlePhaseChange = (phase: WorkspacePhase) => {
+    setStage(PHASE_STAGES[phase]);
+
+    if (phase === 'build' && activeProjectId) {
+      setActiveTab('project-edit', { path: getProjectEditPath(activeProjectId, projectBuildMode) });
+    }
   };
 
   const handleSaveProjectName = () => {
@@ -246,7 +195,7 @@ export const UnifiedWorkspace: React.FC<{
             </div>
           )}
         </div>
-        <Button onClick={() => setActiveTab('my-plans')} variant="outline" size="sm" className="w-full shrink-0 gap-2 border-0 bg-muted/40 font-bold text-xs sm:w-auto">
+        <Button onClick={() => setActiveTab('workspace')} variant="outline" size="sm" className="w-full shrink-0 gap-2 border-0 bg-muted/40 font-bold text-xs sm:w-auto">
           <FolderKanban className="size-4 text-primary" /> تغيير المشروع
         </Button>
       </header>
@@ -265,20 +214,26 @@ export const UnifiedWorkspace: React.FC<{
               </div>
             </div>
 
-            <div className="grid grid-cols-5 gap-1.5 sm:gap-2">
+            <div className="grid grid-cols-3 gap-1.5 sm:gap-2">
               {STAGES.map((item, index) => {
-                const isCurrent = item.id === stage;
+                const isCurrent = item.id === currentPhase;
                 const isCompleted = index < currentStageIndex;
                 return (
-                  <div key={item.id} className="space-y-1 text-center">
+                  <button
+                    key={item.id}
+                    type="button"
+                    onClick={() => handlePhaseChange(item.id)}
+                    aria-pressed={isCurrent}
+                    className="group space-y-1 rounded-xl px-1 py-1 text-center transition-colors hover:bg-primary/5"
+                  >
                     <div className={cn(
                       'mx-auto flex size-6 items-center justify-center rounded-full text-[10px] font-black',
                       isCurrent ? 'bg-primary text-primary-foreground' : isCompleted ? 'bg-emerald-500/15 text-emerald-700' : 'bg-muted text-muted-foreground',
                     )}>
                       {isCompleted ? <CheckCircle2 className="size-3.5" /> : index + 1}
                     </div>
-                    <span className={cn('text-[10px] font-bold', isCurrent ? 'text-primary' : 'text-muted-foreground')}>{item.label}</span>
-                  </div>
+                    <span className={cn('text-[10px] font-bold', isCurrent ? 'text-primary' : 'text-muted-foreground group-hover:text-primary')}>{item.label}</span>
+                  </button>
                 );
               })}
             </div>
@@ -326,39 +281,6 @@ export const UnifiedWorkspace: React.FC<{
             </div>
           </CardContent>
         </Card>
-      </section>
-
-      <section className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-        {NAV_GROUPS.map((group) => {
-          const GroupIcon = group.icon;
-          return (
-            <Card key={group.title} className="border-0 bg-card shadow-2xs">
-              <CardHeader className="flex flex-row items-center justify-between p-3.5 pb-2">
-                <CardTitle className="flex items-center gap-2 text-sm font-black">
-                  <GroupIcon className="size-4 text-primary" /> {group.title}
-                </CardTitle>
-                <span className="text-[10px] font-bold text-muted-foreground">{group.items.length} روابط</span>
-              </CardHeader>
-              <CardContent className="grid gap-1 p-3.5 pt-1">
-                {group.items.map((item) => {
-                  const ItemIcon = item.icon;
-                  return (
-                    <button
-                      key={item.tab}
-                      type="button"
-                      onClick={() => navigateToProjectTool(item.tab)}
-                      className="flex min-h-9 items-center gap-2 rounded-lg bg-muted/30 px-2.5 text-right text-xs font-bold text-foreground transition-colors hover:bg-primary/10 hover:text-primary"
-                    >
-                      <ItemIcon className="size-3.5 shrink-0 text-muted-foreground" />
-                      <span className="min-w-0 flex-1 truncate">{item.label}</span>
-                      <ArrowLeft className="size-3.5 shrink-0 text-muted-foreground" />
-                    </button>
-                  );
-                })}
-              </CardContent>
-            </Card>
-          );
-        })}
       </section>
 
       <Card className="border-0 bg-card shadow-2xs">

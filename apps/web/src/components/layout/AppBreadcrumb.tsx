@@ -32,6 +32,8 @@ interface BreadcrumbNode {
 interface AppBreadcrumbProps {
   activeTab: string;
   subTabLabel?: string | null;
+  projectName?: string | null;
+  projectBuildTab?: string | null;
   setActiveTab: (tab: string) => void;
 }
 
@@ -227,7 +229,12 @@ function getTabLabel(activeTab: string, subTabLabel?: string | null) {
 
 export const getAppTabLabel = getTabLabel;
 
-function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): BreadcrumbNode[] {
+function getBreadcrumbNodes(
+  activeTab: string,
+  subTabLabel?: string | null,
+  projectName?: string | null,
+  projectBuildTab?: string | null,
+): BreadcrumbNode[] {
   const currentLabel = getTabLabel(activeTab, subTabLabel);
 
   if (activeTab === 'home') {
@@ -301,11 +308,21 @@ function getBreadcrumbNodes(activeTab: string, subTabLabel?: string | null): Bre
   ]);
 
   if (studyBuildTabs.has(activeTab)) {
-    return [
+    const nodes: BreadcrumbNode[] = [
       { label: 'الرئيسية', tab: 'home' },
       { label: 'بناء دراسة جدوى مشروع', tab: 'new-plan' },
       { label: currentLabel, tab: activeTab },
     ];
+
+    if (activeTab === 'project-edit' && projectName?.trim()) {
+      nodes.push({ label: projectName.trim() });
+    }
+
+    if (activeTab === 'project-edit' && projectBuildTab) {
+      nodes[2].tab = projectBuildTab;
+    }
+
+    return nodes;
   }
 
   // Market Sector Discovery & Sector Dashboards
@@ -433,8 +450,8 @@ function formatDashboardLabel(tab: string) {
     .join(' ');
 }
 
-export function AppBreadcrumb({ activeTab, subTabLabel, setActiveTab }: AppBreadcrumbProps) {
-  const nodes = getBreadcrumbNodes(activeTab, subTabLabel);
+export function AppBreadcrumb({ activeTab, subTabLabel, projectName, projectBuildTab, setActiveTab }: AppBreadcrumbProps) {
+  const nodes = getBreadcrumbNodes(activeTab, subTabLabel, projectName, projectBuildTab);
 
   return (
     <div dir="rtl" className="block bg-background px-3 py-1.5 shadow-2xs sm:px-6 sm:py-2 lg:px-8">

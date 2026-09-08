@@ -30,6 +30,27 @@ const normalizeTab = (tab: string) => {
   return TAB_ALIASES[tab] || tab;
 };
 
+const getProjectBuildTab = (mode?: string | null) => {
+  switch (mode) {
+    case 'family':
+      return 'new-plan-family';
+    case 'easy':
+    case 'pro':
+    case 'professional':
+      return 'new-plan-pro';
+    case 'mit24':
+    case 'mit':
+      return 'new-plan-mit24';
+    case 'bmc':
+      return 'new-plan-bmc';
+    case 'lean':
+    case 'lean_startup':
+      return 'new-plan-lean';
+    default:
+      return null;
+  }
+};
+
 /** Public routes accessible without logging in */
 const PUBLIC_TABS = new Set([
   'landing',
@@ -54,6 +75,13 @@ const getCurrentPath = () => `${window.location.pathname}${window.location.searc
 const getLoginPath = (targetPath: string) => `/login?next=${encodeURIComponent(targetPath)}`;
 const shouldCollapseSidebar = (tab: string) =>
   window.innerWidth < 1024 || tab === 'project-edit' || tab.startsWith('new-plan-') || tab.startsWith('study-example-');
+
+const getNavigationPath = (tab: string) => {
+  const path = getTabPath(tab, window.location.pathname);
+  return tab === 'project-edit' && path === window.location.pathname && window.location.search
+    ? `${path}${window.location.search}`
+    : path;
+};
 
 const AppShell: React.FC = () => {
   const { session, user: authUser, profile, loading: authLoading } = useAuth();
@@ -90,12 +118,18 @@ const AppShell: React.FC = () => {
   const [selectedCompanyId, setSelectedCompanyId] = useState<string | undefined>(undefined);
   const { workspace, setPlanSections, setStage, flushWorkspace } = useProjectWorkspace();
   const sections = workspace.planSections;
+  const projectBuildMode = activeTab === 'project-edit'
+    ? new URLSearchParams(window.location.search).get('mode')
+      || workspace.feasibilityModelType
+      || Object.keys(workspace.feasibilityModels || {})[0]
+    : null;
+  const projectBuildTab = getProjectBuildTab(projectBuildMode);
 
   const requiresAuth = !isPublicTab(activeTab);
 
   const setActiveTab = (tab: string, options?: { replace?: boolean; path?: string }) => {
     let nextTab = normalizeTab(tab || DEFAULT_TAB);
-    let nextPath = options?.path || getTabPath(nextTab, window.location.pathname);
+    let nextPath = options?.path || getNavigationPath(nextTab);
 
     // Route Protection
     if (!session && !isPublicTab(nextTab)) {
@@ -135,7 +169,7 @@ const AppShell: React.FC = () => {
       }
       if (session && isAdminTab(nextTab) && profile?.role !== 'admin') {
         nextTab = DEFAULT_TAB;
-        window.history.replaceState({ tab: nextTab }, '', getTabPath(nextTab, window.location.pathname));
+        window.history.replaceState({ tab: nextTab }, '', getNavigationPath(nextTab));
         setSubTabLabel(null);
         setActiveTabState(nextTab);
         if (shouldCollapseSidebar(nextTab)) setIsSidebarCollapsed(true);
@@ -152,8 +186,8 @@ const AppShell: React.FC = () => {
 
   useEffect(() => {
     localStorage.setItem('khotta_active_tab', activeTab);
-    const expectedPath = getTabPath(activeTab, window.location.pathname);
-    if (window.location.pathname !== expectedPath) {
+    const expectedPath = getNavigationPath(activeTab);
+    if (getCurrentPath() !== expectedPath) {
       window.history.replaceState({ tab: activeTab }, '', expectedPath);
     }
   }, [activeTab]);
@@ -165,7 +199,7 @@ const AppShell: React.FC = () => {
       let nextTab = normalizeTab(detail.tab);
       let nextPath = detail.tab === nextTab && detail.path
         ? detail.path
-        : getTabPath(nextTab, window.location.pathname);
+        : getNavigationPath(nextTab);
 
       if (!session && !isPublicTab(nextTab)) {
         window.location.replace(getLoginPath(nextPath));
@@ -177,7 +211,7 @@ const AppShell: React.FC = () => {
         nextPath = getTabPath(nextTab, window.location.pathname);
       }
 
-      if (window.location.pathname !== nextPath) {
+      if (getCurrentPath() !== nextPath) {
         window.history.pushState({ tab: nextTab }, '', nextPath);
       }
       setSubTabLabel(null);
@@ -288,6 +322,8 @@ const AppShell: React.FC = () => {
             <AppBreadcrumb
               activeTab={activeTab}
               subTabLabel={subTabLabel}
+              projectName={activeTab === 'project-edit' ? workspace.profile.name : null}
+              projectBuildTab={projectBuildTab}
               setActiveTab={setActiveTab}
             />
 

@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { ArrowLeft, CheckCircle2, Star, Target, Zap, Beaker, PieChart, ArrowRightCircle, Lightbulb, Users, Workflow, LayoutGrid, Clock, Rocket, Sparkles } from 'lucide-react';
+import { ArrowLeft, CheckCircle2, Star, Target, Zap, Beaker, PieChart, ArrowRightCircle, Lightbulb, Users, Workflow, LayoutGrid, Clock, Rocket } from 'lucide-react';
 
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
@@ -10,6 +10,18 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
 import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
+import { StudyBuildHeader } from '@/components/features/business/StudyBuildHeader';
+
+const LEAN_STEP_TITLES = [
+  'صياغة فكرة المشروع',
+  'تحديد المشكلة والعميل',
+  'بناء الفرضيات',
+  'ترتيب الفرضيات',
+  'اختيار طريقة الاختبار',
+  'تسجيل نتائج التجربة',
+  'تحليل النتائج',
+  'قرار الاستمرار أو التعديل',
+];
 
 const Label = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => (
   <label className={`text-sm font-medium leading-none peer-disabled:cursor-not-allowed peer-disabled:opacity-70 ${className}`}>
@@ -155,20 +167,19 @@ export default function LeanStartupWizard() {
 
   return (
     <div className="min-h-screen bg-background" dir="rtl">
-      {/* Progress Header */}
-      <div className="bg-card border-b sticky top-0 z-10">
-        <div className="max-w-4xl mx-auto px-3 py-2.5 sm:px-4 sm:py-4 flex items-center justify-between">
-          <div className="flex items-center gap-2 sm:gap-3">
-            <Badge variant="secondary" className="bg-primary/10 text-primary text-xs">Lean Startup</Badge>
-            <h1 className="font-bold text-foreground text-xs sm:text-base">دورة البناء والتعلم (Build-Measure-Learn)</h1>
-          </div>
-          <div className="text-xs sm:text-sm font-semibold text-muted-foreground flex items-center gap-2">
-            مرحلة {step} من 8
-          </div>
-        </div>
-        <div className="h-1 bg-muted w-full">
-          <div className="h-full bg-primary transition-all duration-500" style={{ width: `${(step / 8) * 100}%` }} />
-        </div>
+      <div className="mx-auto w-full max-w-7xl px-2.5 pt-2.5 sm:px-4 sm:pt-4">
+        <StudyBuildHeader
+          projectName={workspace.profile.name || idea.name}
+          sector={workspace.profile.sectorLabel || workspace.profile.sectorGroup}
+          market={workspace.profile.countryLabel}
+          modelLabel="Lean Startup"
+          studyLabel="منهجية البناء والقياس والتعلم"
+          completedCount={Math.max(0, step - 1)}
+          totalSteps={8}
+          progress={Math.round((Math.max(0, step - 1) / 8) * 100)}
+          currentStepNumber={step}
+          currentStepLabel={LEAN_STEP_TITLES[step - 1]}
+        />
       </div>
 
       <div className="max-w-3xl mx-auto px-2.5 py-3.5 sm:px-4 sm:py-8">

@@ -1,5 +1,29 @@
-export const getProjectEditPath = (projectId: string) =>
-  `/projects/${encodeURIComponent(projectId)}/edit`;
+const normalizeProjectBuildMode = (mode?: string | null) => {
+  switch (mode) {
+    case 'family':
+      return 'family';
+    case 'easy':
+    case 'pro':
+    case 'professional':
+      return 'easy';
+    case 'mit24':
+    case 'mit':
+      return 'mit24';
+    case 'bmc':
+      return 'bmc';
+    case 'lean':
+    case 'lean_startup':
+      return 'lean';
+    default:
+      return null;
+  }
+};
+
+export const getProjectEditPath = (projectId: string, mode?: string | null) => {
+  const path = `/projects/${encodeURIComponent(projectId)}/edit`;
+  const normalizedMode = normalizeProjectBuildMode(mode);
+  return normalizedMode ? `${path}?mode=${normalizedMode}` : path;
+};
 
 export const getProjectResultsPath = (projectId: string) =>
   `/projects/${encodeURIComponent(projectId)}/results`;

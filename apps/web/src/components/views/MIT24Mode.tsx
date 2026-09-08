@@ -18,13 +18,15 @@ import {
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card } from '@/components/ui/Card';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '@/components/ui/tooltip';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { Textarea } from '@/components/ui/textarea';
 import { cn } from '@/lib/utils';
 import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
 import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
+import { StudyBuildHeader } from '@/components/features/business/StudyBuildHeader';
+import { StudyBuildTabsList } from '@/components/features/business/StudyBuildTabsList';
 
 type Step = {
   id: number;
@@ -366,66 +368,40 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
 
   return (
     <div dir="rtl" className="flex w-full flex-col gap-4 px-2 py-2 sm:px-4 lg:px-6">
-      {/* Compact Header Card - Borderless */}
-      <div className="rounded-2xl border-0 bg-card p-4 sm:p-5 shadow-2xs space-y-3.5">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="space-y-1 text-right">
-            <h1 className="text-base sm:text-xl font-bold text-foreground tracking-tight">
-              منهجية MIT الـ 24 خطوة لبناء المشاريع الريادية
-            </h1>
-            <p className="text-xs text-muted-foreground font-medium">
-              مسار منظم مبني على إطار MIT العالمي عبر 6 مراحل تفاعلية.
-            </p>
-          </div>
-
-          <div className="flex items-center gap-2.5 shrink-0 flex-wrap">
-            <div className="flex items-center gap-2 rounded-xl bg-muted/60 px-3.5 py-1.5 text-xs font-semibold">
-              <span className="text-muted-foreground">الإنجاز:</span>
-              <span className="text-emerald-600 dark:text-emerald-400 font-bold">{filledCount}/{totalSteps}</span>
-              <span className="text-primary font-bold">({completion}%)</span>
-            </div>
-          </div>
-        </div>
-
-        {/* Slim Progress Bar */}
-        <div className="h-1.5 w-full overflow-hidden rounded-full bg-muted/50">
-          <div
-            className="h-full rounded-full bg-primary transition-all duration-300"
-            style={{ width: `${completion}%` }}
-          />
-        </div>
-      </div>
+      <StudyBuildHeader
+        projectName={workspace.profile.name}
+        sector={workspace.profile.sectorLabel || workspace.profile.sectorGroup}
+        market={workspace.profile.countryLabel}
+        modelLabel="منهجية MIT الـ24 خطوة"
+        studyLabel="بناء المشاريع الريادية"
+        completedCount={filledCount}
+        totalSteps={totalSteps}
+        progress={completion}
+        currentStepNumber={currentPhaseId}
+        currentStepTotal={PHASES.length}
+        currentStepLabel={currentPhase.shortLabel}
+        currentStepPrefix="المرحلة"
+      />
 
       {/* Main Tabs Container */}
       <Tabs value={activePhaseTab} onValueChange={setActivePhaseTab} dir="rtl" className="w-full space-y-4 sm:space-y-6">
         {/* Phase Tabs Switcher - clear horizontal navigation */}
-        <TabsList className="flex h-auto w-full max-w-full justify-start gap-4 overflow-x-auto rounded-none bg-transparent px-0 pt-2 pb-1 text-right scrollbar-none sm:gap-6">
-          {PHASES.map((phase) => {
+        <StudyBuildTabsList
+          items={PHASES.map((phase) => {
             const progress = phaseProgress(phase);
-            const tabKey = `phase-${phase.id}`;
-            const Icon = phase.icon;
             const isCompleted = progress.filled === phase.steps.length;
 
-            return (
-              <TabsTrigger
-                key={phase.id}
-                value={tabKey}
-                className={cn(
-                  "relative flex h-auto shrink-0 items-center gap-2 rounded-none border-0 px-0 pb-3 text-[11px] font-bold whitespace-nowrap text-muted-foreground shadow-none transition-all after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-sky-500 after:opacity-0 after:transition-opacity hover:bg-transparent hover:text-foreground sm:text-sm",
-                  "data-[state=active]:bg-transparent data-[state=active]:text-sky-600 data-[state=active]:shadow-none dark:data-[state=active]:text-sky-400",
-                  "data-[state=active]:after:opacity-100"
-                )}
-              >
-                <Icon className="size-4 shrink-0" />
-                <span>{phase.shortLabel}</span>
-                <span className="text-[10px] font-semibold opacity-70">{progress.filled}/{phase.steps.length}</span>
-                {isCompleted ? (
-                  <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                ) : null}
-              </TabsTrigger>
-            );
+            return {
+              value: `phase-${phase.id}`,
+              label: phase.shortLabel,
+              icon: phase.icon,
+              meta: `${progress.filled}/${phase.steps.length}`,
+              indicator: isCompleted ? (
+                <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              ) : null,
+            };
           })}
-        </TabsList>
+        />
 
         {/* Tab Content for Each Phase */}
         {PHASES.map((phase) => (
@@ -441,8 +417,8 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
               </div>
             </div>
 
-            {/* Phase Steps Grid - Borderless Compact Cards */}
-            <div className="space-y-3.5">
+            {/* Phase Steps Grid - two-column layout on wider screens */}
+            <div className="grid grid-cols-1 items-start gap-4 md:grid-cols-2 lg:gap-5">
               {phase.steps.map((step) => {
                 const value = getValue(step.id);
                 const isFilled = value.trim().length > 0;
@@ -450,7 +426,7 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
                 return (
                   <Card
                     key={step.id}
-                    className="border-0 bg-card p-4 sm:p-5 rounded-2xl shadow-2xs space-y-3 transition-all"
+                    className="border-0 bg-card p-4 sm:p-5 rounded-2xl shadow-2xs space-y-4 transition-all"
                   >
                     {/* Step Header with Inline Tooltip */}
                     <div className="flex items-center justify-between gap-3 flex-wrap">
@@ -500,7 +476,7 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
 
                     {/* Step Input Textarea with ChatGPT Helper */}
                     <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2 flex-wrap">
+                      <div className="flex items-center justify-between gap-2 flex-wrap rounded-xl bg-muted/30 px-3 py-2">
                         <span className="text-xs font-bold text-foreground">الإجابة والتحليل المستهدف:</span>
                         <AIPromptHelper
                           sectionTitle={phase.label}
@@ -522,8 +498,10 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
                         value={value}
                         onChange={(e) => setValue(step.id, e.target.value)}
                         placeholder={step.placeholder}
-                        rows={3}
-                        className="min-h-24 w-full resize-y rounded-xl border-0 bg-muted/30 focus:bg-background p-3.5 text-xs sm:text-sm font-medium leading-relaxed text-foreground transition-all shadow-2xs focus:outline-none focus:ring-2 focus:ring-primary/20 placeholder:text-muted-foreground/60"
+                        id={`mit-step-${step.id}`}
+                        aria-label={step.title}
+                        rows={4}
+                        className="min-h-32 w-full resize-y rounded-xl border-0 bg-muted/50 px-4 py-3.5 text-sm font-medium leading-7 text-foreground shadow-2xs transition-colors hover:bg-muted/70 focus:bg-background focus:outline-none focus:ring-2 focus:ring-primary/25 placeholder:text-muted-foreground/80"
                       />
                       {isFilled && (
                         <div className="mt-2.5 rounded-xl border-0 bg-muted/30 p-3">
@@ -580,7 +558,7 @@ export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) 
       </Tabs>
 
       {/* Floating Sticky Auto-Save Visual Notification */}
-      <div className="fixed bottom-5 left-5 z-50 hidden sm:flex items-center gap-2.5 rounded-2xl border-0 bg-card/95 p-3 px-4 shadow-lg backdrop-blur-md transition-all">
+      <div className="fixed bottom-[15.5rem] left-4 z-50 hidden max-w-[calc(100vw-2rem)] sm:left-5 sm:flex sm:items-center sm:gap-2.5 sm:rounded-2xl sm:bg-card/95 sm:p-3 sm:px-4 sm:shadow-lg sm:backdrop-blur-md transition-all lg:bottom-[10rem] lg:left-6">
         <SaveStatusBadge status={saveStatus} lastSaved={lastSaved} />
         <span className="text-xs font-semibold text-foreground bg-muted/60 px-2.5 py-1 rounded-lg">
           إجاباتك محفوظة تلقائياً

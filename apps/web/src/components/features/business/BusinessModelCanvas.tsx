@@ -36,6 +36,7 @@ import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContex
 import { getProjectEditPath } from '@/features/workspace/workspaceNavigation';
 import { AIPromptHelper } from './AIPromptHelper';
 import { FormattedStudyContent } from '../../ui/FormattedStudyContent';
+import { StudyBuildHeader } from '@/components/features/business/StudyBuildHeader';
 
 type CanvasKey =
   | 'customerSegments'
@@ -355,19 +356,6 @@ function createProject(index: number): BmcProject {
   };
 }
 
-function countAnswered(data: BmcData) {
-  return Object.values(data).reduce(
-    (sum, questions) => sum + questions.filter((item) => item.answer.trim().length > 0).length,
-    0
-  );
-}
-
-function getProjectHealth(project: BmcProject) {
-  const answered = countAnswered(project.data);
-  const total = Object.values(project.data).reduce((sum, items) => sum + items.length, 0);
-  return Math.round((answered / total) * 100);
-}
-
 function ProjectSwitchItem({
   project,
   active,
@@ -585,9 +573,11 @@ export const BusinessModelCanvas: React.FC<{
     return activeProject.data[currentBlock];
   }, [activeProject, currentBlock]);
 
-  const answeredQuestions = activeProject ? countAnswered(activeProject.data) : 0;
-  const totalQuestions = activeProject ? Object.values(activeProject.data).reduce((sum, items) => sum + items.length, 0) : 0;
-  const readiness = activeProject ? getProjectHealth(activeProject) : 0;
+  const blockKeys = Object.keys(BLOCK_META) as CanvasKey[];
+  const completedBlocks = activeProject
+    ? blockKeys.filter((block) => activeProject.data[block].some((item) => item.answer.trim().length > 0)).length
+    : 0;
+  const currentBlockIndex = currentBlock ? blockKeys.indexOf(currentBlock) : 0;
 
   const updateActiveProject = (updater: (project: BmcProject) => BmcProject) => {
     if (!activeProject) return;
@@ -628,7 +618,7 @@ export const BusinessModelCanvas: React.FC<{
       },
     }));
     await flushWorkspace();
-    window.location.assign(getProjectEditPath(projectId));
+    window.location.assign(getProjectEditPath(projectId, 'bmc'));
   };
 
   const handleBriefFieldChange = (key: keyof ProjectBrief, value: string) => {
@@ -676,27 +666,21 @@ export const BusinessModelCanvas: React.FC<{
       <div className="flex w-full flex-col gap-3 sm:gap-4">
         <TooltipProvider>
           <section className="bg-background px-0 py-1">
-            <div className="flex flex-col gap-2.5 xl:flex-row xl:items-center xl:justify-between">
-              <div className="min-w-0 text-right">
-                <div className="flex items-center gap-2">
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button variant="ghost" size="icon" className="size-6">
-                        <HelpCircle size={14} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="max-w-sm text-right leading-5 text-xs">
-                      كل قسم في المخطط يفتح أسئلته داخل نافذة منظمة. استخدم الصفحة لتعديل المخطط، وليس لقراءة شرح طويل قبل الوصول إليه.
-                    </TooltipContent>
-                  </Tooltip>
-                  <h1 className="text-xl font-bold tracking-tight text-foreground sm:text-2xl">بناء نموذج العمل BMC</h1>
-                </div>
-                <p className="mt-0.5 text-xs sm:text-sm text-muted-foreground">
-                  {activeProject?.brief.name || 'مشروع بدون اسم'} · {answeredQuestions}/{totalQuestions} إجابة · الجاهزية {readiness}%
-                </p>
-              </div>
-
-              <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+            <StudyBuildHeader
+              projectName={activeProject?.brief.name || workspace.profile.name}
+              sector={workspace.profile.sectorLabel || workspace.profile.sectorGroup}
+              market={activeProject?.brief.market || workspace.profile.countryLabel}
+              modelLabel="نموذج العمل BMC"
+              studyLabel="بناء نموذج العمل"
+              completedCount={completedBlocks}
+              totalSteps={blockKeys.length}
+              progress={Math.round((completedBlocks / blockKeys.length) * 100)}
+              currentStepNumber={Math.max(currentBlockIndex + 1, 1)}
+              currentStepTotal={blockKeys.length}
+              currentStepLabel={currentBlock ? BLOCK_META[currentBlock].title : 'اختيار القسم الأول'}
+              currentStepPrefix="القسم"
+            >
+              <div className="mt-3 flex flex-col gap-2 lg:flex-row lg:items-center">
                 <div className="flex gap-2 overflow-x-auto pb-1 lg:max-w-[520px]">
                   {projects.map((project) => (
                     <ProjectSwitchItem
@@ -708,6 +692,15 @@ export const BusinessModelCanvas: React.FC<{
                   ))}
                 </div>
                 <div className="flex flex-wrap gap-2">
+                  <div className="relative w-full lg:max-w-sm">
+                    <Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
+                    <Input
+                      value={searchQuery}
+                      onChange={(event) => setSearchQuery(event.target.value)}
+                      placeholder="ابحث داخل أسئلة وأجوبة النموذج..."
+                      className="pr-9"
+                    />
+                  </div>
                   <Button variant="outline" size="sm" onClick={() => setBriefOpen(true)}>
                     <PencilLine size={14} />
                     بيانات المشروع
@@ -722,7 +715,7 @@ export const BusinessModelCanvas: React.FC<{
                   </Button>
                 </div>
               </div>
-            </div>
+            </StudyBuildHeader>
           </section>
 
           <>

@@ -46,6 +46,7 @@ import {
 } from '@/components/ui/dropdown-menu';
 import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '@/components/ui/table';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
 import { cn } from '@/lib/utils';
 import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/features/auth/AuthContext';
@@ -89,6 +90,9 @@ type LaunchProject = {
   hasPlan: boolean;
   plan_updated_at: string | null;
 };
+
+type TaskStatusFilter = 'all' | 'pending' | 'completed';
+type TaskCategoryFilter = 'all' | TaskItem['category'];
 
 const getProjectStorageKey = (key: string, projectId: string) => `${key}_${projectId}`;
 
@@ -255,10 +259,10 @@ const INITIAL_TASKS: TaskItem[] = [
     id: 'm3-4',
     month: 3,
     week: 12,
-    title: 'تقييم الـ 90 يوم واتخاذ القرار الاستراتيجي (Pivot / Scale)',
+    title: 'مراجعة المرحلة واتخاذ القرار الاستراتيجي (Pivot / Scale)',
     description: 'مراجعة كافة الأرقام والمؤشرات ومقارنتها بالأهداف الموضوعة لاتخاذ القرار المستقبلي.',
     deliverable: 'وثيقة القرار: التوسع في النمو أو تعديل مسار المشروع',
-    whyItMatters: 'نهاية 90 يوم هي نقطة مفصلية للمؤسس لوضع استراتيجية المرحلة التالية أو تعديل الاتجاه بنجاح.',
+    whyItMatters: 'نهاية المرحلة التنفيذية نقطة مفصلية للمؤسس لوضع استراتيجية المرحلة التالية أو تعديل الاتجاه بنجاح.',
     category: 'operations',
     completed: false,
   },
@@ -478,7 +482,7 @@ const ANNUAL_EXTENSION_TASKS: TaskItem[] = [
   {
     id: 'm12-4', month: 12, week: 48, title: 'اعتماد خطة الإطلاق والتشغيل القادمة',
     description: 'تحويل قرارات المراجعة إلى خطة تنفيذ بملاك ومواعيد وميزانية ومؤشرات نجاح.',
-    deliverable: 'خطة إطلاق وتشغيل معتمدة للربع الأول القادم',
+    deliverable: 'خطة تنفيذ وتشغيل معتمدة للربع الأول القادم',
     whyItMatters: 'الانتقال من التقييم إلى التنفيذ يحافظ على الزخم ويجعل النجاح قابلاً للمتابعة.', category: 'operations', completed: false,
   },
 ];
@@ -511,9 +515,9 @@ const ProjectPlanSelection: React.FC<{
 }> = ({ projects, isLoading, error, onSelect, onRetry, onCreateProject }) => (
   <main dir="rtl" className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-6 px-3 py-6 sm:px-6 sm:py-10 lg:px-8 font-sans text-right">
     <div className="flex flex-col gap-3">
-      <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">اختر مشروعاً لبناء خطة إطلاقه</h1>
+      <h1 className="text-3xl font-black tracking-tight text-slate-900 sm:text-4xl">اختر مشروعاً لتخطيط تنفيذه</h1>
       <p className="max-w-2xl text-sm font-medium leading-7 text-slate-600 sm:text-base">
-        ستُحفظ خطة أول 90 يوماً وامتدادها السنوي داخل المشروع المختار، لتبقى المهام والمواعيد والروابط منفصلة عن بقية مشاريعك.
+        ستُحفظ خطة تنفيذ المشروع وامتدادها السنوي داخل المشروع المختار، لتبقى المهام والمواعيد والروابط منفصلة عن بقية مشاريعك.
       </p>
     </div>
 
@@ -522,7 +526,7 @@ const ProjectPlanSelection: React.FC<{
     ) : error ? (
       <Card className="border-0 shadow-2xs"><CardContent className="flex flex-col items-center gap-3 py-12 text-center"><AlertCircle className="size-8 text-destructive" /><p className="text-sm font-semibold text-foreground">تعذر تحميل المشاريع</p><p className="text-xs text-muted-foreground">{error}</p><Button type="button" size="sm" onClick={onRetry}>إعادة المحاولة</Button></CardContent></Card>
     ) : projects.length === 0 ? (
-      <Card className="border-0 shadow-2xs"><CardContent className="flex flex-col items-center gap-3 py-12 text-center"><BriefcaseBusiness className="size-9 text-muted-foreground" /><p className="text-sm font-bold text-foreground">لا توجد مشاريع محفوظة بعد</p><p className="max-w-md text-xs leading-6 text-muted-foreground">أنشئ مشروعاً أولاً، ثم عد إلى هذا القسم لبناء خطة إطلاق مرتبطة به.</p><Button type="button" size="sm" onClick={onCreateProject} className="gap-1.5"><Plus className="size-4" /> إنشاء مشروع جديد</Button></CardContent></Card>
+      <Card className="border-0 shadow-2xs"><CardContent className="flex flex-col items-center gap-3 py-12 text-center"><BriefcaseBusiness className="size-9 text-muted-foreground" /><p className="text-sm font-bold text-foreground">لا توجد مشاريع محفوظة بعد</p><p className="max-w-md text-xs leading-6 text-muted-foreground">أنشئ مشروعاً أولاً، ثم عد إلى هذا القسم لبناء خطة تنفيذ مرتبطة به.</p><Button type="button" size="sm" onClick={onCreateProject} className="gap-1.5"><Plus className="size-4" /> إنشاء مشروع جديد</Button></CardContent></Card>
     ) : (
       <Table containerClassName="border-0 bg-card shadow-2xs" className="min-w-[920px]" dir="rtl">
         <TableHeader>
@@ -533,7 +537,7 @@ const ProjectPlanSelection: React.FC<{
             <TableHead className="text-center">الجاهزية</TableHead>
             <TableHead className="text-center">التحقق</TableHead>
             <TableHead className="text-center">التنفيذ</TableHead>
-            <TableHead>خطة 90 يوم</TableHead>
+            <TableHead>خطة التنفيذ</TableHead>
             <TableHead>آخر تحديث</TableHead>
             <TableHead className="text-left">الإجراء</TableHead>
           </TableRow>
@@ -597,6 +601,8 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
   const currentLinksRef = useRef(links);
 
   const [activeMonthFilter, setActiveMonthFilter] = useState<number>(0);
+  const [activeStatusFilter, setActiveStatusFilter] = useState<TaskStatusFilter>('all');
+  const [activeCategoryFilter, setActiveCategoryFilter] = useState<TaskCategoryFilter>('all');
   const [editingTask, setEditingTask] = useState<TaskItem | null>(null);
   const [isAddDialogOpen, setIsAddDialogOpen] = useState<boolean>(false);
   const [isResetConfirmOpen, setIsResetConfirmOpen] = useState(false);
@@ -960,6 +966,8 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
     setIsDirty(false);
     setSaveState('saved');
     setActiveMonthFilter(0);
+    setActiveStatusFilter('all');
+    setActiveCategoryFilter('all');
     setEditingTask(null);
     setIsAddDialogOpen(false);
   };
@@ -1009,9 +1017,11 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
     }
   };
 
-  const filteredTasks = activeMonthFilter === 0
-    ? tasks
-    : tasks.filter((t) => t.month === activeMonthFilter);
+  const filteredTasks = tasks.filter((task) => (
+    (activeMonthFilter === 0 || task.month === activeMonthFilter)
+    && (activeStatusFilter === 'all' || (activeStatusFilter === 'completed' ? task.completed : !task.completed))
+    && (activeCategoryFilter === 'all' || task.category === activeCategoryFilter)
+  ));
   const selectedProject = projects.find((project) => project.id === selectedProjectId) || null;
 
   if (authLoading) {
@@ -1046,10 +1056,10 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
             <Button type="button" variant="ghost" size="xs" onClick={handleChangeProject} className="h-7 rounded-md px-2 text-[11px] text-primary">تغيير المشروع</Button>
           </div>
           <h1 className="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
-            خطة إطلاق المشروع — السنة الأولى
+            تخطيط تنفيذ المشروع
           </h1>
           <p className="max-w-3xl text-sm sm:text-base leading-relaxed text-slate-600 font-medium">
-            خارطة تنفيذ سنوية من التحقق وبناء المنتج إلى النمو والتوسع. نفّذ الأولويات شهراً بعد شهر، وراجع النتائج قبل الانتقال إلى المرحلة التالية.
+            خارطة تنفيذ عملية من التحقق وبناء المنتج إلى النمو والتوسع. نفّذ الأولويات حسب الفترة، وراجع النتائج قبل الانتقال إلى الخطوة التالية.
           </p>
         </div>
 
@@ -1086,7 +1096,7 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
             size="sm"
             disabled={!user || authLoading || isHydrating || isSaving || !isDirty}
             className="gap-1.5 text-xs font-semibold rounded-lg shadow-2xs h-8.5"
-            title="حفظ جميع تعديلات خطة إطلاق السنة الأولى"
+            title="حفظ جميع تعديلات خطة تنفيذ المشروع"
           >
             <Save className="size-3.5" />
             حفظ التعديلات
@@ -1132,50 +1142,78 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
 
         {/* ================= TAB 1: POPULAR TASKS APP VIEW ================= */}
         <TabsContent value="tasks" className="space-y-5 pt-1">
-          {/* Controls Bar: Month Filter + Reset + Count */}
-          <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl bg-card p-3.5 shadow-xs">
-            <div className="flex flex-wrap items-center gap-2">
-              <span className="text-xs font-semibold text-foreground flex items-center gap-1">
+          {/* Compact task filters */}
+          <div className="flex flex-col gap-3 rounded-xl bg-card p-3.5 shadow-xs lg:flex-row lg:items-center lg:justify-between">
+            <div className="flex flex-wrap items-center gap-2.5">
+              <span className="flex items-center gap-1.5 text-xs font-black text-foreground">
                 <SlidersHorizontal className="size-3.5 text-primary" />
-                تصفية الشهود:
+                تصفية المهام
               </span>
-              <div className="flex max-w-full flex-wrap gap-1">
+
+              <Select value={activeStatusFilter} onValueChange={(value) => setActiveStatusFilter(value as TaskStatusFilter)}>
+                <SelectTrigger aria-label="تصفية حسب الحالة" className="h-8 w-[130px] border-0 bg-muted/40 px-2.5 text-[11px] font-bold shadow-2xs">
+                  <SelectValue placeholder="الحالة" />
+                </SelectTrigger>
+                <SelectContent dir="rtl">
+                  <SelectItem value="all">كل الحالات</SelectItem>
+                  <SelectItem value="pending">قيد التنفيذ</SelectItem>
+                  <SelectItem value="completed">مكتملة</SelectItem>
+                </SelectContent>
+              </Select>
+
+              <Select value={activeCategoryFilter} onValueChange={(value) => setActiveCategoryFilter(value as TaskCategoryFilter)}>
+                <SelectTrigger aria-label="تصفية حسب التصنيف" className="h-8 w-[140px] border-0 bg-muted/40 px-2.5 text-[11px] font-bold shadow-2xs">
+                  <SelectValue placeholder="التصنيف" />
+                </SelectTrigger>
+                <SelectContent dir="rtl">
+                  <SelectItem value="all">كل التصنيفات</SelectItem>
+                  {(Object.keys(categoryLabels) as TaskItem['category'][]).map((category) => (
+                    <SelectItem key={category} value={category}>{categoryLabels[category].label}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              <Select value={String(activeMonthFilter)} onValueChange={(value) => setActiveMonthFilter(Number(value))}>
+                <SelectTrigger aria-label="تصفية حسب الفترة" className="h-8 w-[125px] border-0 bg-muted/40 px-2.5 text-[11px] font-bold shadow-2xs">
+                  <SelectValue placeholder="الفترة" />
+                </SelectTrigger>
+                <SelectContent dir="rtl">
+                  <SelectItem value="0">كل الفترات</SelectItem>
+                  {PLAN_MONTHS.map((month) => (
+                    <SelectItem key={month} value={String(month)}>الشهر {month}</SelectItem>
+                  ))}
+                </SelectContent>
+              </Select>
+
+              {(activeMonthFilter !== 0 || activeStatusFilter !== 'all' || activeCategoryFilter !== 'all') ? (
                 <Button
                   size="xs"
-                  variant={activeMonthFilter === 0 ? 'default' : 'ghost'}
-                  onClick={() => setActiveMonthFilter(0)}
-                  className="font-medium rounded-md text-xs"
+                  variant="ghost"
+                  onClick={() => {
+                    setActiveMonthFilter(0);
+                    setActiveStatusFilter('all');
+                    setActiveCategoryFilter('all');
+                  }}
+                  className="h-8 gap-1 text-[11px] font-bold text-muted-foreground hover:text-destructive"
                 >
-                  الكل ({tasks.length})
+                  <RotateCcw className="size-3" />
+                  مسح الفلاتر
                 </Button>
-                {PLAN_MONTHS.map((month) => (
-                  <Button
-                    key={month}
-                    size="xs"
-                    variant={activeMonthFilter === month ? 'default' : 'ghost'}
-                    onClick={() => setActiveMonthFilter(month)}
-                    className="font-medium rounded-md text-xs"
-                  >
-                    الشهر {month} ({tasks.filter((task) => task.month === month).length})
-                  </Button>
-                ))}
-              </div>
+              ) : null}
             </div>
 
-            <div className="flex items-center gap-3">
+            <div className="flex items-center gap-3 text-xs">
               <Button
                 size="xs"
                 variant="ghost"
                 onClick={resetToInitialTasks}
-                className="text-xs text-muted-foreground hover:text-destructive gap-1"
-                title="إعادة القائمة للتصميم والمهام الافتراضية"
+                className="h-8 gap-1 text-[11px] font-bold text-muted-foreground hover:text-destructive"
+                title="إعادة قائمة المهام الافتراضية"
               >
                 <RotateCcw className="size-3" />
                 إعادة ضبط
               </Button>
-              <span className="text-xs font-medium text-muted-foreground tabular-nums border-s border-border ps-3">
-                عرض {filteredTasks.length} مهمة
-              </span>
+              <span className="font-bold tabular-nums text-foreground">عرض {filteredTasks.length} من {tasks.length}</span>
             </div>
           </div>
 
@@ -1183,7 +1221,7 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
           <div className="space-y-2.5">
             {filteredTasks.length === 0 ? (
               <div className="p-8 text-center bg-card rounded-2xl space-y-2 text-muted-foreground">
-                <p className="text-sm font-medium">لا توجد مهام في هذا التصنيف حالياً.</p>
+                <p className="text-sm font-medium">لا توجد مهام مطابقة للفلاتر الحالية.</p>
                 <Button size="sm" variant="outline" onClick={() => setIsAddDialogOpen(true)} className="gap-1.5 text-xs">
                   <Plus className="size-3.5" />
                   إضافة مهمة جديدة
@@ -1246,7 +1284,7 @@ export const First90DaysView: React.FC<{ setActiveTab: (tab: string, options?: {
       <Dialog open={isAddDialogOpen} onOpenChange={setIsAddDialogOpen}>
         <DialogContent className="sm:max-w-md text-right font-sans" dir="rtl">
           <DialogHeader>
-            <DialogTitle className="text-lg font-bold">إضافة مهمة جديدة لخطة إطلاق السنة الأولى</DialogTitle>
+          <DialogTitle className="text-lg font-bold">إضافة مهمة جديدة إلى خطة تنفيذ المشروع</DialogTitle>
           </DialogHeader>
           <form onSubmit={handleAddNewTask} className="space-y-4 py-2">
             <div className="space-y-1.5">

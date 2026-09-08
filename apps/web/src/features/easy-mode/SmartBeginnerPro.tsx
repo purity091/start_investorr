@@ -14,7 +14,7 @@ import {
 } from '@/components/ui/dialog';
 import { Input } from '@/components/ui/Input';
 import { Separator } from '@/components/ui/separator';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import { Tabs, TabsContent } from '@/components/ui/tabs';
 import {
   Table,
   TableBody,
@@ -30,6 +30,8 @@ import { useAuth } from '@/features/auth/AuthContext';
 import { shareProject } from '@/lib/projectSharing';
 import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
 import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
+import { StudyBuildHeader } from '@/components/features/business/StudyBuildHeader';
+import { StudyBuildStepNav, StudyBuildTabsList } from '@/components/features/business/StudyBuildTabsList';
 
 type FieldType = 'text' | 'textarea' | 'number';
 type Answers = Record<string, string | string[]>;
@@ -432,20 +434,21 @@ function ProjectDashboard({
         </Card>
 
         <Tabs defaultValue={initialTab} dir="rtl" className="gap-4">
-          <TabsList className="flex overflow-x-auto whitespace-nowrap scrollbar-none h-auto w-full p-1 rounded-xl bg-muted/80 gap-1 sm:grid sm:grid-cols-4 sm:w-fit">
-            <TabsTrigger value="overview">الملخص</TabsTrigger>
-            <TabsTrigger value="inputs">كل الإدخالات</TabsTrigger>
-            <TabsTrigger value="gaps" className="relative">
-              كشف الفجوات
-              {dangerGaps > 0 && (
-                <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3 w-3 bg-red-500"></span>
-                </span>
-              )}
-            </TabsTrigger>
-            <TabsTrigger value="mvp">قوة MVP</TabsTrigger>
-          </TabsList>
+          <StudyBuildTabsList
+            items={[
+              { value: 'overview', label: 'الملخص', icon: BriefcaseBusiness },
+              { value: 'inputs', label: 'كل الإدخالات', icon: Layers },
+              {
+                value: 'gaps',
+                label: 'كشف الفجوات',
+                icon: ShieldAlert,
+                indicator: dangerGaps > 0 ? (
+                  <span className="flex size-2 rounded-full bg-red-500" aria-label={`${dangerGaps} فجوات حرجة`} />
+                ) : null,
+              },
+              { value: 'mvp', label: 'قوة MVP', icon: Target },
+            ]}
+          />
 
           <TabsContent value="overview" className="space-y-6 mt-4">
             {/* Header */}
@@ -986,11 +989,25 @@ function SaveStatusBadge({ status, lastSaved }: { status: 'saving' | 'saved' | '
   );
 }
 
+function SaveStatusIcon({ status }: { status: 'saving' | 'saved' | 'failed' | 'conflict' }) {
+  if (status === 'saving') {
+    return <Loader2 className="size-4 animate-spin text-amber-600" aria-hidden="true" />;
+  }
+
+  if (status === 'failed' || status === 'conflict') {
+    return <AlertTriangle className="size-4 text-destructive" aria-hidden="true" />;
+  }
+
+  return <CheckCircle2 className="size-4 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />;
+}
+
 export default function SmartBeginnerPro({
   initialTab,
+  forceEdit = false,
   onBuildPlan,
 }: {
   initialTab?: 'overview' | 'inputs' | 'gaps' | 'mvp';
+  forceEdit?: boolean;
   onBuildPlan?: () => void;
 } = {}) {
   const { workspace, updateWorkspace, syncStatus, lastSyncedAt, activeProjectId } = useProjectWorkspace();
@@ -1008,7 +1025,7 @@ export default function SmartBeginnerPro({
   const savedModel = extWorkspace.feasibilityModels?.easy;
   const hydratedProjectRef = useRef<string | null>(null);
 
-  const [phase, setPhase] = useState<'form' | 'dashboard'>(savedModel?.phase ?? 'form');
+  const [phase, setPhase] = useState<'form' | 'dashboard'>(forceEdit ? 'form' : savedModel?.phase ?? 'form');
   const [stepIndex, setStepIndex] = useState(savedModel?.stepIndex ?? 0);
   const [answers, setAnswers] = useState<Answers>(() => normalizeEasyAnswers(savedModel?.answers));
   const [isMethodologyModalOpen, setIsMethodologyModalOpen] = useState(false);
@@ -1026,7 +1043,7 @@ export default function SmartBeginnerPro({
   useEffect(() => {
     if (!activeProjectId || hydratedProjectRef.current === activeProjectId) return;
 
-    setPhase(savedModel?.phase === 'dashboard' ? 'dashboard' : 'form');
+    setPhase(forceEdit ? 'form' : savedModel?.phase === 'dashboard' ? 'dashboard' : 'form');
     setStepIndex(
       typeof savedModel?.stepIndex === 'number'
         ? Math.min(Math.max(savedModel.stepIndex, 0), PRO_STEPS.length - 1)
@@ -1034,11 +1051,10 @@ export default function SmartBeginnerPro({
     );
     setAnswers(normalizeEasyAnswers(savedModel?.answers));
     hydratedProjectRef.current = activeProjectId;
-  }, [activeProjectId, savedModel]);
+  }, [activeProjectId, forceEdit, savedModel]);
 
   const currentStep = PRO_STEPS[stepIndex];
   const completedCount = getCompletedCount(answers);
-  const readiness = useMemo(() => inferReadiness(answers), [answers]);
   const isLastStep = stepIndex === PRO_STEPS.length - 1;
   const currentOptions = answers[`${currentStep.id}.options`];
 
@@ -1116,83 +1132,35 @@ export default function SmartBeginnerPro({
   return (
     <div className="w-full bg-background" dir="rtl">
       <div className="flex w-full flex-col gap-3.5 px-2 py-2 sm:px-4 lg:px-6">
-        {/* Single Unified Header Div - Clean, Borderless & Organized */}
-        <div className="rounded-2xl border-0 bg-card p-3.5 sm:p-5 shadow-2xs space-y-3.5">
-          {/* Top Row: Workshop Title + Metrics + Active Step Info */}
-          <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-            <div className="flex flex-wrap items-center gap-2">
-              <h1 className="text-base sm:text-lg font-extrabold text-foreground tracking-tight">
-                ورشة بناء النموذج الأولي ودراسة الجدوى الاحترافية
-              </h1>
-              <div className="flex items-center gap-1.5 shrink-0">
-                <Badge variant="secondary" className={cn("border-0 text-[11px] px-2.5 py-0.5 font-bold", readiness.tone)}>
-                  الجاهزية: {readiness.score}%
-                </Badge>
-                <Badge variant="outline" className="border-0 bg-muted/60 text-[11px] px-2.5 py-0.5 font-bold text-muted-foreground">
-                  المكتمل: {completedCount}/{PRO_STEPS.length}
-                </Badge>
-              </div>
-            </div>
-
-            {/* Active Step Indicator */}
-            <div className="flex items-center gap-2 text-xs shrink-0 bg-muted/30 px-3 py-1.5 rounded-xl">
-              <span className="font-bold text-foreground">
-                الخطوة {stepIndex + 1} من {PRO_STEPS.length}: {currentStep.title}
-              </span>
-              {getStepCompletion(currentStep, answers) >= 0.5 && (
-                <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-0 text-[10px] font-bold px-1.5 py-0">
-                  مكتمل
-                </Badge>
-              )}
-            </div>
-          </div>
-
-          {/* Step Selector Tabs (Borderless) */}
-          <div className="w-full flex overflow-x-auto whitespace-nowrap scrollbar-none gap-2 py-0.5">
-            {PRO_STEPS.map((step, index) => {
-              const active = index === stepIndex;
-              const complete = getStepCompletion(step, answers) >= 0.5;
-
-              return (
-                <button
-                  key={step.id}
-                  type="button"
-                  onClick={() => setStepIndex(index)}
-                  className={cn(
-                    "flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold shrink-0 transition-all border-0 cursor-pointer",
-                    active
-                      ? "bg-primary text-primary-foreground shadow-2xs"
-                      : complete
-                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-500/20"
-                        : "bg-muted/40 text-muted-foreground hover:bg-accent/60 hover:text-foreground"
-                  )}
-                >
-                  <span className={cn(
-                    "flex size-4.5 items-center justify-center rounded-full text-[10px] font-bold shrink-0",
-                    active ? "bg-primary-foreground/20 text-primary-foreground" : complete ? "bg-emerald-500/20 text-emerald-700" : "bg-background text-muted-foreground"
-                  )}>
-                    {complete ? <CheckCircle2 className="size-3" /> : index + 1}
-                  </span>
-                  <span>{step.shortTitle}</span>
-                </button>
-              );
-            })}
-          </div>
-
-          {/* Overall Progress Bar */}
-          <div className="space-y-1">
-            <div className="flex items-center justify-between text-[11px] text-muted-foreground font-medium">
-              <span>إنجاز الخطوة الحالية:</span>
-              <span className="font-bold text-foreground">{Math.round(getStepCompletion(currentStep, answers) * 100)}%</span>
-            </div>
-            <div className="h-1.5 overflow-hidden rounded-full bg-muted/50">
-              <div
-                className="h-full rounded-full bg-primary transition-all duration-300"
-                style={{ width: `${getStepCompletion(currentStep, answers) * 100}%` }}
-              />
-            </div>
-          </div>
-        </div>
+        <StudyBuildHeader
+          projectName={workspace.profile.name}
+          sector={workspace.profile.sectorLabel || workspace.profile.sectorGroup}
+          market={workspace.profile.countryLabel}
+          modelLabel="النموذج الاحترافي"
+          studyLabel="دراسة الجدوى الاحترافية"
+          completedCount={completedCount}
+          totalSteps={PRO_STEPS.length}
+          progress={Math.round((completedCount / PRO_STEPS.length) * 100)}
+          currentStepNumber={stepIndex + 1}
+          currentStepLabel={currentStep.shortTitle}
+        >
+          <StudyBuildStepNav
+            className="mt-2"
+            items={PRO_STEPS.map((step) => ({
+              value: step.id,
+              label: step.shortTitle,
+              icon: step.icon,
+              indicator: getStepCompletion(step, answers) >= 0.5 ? (
+                <CheckCircle2 className="size-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden="true" />
+              ) : null,
+            }))}
+            activeValue={currentStep.id}
+            onSelect={(value) => {
+              const nextIndex = PRO_STEPS.findIndex((step) => step.id === value);
+              if (nextIndex >= 0) setStepIndex(nextIndex);
+            }}
+          />
+        </StudyBuildHeader>
 
         {/* Active Step Form Area - Clean Borderless Full Width */}
         <div className="flex flex-col w-full gap-4">
@@ -1289,11 +1257,18 @@ export default function SmartBeginnerPro({
       </div>
 
       {/* Floating Sticky Auto-Save Visual Notification */}
-      <div className="fixed bottom-5 right-5 z-50 hidden sm:flex items-center gap-2 rounded-2xl border border-border/80 bg-card/95 p-2.5 px-4 shadow-xl backdrop-blur-md transition-all">
-        <SaveStatusBadge status={saveStatus} lastSaved={lastSaved} />
-        <span className="text-xs font-semibold text-foreground border-r border-border/60 pr-2.5 mr-1">
-          مشروعك آمن ويتم تحديثه لحظياً
-        </span>
+      <div
+        className={cn(
+          'fixed bottom-[15.5rem] left-4 z-50 hidden size-11 items-center justify-center rounded-full bg-card/95 shadow-lg backdrop-blur-md transition-all sm:flex sm:left-5 lg:bottom-[10rem] lg:left-6',
+          saveStatus === 'saving' && 'bg-amber-500/10',
+          (saveStatus === 'failed' || saveStatus === 'conflict') && 'bg-destructive/10',
+          saveStatus === 'saved' && 'bg-emerald-500/10',
+        )}
+        role="status"
+        title={`تم الحفظ تلقائياً${lastSaved ? ` (${lastSaved})` : ''} — مشروعك آمن ويتم تحديثه لحظياً`}
+        aria-label={`تم الحفظ تلقائياً${lastSaved ? ` (${lastSaved})` : ''} — مشروعك آمن ويتم تحديثه لحظياً`}
+      >
+        <SaveStatusIcon status={saveStatus} />
       </div>
 
       {/* Methodology Guide Modal Dialog */}

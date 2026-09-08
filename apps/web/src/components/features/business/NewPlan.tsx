@@ -15,7 +15,6 @@ import {
   DialogTitle,
 } from '../../ui/dialog';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '@/components/ui/select';
-import { Textarea } from '@/components/ui/textarea';
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from '../../ui/table';
 import { IdeaCreation, CreationMode } from './IdeaCreation';
 import { ExampleViewer } from './ExampleViewer';
@@ -32,8 +31,26 @@ type ToolMode = 'selection' | 'easy' | 'ai' | 'family' | 'bmc' | 'mit24' | 'lean
 type IntroMode = Exclude<ToolMode, 'selection' | 'ai'>;
 type ProjectStatus = 'ready' | 'review' | 'draft';
 
-const isEditableMode = (value: unknown): value is IntroMode =>
-  value === 'family' || value === 'easy' || value === 'bmc' || value === 'mit24' || value === 'lean';
+const normalizeStudyBuildMode = (value: unknown): IntroMode | null => {
+  switch (value) {
+    case 'family':
+      return 'family';
+    case 'easy':
+    case 'pro':
+    case 'professional':
+      return 'easy';
+    case 'bmc':
+      return 'bmc';
+    case 'mit24':
+    case 'mit':
+      return 'mit24';
+    case 'lean':
+    case 'lean_startup':
+      return 'lean';
+    default:
+      return null;
+  }
+};
 
 type ToolIntro = {
   title: string;
@@ -226,6 +243,11 @@ const TOOL_INTROS: Record<IntroMode, ToolIntro> = {
   },
 };
 
+const getStudyBuildLabel = (value: unknown) => {
+  const mode = normalizeStudyBuildMode(value);
+  return mode ? TOOL_INTROS[mode].title : null;
+};
+
 const SECTION_PROJECTS: Record<IntroMode, SectionProject[]> = {
   family: [
     {
@@ -382,7 +404,10 @@ export const NewPlan: React.FC<{
 }) => {
   const { user, loading: authLoading } = useAuth();
   const { createProject, loadProject, activeProjectId } = useProjectWorkspace();
-  const [mode, setMode] = useState<ToolMode>(initialMode);
+  const requestedEditMode = editProjectId && typeof window !== 'undefined'
+    ? normalizeStudyBuildMode(new URLSearchParams(window.location.search).get('mode'))
+    : null;
+  const [mode, setMode] = useState<ToolMode>(requestedEditMode || initialMode);
   const [hasStarted, setHasStarted] = useState(initialMode === 'selection' && !editProjectId);
   const [isViewingExample, setIsViewingExample] = useState(false);
   const [isStartingProject, setIsStartingProject] = useState(false);
@@ -466,6 +491,8 @@ export const NewPlan: React.FC<{
 
       const savedModes = Object.keys(loadedWorkspace?.feasibilityModels || {});
       const projectMode = loadedWorkspace?.feasibilityModelType || savedModes[0];
+      const editMode = normalizeStudyBuildMode(projectMode) || requestedEditMode;
+      const studyBuildLabel = getStudyBuildLabel(editMode);
 
       if (!loadedWorkspace) {
         setEditProjectError('تعذر العثور على المشروع أو لا تملك صلاحية الوصول إليه.');
@@ -473,7 +500,9 @@ export const NewPlan: React.FC<{
         return;
       }
 
-      if (!isEditableMode(projectMode)) {
+      if (studyBuildLabel) setSubTabLabel(studyBuildLabel);
+
+      if (!editMode) {
         if (canUseFallbackEditor) {
           setUseFallbackEditor(true);
           setHasStarted(true);
@@ -486,7 +515,7 @@ export const NewPlan: React.FC<{
         return;
       }
 
-      setMode(projectMode);
+      setMode(editMode);
       setHasStarted(true);
       setIsLoadingEditProject(false);
     });
@@ -494,7 +523,7 @@ export const NewPlan: React.FC<{
     return () => {
       cancelled = true;
     };
-  }, [authLoading, canUseFallbackEditor, editProjectId, loadProject, user]);
+  }, [authLoading, canUseFallbackEditor, editProjectId, loadProject, requestedEditMode, setSubTabLabel, user]);
 
   const startProject = () => {
     if (!isIntroMode || isStartingProject) return;
@@ -561,7 +590,7 @@ export const NewPlan: React.FC<{
       });
 
       if (projectId) {
-        window.location.assign(getProjectEditPath(projectId));
+        window.location.assign(getProjectEditPath(projectId, projectMode));
         return;
       }
 
@@ -849,7 +878,6 @@ export const NewPlan: React.FC<{
   if (useFallbackEditor && fallbackEditor) {
     return (
       <div className="flex w-full flex-col gap-4" dir="rtl">
-        {editProjectId ? <ProjectBasicsEditor /> : null}
         {fallbackEditor}
       </div>
     );
@@ -862,9 +890,9 @@ export const NewPlan: React.FC<{
   if (mode === 'easy' && hasStarted) {
     return (
       <div className="flex w-full flex-col gap-4" dir="rtl">
-        {editProjectId ? <ProjectBasicsEditor /> : null}
         <SmartBeginnerPro
           initialTab={editProjectId ? 'inputs' : undefined}
+          forceEdit={Boolean(editProjectId)}
           onBuildPlan={onBuildPlan}
         />
       </div>
@@ -874,7 +902,6 @@ export const NewPlan: React.FC<{
   if (mode === 'lean' && hasStarted) {
     return (
       <div className="flex w-full flex-col gap-4" dir="rtl">
-        {editProjectId ? <ProjectBasicsEditor /> : null}
         <LeanStartupWizard />
       </div>
     );
@@ -883,7 +910,6 @@ export const NewPlan: React.FC<{
   if ((mode === 'family' || mode === 'bmc' || mode === 'mit24') && hasStarted) {
     return (
       <div className="flex w-full flex-col gap-4" dir="rtl">
-        {editProjectId ? <ProjectBasicsEditor /> : null}
         <IdeaCreation
           key={activeProjectId || mode}
           initialMode={mode as CreationMode}
@@ -1043,182 +1069,6 @@ export const NewPlan: React.FC<{
   );
 };
 
-const EDITABLE_PROJECT_SECTORS = [
-  'التجارة الإلكترونية والتجزئة',
-  'التقنية والبرمجيات (SaaS)',
-  'الخدمات والاستشارات',
-  'المطاعم والضيافة',
-  'التقنية الصحية (HealthTech)',
-  'التعليم والتدريب (EdTech)',
-  'الخدمات اللوجستية والنقل',
-  'العقارات والإنشاءات',
-  'الصناعة والإنتاج',
-  'قطاع آخر',
-];
-
-const EDITABLE_CUSTOMER_TYPES = [
-  { id: 'B2C - أفراد ومستهلكين', label: 'B2C', description: 'أفراد ومستهلكون' },
-  { id: 'B2B - شركات ومؤسسات', label: 'B2B', description: 'شركات ومؤسسات' },
-  { id: 'B2B2C - شركات وأفراد', label: 'B2B2C', description: 'شركات وأفراد' },
-];
-
-function ProjectBasicsEditor() {
-  const { workspace, updateProfile, flushWorkspace } = useProjectWorkspace();
-  const profile = workspace.profile;
-  const [isOpen, setIsOpen] = useState(false);
-  const [draft, setDraft] = useState({
-    name: profile.name,
-    sector: profile.sectorLabel || '',
-    market: profile.countryLabel || '',
-    customerType: profile.customerType || '',
-    summary: profile.opportunitySummary || '',
-  });
-
-  const openEditor = () => {
-    setDraft({
-      name: profile.name,
-      sector: profile.sectorLabel || '',
-      market: profile.countryLabel || '',
-      customerType: profile.customerType || '',
-      summary: profile.opportunitySummary || '',
-    });
-    setIsOpen(true);
-  };
-
-  const saveDraft = () => {
-    const name = draft.name.trim();
-    updateProfile({
-      name,
-      opportunityTitle: name,
-      sectorLabel: draft.sector || null,
-      countryLabel: draft.market.trim() || null,
-      customerType: draft.customerType || null,
-      opportunitySummary: draft.summary.trim() || null,
-    });
-    void flushWorkspace();
-    setIsOpen(false);
-  };
-
-
-  return (
-    <>
-      <div className="w-full rounded-xl bg-card border-0 shadow-2xs px-3.5 py-2.5 flex items-center justify-between gap-3 text-xs" dir="rtl">
-        <div className="flex items-center gap-2 min-w-0 truncate">
-          <Badge variant="secondary" className="bg-primary/10 text-primary border-0 text-[10px] font-bold shrink-0">
-            {profile.name || 'مشروع جديد'}
-          </Badge>
-          <span className="text-muted-foreground truncate text-xs">
-            {profile.sectorLabel || 'القطاع غير محدد'} · {profile.countryLabel || 'السوق غير محدد'}
-          </span>
-        </div>
-        <Button type="button" variant="ghost" size="sm" onClick={openEditor} className="h-7 text-xs gap-1 text-primary hover:bg-primary/10 shrink-0 font-bold">
-          <Pencil className="size-3" />
-          تعديل البيانات
-        </Button>
-      </div>
-
-      <Dialog open={isOpen} onOpenChange={setIsOpen}>
-        <DialogContent className="max-h-[90vh] overflow-y-auto border-0 shadow-2xs sm:max-w-[580px]" dir="rtl">
-          <DialogHeader className="space-y-1 border-0 text-right">
-            <DialogTitle className="flex items-center gap-2 text-lg font-bold text-foreground">
-              <Pencil className="size-5 text-primary" />
-              تعديل بيانات وسياق المشروع
-            </DialogTitle>
-            <DialogDescription className="text-xs leading-6">
-              هذه هي المعلومات الأساسية التي يعتمد عليها مولد التعليمة لتخصيص التحليل والإجابات لمشروعك.
-            </DialogDescription>
-          </DialogHeader>
-
-          <div className="space-y-4 py-2 text-right">
-            <div className="space-y-1.5">
-              <label htmlFor="edit-project-name" className="block text-xs font-bold text-foreground">
-                اسم المشروع <span className="text-destructive">*</span>
-              </label>
-              <Input
-                id="edit-project-name"
-                autoFocus
-                value={draft.name}
-                onChange={(event) => setDraft((current) => ({ ...current, name: event.target.value }))}
-                placeholder="مثال: منصة حجوزات العيادات الطبية"
-                className="h-10 border-0 bg-muted/40 text-right text-xs focus:bg-background"
-              />
-            </div>
-
-            <div className="space-y-1.5">
-              <label className="block text-xs font-bold text-foreground">قطاع المشروع / المجال</label>
-              <Select value={draft.sector || undefined} onValueChange={(value) => setDraft((current) => ({ ...current, sector: value }))}>
-                <SelectTrigger className="h-10 border-0 bg-muted/40 text-right text-xs focus:bg-background">
-                  <SelectValue placeholder="اختر القطاع" />
-                </SelectTrigger>
-                <SelectContent dir="rtl" className="border-0 shadow-md">
-                  {EDITABLE_PROJECT_SECTORS.map((sector) => (
-                    <SelectItem key={sector} value={sector} className="text-xs">{sector}</SelectItem>
-                  ))}
-                </SelectContent>
-              </Select>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="edit-project-market" className="block text-xs font-bold text-foreground">السوق المستهدف / المنطقة</label>
-              <Input
-                id="edit-project-market"
-                value={draft.market}
-                onChange={(event) => setDraft((current) => ({ ...current, market: event.target.value }))}
-                placeholder="مثال: السعودية، الإمارات، ودول الخليج"
-                className="h-10 border-0 bg-muted/40 text-right text-xs focus:bg-background"
-              />
-              <p className="text-[10px] leading-5 text-muted-foreground">يمكنك كتابة أكثر من دولة وفصلها بفاصلة.</p>
-            </div>
-
-            <div className="space-y-1.5">
-              <span className="text-xs font-bold text-foreground">شريحة العملاء الأساسية</span>
-              <div className="grid grid-cols-3 gap-2">
-                {EDITABLE_CUSTOMER_TYPES.map((customer) => (
-                  <button
-                    key={customer.id}
-                    type="button"
-                    onClick={() => setDraft((current) => ({ ...current, customerType: customer.id }))}
-                    className={cn(
-                      'flex min-h-11 flex-col items-center justify-center rounded-lg border-0 px-2 py-1.5 text-center transition-colors',
-                      draft.customerType === customer.id
-                        ? 'bg-primary/10 text-primary shadow-2xs'
-                        : 'bg-muted/40 text-muted-foreground hover:bg-muted/70 hover:text-foreground',
-                    )}
-                  >
-                    <span className="text-[11px] font-bold">{customer.label}</span>
-                    <span className="text-[9px] leading-4">{customer.description}</span>
-                  </button>
-                ))}
-              </div>
-            </div>
-
-            <div className="space-y-1.5">
-              <label htmlFor="edit-project-summary" className="block text-xs font-bold text-foreground">وصف الفكرة أو الحل</label>
-              <Textarea
-                id="edit-project-summary"
-                value={draft.summary}
-                onChange={(event) => setDraft((current) => ({ ...current, summary: event.target.value }))}
-                placeholder="اشرح المشكلة والحل والقيمة التي يقدمها المشروع باختصار..."
-                rows={3}
-                className="resize-y border-0 bg-muted/40 text-right text-xs leading-6 focus:bg-background"
-              />
-            </div>
-          </div>
-
-          <DialogFooter className="gap-2 border-0 sm:gap-0">
-            <Button type="button" onClick={saveDraft} disabled={!draft.name.trim()} className="w-full border-0 font-bold shadow-2xs sm:w-auto">
-              حفظ وتحديث سياق المشروع
-            </Button>
-            <Button type="button" variant="outline" onClick={() => setIsOpen(false)} className="w-full border-0 bg-muted/40 hover:bg-muted/70 sm:w-auto">
-              إلغاء
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
-    </>
-  );
-}
-
 function ExplanationCard({ title, items }: { title: string; items: string[] }) {
   return (
     <Card className="h-full border border-border bg-card shadow-sm">
@@ -1344,15 +1194,13 @@ function ModeProjectsSection({
 
     try {
       if (!id.startsWith('example')) {
-        const {
-          data: { user },
-        } = await supabase.auth.getUser();
+        if (!user) throw new Error('AUTH_REQUIRED');
 
         const { data, error } = await supabase
           .from('business_canvas')
           .update({ deleted_at: new Date().toISOString() })
           .eq('id', id)
-          .eq('user_id', user?.id ?? '')
+          .eq('user_id', user.id)
           .select('id')
           .maybeSingle();
 
@@ -1486,6 +1334,7 @@ function ModeProjectsSection({
                 <ProjectRow 
                   key={project.id} 
                   project={project} 
+                  mode={mode}
                   onDelete={handleDelete}
                   onShare={handleShare}
                   onViewExample={() => handleViewProjectResults(project)}
@@ -1581,11 +1430,13 @@ function NoticeDialog({
 
 function ProjectRow({
   project,
+  mode,
   onDelete,
   onShare,
   onViewExample,
 }: {
   project: SectionProject;
+  mode: IntroMode;
   onDelete: (project: SectionProject) => void;
   onShare: (project: SectionProject) => void;
   onViewExample: () => void;
@@ -1630,7 +1481,7 @@ function ProjectRow({
                 className="h-7 w-7 text-muted-foreground hover:text-primary rounded-lg"
                 title="تعديل الدراسة"
               >
-                <a href={getProjectEditPath(project.id)}>
+                <a href={getProjectEditPath(project.id, mode)}>
                   <Pencil className="size-3.5" />
                 </a>
               </Button>

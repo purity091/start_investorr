@@ -5,7 +5,6 @@ import {
   ChevronLeft, 
   ChevronRight, 
   DollarSign, 
-  Heart, 
   Layers, 
   Target, 
   Users, 
@@ -13,7 +12,6 @@ import {
   Sparkles
 } from 'lucide-react';
 
-import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/Card';
 import { Textarea } from '@/components/ui/textarea';
@@ -21,6 +19,7 @@ import { cn } from '@/lib/utils';
 import { AIPromptHelper } from '@/components/features/business/AIPromptHelper';
 import { FormattedStudyContent } from '@/components/ui/FormattedStudyContent';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
+import { StudyBuildHeader } from '@/components/features/business/StudyBuildHeader';
 
 interface FamilyFriendsData {
   nickname: string;
@@ -103,38 +102,19 @@ export const FamilyFriendsMode: React.FC<{
   return (
     <main dir="rtl" className="mx-auto w-full max-w-7xl space-y-3.5 px-2.5 py-2.5 sm:py-4 sm:px-6 lg:px-8 text-right font-sans">
       
-      {/* Single Unified Header Div - Clean, Borderless & Concise */}
-      <div className="rounded-2xl border-0 bg-card p-3.5 sm:p-5 shadow-2xs space-y-3.5">
-        {/* Top Row: Title + Progress + Active Step Info */}
-        <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex flex-wrap items-center gap-2">
-            <Badge variant="secondary" className="bg-primary/10 text-primary border-0 font-bold text-xs py-0.5 px-2.5">
-              <Heart className="me-1 size-3 text-primary fill-primary/10 inline" />
-              النموذج السهل
-            </Badge>
-            <h1 className="text-base sm:text-lg font-extrabold tracking-tight text-foreground">
-              دراسة الجدوى المبسطة
-            </h1>
-            <Badge variant="outline" className="border-0 bg-muted/60 text-[11px] px-2.5 py-0.5 font-bold text-muted-foreground">
-              نسبة الإنجاز: {progress}% ({completedCount} من {STEPS.length})
-            </Badge>
-          </div>
-
-          {/* Active Step Indicator */}
-          <div className="flex items-center gap-2 text-xs shrink-0 bg-muted/30 px-3 py-1.5 rounded-xl">
-            <span className="font-bold text-foreground">
-              الخطوة {currentStep + 1} من {STEPS.length}: {current.title}
-            </span>
-            {hasValue && (
-              <Badge variant="outline" className="bg-emerald-500/10 text-emerald-600 border-0 text-[10px] font-bold px-1.5 py-0">
-                مكتمل
-              </Badge>
-            )}
-          </div>
-        </div>
-
-        {/* Top Horizontal Step Tabs (Borderless) */}
-        <div className="w-full flex overflow-x-auto whitespace-nowrap scrollbar-none gap-2 py-0.5">
+      <StudyBuildHeader
+        projectName={workspace.profile.name || data.nickname}
+        sector={workspace.profile.sectorLabel || workspace.profile.sectorGroup}
+        market={workspace.profile.countryLabel}
+        modelLabel="النموذج السهل"
+        studyLabel="دراسة الجدوى المبسطة"
+        completedCount={completedCount}
+        totalSteps={STEPS.length}
+        progress={progress}
+        currentStepNumber={currentStep + 1}
+        currentStepLabel={current.title}
+      >
+        <div className="mt-3 flex w-full gap-2 overflow-x-auto whitespace-nowrap scrollbar-none">
           {STEPS.map((step, index) => {
             const isActive = index === currentStep;
             const isCompleted = (data[step.id] || '').trim().length > 0;
@@ -163,17 +143,7 @@ export const FamilyFriendsMode: React.FC<{
             );
           })}
         </div>
-
-        {/* Progress Bar */}
-        <div className="space-y-1">
-          <div className="h-1.5 overflow-hidden rounded-full bg-muted/50">
-            <div 
-              className="h-full rounded-full bg-primary transition-all duration-300 ease-in-out" 
-              style={{ width: `${progress}%` }} 
-            />
-          </div>
-        </div>
-      </div>
+      </StudyBuildHeader>
 
       {/* Active Step Question Form - Borderless & Full Width */}
       <div className="w-full flex flex-col gap-4">
