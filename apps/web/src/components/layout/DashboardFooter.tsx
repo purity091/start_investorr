@@ -1,6 +1,7 @@
 import React from 'react';
 import Link from 'next/link';
 import { getTabPath } from '../../utils/routes';
+import { SocialLinks } from './SocialLinks';
 
 interface DashboardFooterProps {
   setActiveTab?: (tab: string) => void;
@@ -17,8 +18,8 @@ export const DashboardFooter: React.FC<DashboardFooterProps> = ({ setActiveTab }
   };
 
   return (
-    <footer className="relative block w-full mt-3 border-t border-border/60 bg-card py-2 px-3 sm:px-6 lg:px-8 text-[11px] text-muted-foreground/80 font-normal">
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-2">
+    <footer className="relative block w-full mt-3 border-0 bg-card py-3 px-3 sm:px-6 lg:px-8 text-[11px] text-muted-foreground/80 font-normal">
+      <div className="flex flex-col lg:flex-row items-center justify-between gap-3">
         <div className="flex items-center gap-2 shrink-0">
           <a
             href={getTabPath('home')}
@@ -74,6 +75,7 @@ export const DashboardFooter: React.FC<DashboardFooterProps> = ({ setActiveTab }
             التسليم
           </Link>
         </nav>
+        <SocialLinks />
       </div>
     </footer>
   );

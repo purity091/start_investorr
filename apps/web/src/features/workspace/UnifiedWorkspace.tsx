@@ -114,8 +114,8 @@ export const UnifiedWorkspace: React.FC<{
   const stageDetails = STAGE_DETAILS[stage];
   const currentStageIndex = STAGES.findIndex((item) => item.id === currentPhase);
   const sections = workspace.planSections || [];
-  const completedSections = sections.filter((item) => item.content && item.content.trim().length > 30).length;
-  const totalSections = sections.length || 10;
+  const completedSections = sections.filter((item) => item.content && item.content.trim().length > 0).length;
+  const totalSections = sections.length;
   const projectBuildMode = workspace.feasibilityModelType || Object.keys(workspace.feasibilityModels || {})[0] || null;
   const executionTasks = [
     ...(workspace.execution.autoTasks || []),

@@ -6,7 +6,6 @@ import {
   CircleDollarSign,
   Handshake,
   HeartHandshake,
-  HelpCircle,
   Package,
   PencilLine,
   Plus,
@@ -30,7 +29,6 @@ import {
 } from '../../ui/dialog';
 import { Input } from '../../ui/Input';
 import { Textarea } from '../../ui/textarea';
-import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from '../../ui/tooltip';
 import { cn } from '../../../lib/utils';
 import { useProjectWorkspace } from '@/features/workspace/ProjectWorkspaceContext';
 import { getProjectEditPath } from '@/features/workspace/workspaceNavigation';
@@ -542,6 +540,7 @@ export const BusinessModelCanvas: React.FC<{
   const [isCreatingProject, setIsCreatingProject] = useState(false);
   const [currentBlock, setCurrentBlock] = useState<CanvasKey | null>(null);
   const [activePreviewId, setActivePreviewId] = useState<string | null>(null);
+  const [firstQuestionCursor, setFirstQuestionCursor] = useState({ projectId: '', index: 0 });
 
   useEffect(() => {
     if (workspaceProjectId) return;
@@ -568,14 +567,27 @@ export const BusinessModelCanvas: React.FC<{
     [activeProjectId, projects]
   );
 
+  const firstQuestionIndex = firstQuestionCursor.projectId === activeProject?.id ? firstQuestionCursor.index : 0;
+  const setFirstQuestionIndex = (index: number) => {
+    if (activeProject) setFirstQuestionCursor({ projectId: activeProject.id, index });
+  };
+
   const currentBlockQuestions = useMemo(() => {
     if (!activeProject || !currentBlock) return [];
     return activeProject.data[currentBlock];
   }, [activeProject, currentBlock]);
 
+  const firstBlockQuestions = activeProject?.data.customerSegments ?? [];
+  const firstQuestion = firstBlockQuestions[firstQuestionIndex];
+  const firstAnsweredCount = firstBlockQuestions.filter((item) => item.answer.trim().length > 0).length;
+
   const blockKeys = Object.keys(BLOCK_META) as CanvasKey[];
-  const completedBlocks = activeProject
-    ? blockKeys.filter((block) => activeProject.data[block].some((item) => item.answer.trim().length > 0)).length
+  const totalQuestions = blockKeys.reduce((sum, block) => sum + BLOCK_META[block].questions.length, 0);
+  const completedQuestions = activeProject
+    ? blockKeys.reduce(
+        (sum, block) => sum + activeProject.data[block].filter((item) => item.answer.trim().length > 0).length,
+        0,
+      )
     : 0;
   const currentBlockIndex = currentBlock ? blockKeys.indexOf(currentBlock) : 0;
 
@@ -664,7 +676,7 @@ export const BusinessModelCanvas: React.FC<{
   return (
     <div dir="rtl" className="min-h-screen bg-background px-2.5 pb-6 pt-2.5 sm:px-4 sm:pt-4 sm:pb-10 lg:px-5 2xl:px-6">
       <div className="flex w-full flex-col gap-3 sm:gap-4">
-        <TooltipProvider>
+        <>
           <section className="bg-background px-0 py-1">
             <StudyBuildHeader
               projectName={activeProject?.brief.name || workspace.profile.name}
@@ -672,12 +684,12 @@ export const BusinessModelCanvas: React.FC<{
               market={activeProject?.brief.market || workspace.profile.countryLabel}
               modelLabel="نموذج العمل BMC"
               studyLabel="بناء نموذج العمل"
-              completedCount={completedBlocks}
-              totalSteps={blockKeys.length}
-              progress={Math.round((completedBlocks / blockKeys.length) * 100)}
+              completedCount={completedQuestions}
+              totalSteps={totalQuestions}
+              progress={totalQuestions ? Math.round((completedQuestions / totalQuestions) * 100) : 0}
               currentStepNumber={Math.max(currentBlockIndex + 1, 1)}
               currentStepTotal={blockKeys.length}
-              currentStepLabel={currentBlock ? BLOCK_META[currentBlock].title : 'اختيار القسم الأول'}
+              currentStepLabel={currentBlock ? BLOCK_META[currentBlock].title : BLOCK_META.customerSegments.title}
               currentStepPrefix="القسم"
             >
               <div className="mt-3 flex flex-col gap-2 lg:flex-row lg:items-center">
@@ -719,44 +731,134 @@ export const BusinessModelCanvas: React.FC<{
           </section>
 
           <>
-            <section className="rounded-xl border border-border bg-card p-3 sm:p-4 shadow-sm">
-              <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-                <div className="flex flex-wrap items-center gap-2 text-right">
-                  <Badge variant="secondary">لوحة النموذج</Badge>
-                  <span className="text-sm font-medium text-foreground">الأقسام التسعة جاهزة للتعديل</span>
-                  <Tooltip>
-                    <TooltipTrigger asChild>
-                      <Button variant="ghost" size="icon" className="size-7">
-                        <HelpCircle size={15} />
-                      </Button>
-                    </TooltipTrigger>
-                    <TooltipContent side="bottom" className="max-w-sm text-right leading-6">
-                      اضغط على أي قسم لفتح أسئلته وإدخال الإجابات. ترتيب المخطط يحافظ على الشكل التقليدي لنموذج العمل.
-                    </TooltipContent>
-                  </Tooltip>
+            {firstQuestion ? (
+              <section className="rounded-2xl bg-emerald-50/50 p-3 shadow-2xs sm:p-5">
+                <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
+                  <div className="flex items-start gap-3 text-right">
+                    <div className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 shadow-2xs">
+                      <Users size={20} />
+                    </div>
+                    <div>
+                      <div className="mb-1 flex flex-wrap items-center gap-2">
+                        <Badge className="bg-emerald-100 text-emerald-800 hover:bg-emerald-100">الخطوة الأولى</Badge>
+                        <span className="text-xs font-semibold text-muted-foreground">ابدأ بفهم العميل قبل بناء الحل</span>
+                      </div>
+                      <h2 className="text-lg font-bold text-foreground">شرائح العملاء</h2>
+                      <p className="mt-1 max-w-2xl text-sm leading-6 text-muted-foreground">{BLOCK_META.customerSegments.objective}</p>
+                    </div>
+                  </div>
+                  <div className="min-w-44 rounded-xl bg-card px-3 py-2.5 text-right shadow-2xs">
+                    <div className="flex items-center justify-between gap-3 text-xs font-bold">
+                      <span>تقدم القسم</span>
+                      <span className="text-emerald-700">{firstAnsweredCount}/{firstBlockQuestions.length}</span>
+                    </div>
+                    <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-emerald-100">
+                      <div
+                        className="h-full rounded-full bg-emerald-500 transition-all"
+                        style={{ width: `${firstBlockQuestions.length ? (firstAnsweredCount / firstBlockQuestions.length) * 100 : 0}%` }}
+                      />
+                    </div>
+                  </div>
                 </div>
-                <div className="relative w-full lg:max-w-sm">
+
+                <div className="mt-5 grid gap-3 lg:grid-cols-[minmax(0,1fr)_220px]">
+                  <div className="rounded-xl bg-card p-4 shadow-2xs sm:p-5">
+                    <div className="flex items-start gap-3 text-right">
+                      <Badge variant={firstQuestion.answer.trim() ? 'secondary' : 'outline'} className="mt-0.5 shrink-0 font-bold">
+                        {firstQuestionIndex + 1}
+                      </Badge>
+                      <div className="min-w-0 flex-1">
+                        <div className="flex items-start justify-between gap-2">
+                          <label className="text-sm font-bold leading-7 text-foreground sm:text-base">{firstQuestion.question}</label>
+                          <AIPromptHelper
+                            sectionTitle={BLOCK_META.customerSegments.title}
+                            questionText={firstQuestion.question}
+                            projectName={workspace.profile.name || activeProject?.brief.name || 'مشروع استثماري'}
+                            projectSector={workspace.profile.sectorLabel || workspace.profile.sectorGroup || undefined}
+                            targetMarket={workspace.profile.countryLabel || undefined}
+                            customerType={workspace.profile.customerType || undefined}
+                            formData={activeProject ? { brief: activeProject.brief, canvasAnswers: activeProject.data } : undefined}
+                            onApplyAnswer={(answer) => handleBlockQuestionAnswerChange('customerSegments', firstQuestion.id, answer)}
+                            compact
+                          />
+                        </div>
+                        <p className="mt-1 text-xs leading-5 text-muted-foreground">اكتب إجابة أولية مختصرة؛ يمكنك تحسينها لاحقاً.</p>
+                        <Textarea
+                          value={firstQuestion.answer}
+                          onChange={(event) => handleBlockQuestionAnswerChange('customerSegments', firstQuestion.id, event.target.value)}
+                          placeholder="مثال: أصحاب المتاجر الصغيرة الذين يحتاجون إلى..."
+                          className="mt-4 min-h-32 resize-y bg-background text-sm leading-7"
+                        />
+                        <div className="mt-2 flex items-center justify-between text-xs text-muted-foreground">
+                          <span>عدد الأحرف: <strong className="font-mono text-foreground">{firstQuestion.answer.length}</strong></span>
+                          <span>{firstQuestion.answer.trim() ? 'تمت الإجابة' : 'بانتظار إجابتك'}</span>
+                        </div>
+                        <div className="mt-5 flex flex-wrap items-center justify-between gap-2">
+                          <Button
+                            variant="outline"
+                            size="sm"
+                            disabled={firstQuestionIndex === 0}
+                            onClick={() => setFirstQuestionIndex(Math.max(firstQuestionIndex - 1, 0))}
+                          >
+                            السؤال السابق
+                          </Button>
+                          <Button
+                            size="sm"
+                            disabled={firstQuestionIndex === firstBlockQuestions.length - 1}
+                            onClick={() => setFirstQuestionIndex(Math.min(firstQuestionIndex + 1, firstBlockQuestions.length - 1))}
+                          >
+                            السؤال التالي
+                            <ArrowUpRight size={14} />
+                          </Button>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <aside className="rounded-xl bg-card p-3 shadow-2xs text-right">
+                    <p className="text-xs font-bold text-foreground">أسئلة هذا القسم</p>
+                    <div className="mt-3 space-y-1.5">
+                      {firstBlockQuestions.map((question, index) => {
+                        const answered = question.answer.trim().length > 0;
+                        return (
+                          <button
+                            key={question.id}
+                            type="button"
+                            onClick={() => setFirstQuestionIndex(index)}
+                            className={cn(
+                              'flex w-full items-center gap-2 rounded-lg px-2.5 py-2 text-right text-xs transition-colors',
+                              index === firstQuestionIndex ? 'bg-emerald-100 font-bold text-emerald-900' : 'hover:bg-muted'
+                            )}
+                          >
+                            {answered ? <CheckCircle2 size={14} className="shrink-0 text-emerald-600" /> : <span className="size-2 shrink-0 rounded-full bg-muted-foreground/35" />}
+                            <span className="line-clamp-2 leading-5">{index + 1}. {question.question}</span>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-4 rounded-lg bg-muted/50 px-2.5 py-2 text-[11px] leading-5 text-muted-foreground">ركّز على شريحة واحدة أولاً، ثم أضف الشرائح الأخرى إذا كانت لها احتياجات مختلفة.</p>
+                  </aside>
+                </div>
+              </section>
+            ) : null}
+
+            <section id="bmc-other-sections" className="rounded-2xl bg-muted/30 p-2 shadow-2xs sm:p-3">
+              <div className="mb-3 flex flex-col gap-1 text-right sm:flex-row sm:items-end sm:justify-between">
+                <div>
+                  <h2 className="text-base font-bold text-foreground">بقية نموذج العمل</h2>
+                  <p className="text-xs leading-5 text-muted-foreground">أكمل الأقسام التالية لبناء صورة متكاملة عن المشروع.</p>
+                </div>
+                <div className="relative w-full sm:max-w-xs">
                   <Search size={16} className="absolute right-3 top-1/2 -translate-y-1/2 text-muted-foreground" />
                   <Input
                     value={searchQuery}
                     onChange={(event) => setSearchQuery(event.target.value)}
-                    placeholder="ابحث داخل أسئلة وأجوبة النموذج..."
+                    placeholder="ابحث في الأقسام..."
                     className="pr-9"
                   />
                 </div>
               </div>
-            </section>
-
-            <section className="rounded-2xl border border-border bg-muted/30 p-2 shadow-sm sm:p-3">
-              <div className="grid auto-rows-fr gap-2 md:grid-cols-2 xl:grid-cols-5 xl:[grid-template-areas:'partners_activities_value_relationships_segments'_'partners_resources_value_channels_segments'_'costs_costs_costs_revenue_revenue'] 2xl:gap-3">
-              <div className="xl:[grid-area:segments]">
-                <BmcBlockCard
-                  block="customerSegments"
-                  questions={activeProject.data.customerSegments}
-                  searchQuery={searchQuery}
-                  onOpenBlock={setCurrentBlock}
-                />
-              </div>
+              <div className="grid auto-rows-fr gap-2 sm:grid-cols-2 xl:grid-cols-4 2xl:gap-3">
               <div className="xl:[grid-area:relationships]">
                 <BmcBlockCard
                   block="customerRelationships"
@@ -824,7 +926,7 @@ export const BusinessModelCanvas: React.FC<{
               </div>
             </section>
           </>
-        </TooltipProvider>
+        </>
       </div>
 
       <Dialog open={briefOpen} onOpenChange={setBriefOpen}>

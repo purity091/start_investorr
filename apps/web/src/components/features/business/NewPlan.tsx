@@ -902,7 +902,7 @@ export const NewPlan: React.FC<{
   if (mode === 'lean' && hasStarted) {
     return (
       <div className="flex w-full flex-col gap-4" dir="rtl">
-        <LeanStartupWizard />
+        <LeanStartupWizard forceEdit={Boolean(editProjectId)} />
       </div>
     );
   }
@@ -913,6 +913,7 @@ export const NewPlan: React.FC<{
         <IdeaCreation
           key={activeProjectId || mode}
           initialMode={mode as CreationMode}
+          forceEdit={Boolean(editProjectId)}
           onBuildPlan={onBuildPlan}
           onBack={() => {
             setMode('selection');

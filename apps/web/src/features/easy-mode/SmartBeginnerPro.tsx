@@ -279,6 +279,16 @@ function getStepCompletion(step: ProStep, answers: Answers) {
   return filledFields / step.fields.length;
 }
 
+function getFieldProgress(answers: Answers) {
+  const total = PRO_STEPS.reduce((sum, step) => sum + step.fields.length, 0);
+  const completed = PRO_STEPS.reduce(
+    (sum, step) => sum + step.fields.filter((field) => getFieldValue(answers, step.id, field.id).trim()).length,
+    0,
+  );
+
+  return { completed, total };
+}
+
 function getCompletedCount(answers: Answers) {
   return PRO_STEPS.filter((step) => getStepCompletion(step, answers) >= 0.5).length;
 }
@@ -1026,7 +1036,7 @@ export default function SmartBeginnerPro({
   const hydratedProjectRef = useRef<string | null>(null);
 
   const [phase, setPhase] = useState<'form' | 'dashboard'>(forceEdit ? 'form' : savedModel?.phase ?? 'form');
-  const [stepIndex, setStepIndex] = useState(savedModel?.stepIndex ?? 0);
+  const [stepIndex, setStepIndex] = useState(forceEdit ? 0 : savedModel?.stepIndex ?? 0);
   const [answers, setAnswers] = useState<Answers>(() => normalizeEasyAnswers(savedModel?.answers));
   const [isMethodologyModalOpen, setIsMethodologyModalOpen] = useState(false);
   const saveStatus = syncStatus === 'conflict'
@@ -1045,7 +1055,9 @@ export default function SmartBeginnerPro({
 
     setPhase(forceEdit ? 'form' : savedModel?.phase === 'dashboard' ? 'dashboard' : 'form');
     setStepIndex(
-      typeof savedModel?.stepIndex === 'number'
+      forceEdit
+        ? 0
+        : typeof savedModel?.stepIndex === 'number'
         ? Math.min(Math.max(savedModel.stepIndex, 0), PRO_STEPS.length - 1)
         : 0
     );
@@ -1054,7 +1066,7 @@ export default function SmartBeginnerPro({
   }, [activeProjectId, forceEdit, savedModel]);
 
   const currentStep = PRO_STEPS[stepIndex];
-  const completedCount = getCompletedCount(answers);
+  const { completed: completedFieldCount, total: totalFieldCount } = getFieldProgress(answers);
   const isLastStep = stepIndex === PRO_STEPS.length - 1;
   const currentOptions = answers[`${currentStep.id}.options`];
 
@@ -1138,10 +1150,11 @@ export default function SmartBeginnerPro({
           market={workspace.profile.countryLabel}
           modelLabel="النموذج الاحترافي"
           studyLabel="دراسة الجدوى الاحترافية"
-          completedCount={completedCount}
-          totalSteps={PRO_STEPS.length}
-          progress={Math.round((completedCount / PRO_STEPS.length) * 100)}
+          completedCount={completedFieldCount}
+          totalSteps={totalFieldCount}
+          progress={totalFieldCount ? Math.round((completedFieldCount / totalFieldCount) * 100) : 0}
           currentStepNumber={stepIndex + 1}
+          currentStepTotal={PRO_STEPS.length}
           currentStepLabel={currentStep.shortTitle}
         >
           <StudyBuildStepNav

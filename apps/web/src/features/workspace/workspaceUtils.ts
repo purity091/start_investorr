@@ -368,7 +368,7 @@ export const createInitialWorkspace = (planSections: PlanSection[]): ProjectWork
 const clamp = (value: number, min = 0, max = 100) => Math.max(min, Math.min(max, value));
 
 const getCompletedSectionsCount = (sections: PlanSection[]) =>
-  sections.filter((section) => section.isCompleted || section.progress >= 80 || section.content.trim().length > 80).length;
+  sections.filter((section) => section.content.trim().length > 0).length;
 
 const getAverageScore = (sections: PlanSection[], key: 'aiScore' | 'humanScore') => {
   const values = sections.map((section) => section[key]).filter((value): value is number => typeof value === 'number');
@@ -476,7 +476,7 @@ export const deriveWorkspace = (workspace: ProjectWorkspace): ProjectWorkspace =
   const validationBase = workspace.profile.sectorId ? 25 : 5;
   const assumptionsBonus = clamp(workspace.assumptions.length * 6, 0, 18);
   const riskPenalty = clamp(workspace.risks.length * 4, 0, 20);
-  const journeyProgress = clamp(Math.round((completedSections / totalSections) * 55) + validationBase + assumptionsBonus - Math.round(riskPenalty / 2));
+  const journeyProgress = clamp(Math.round((completedSections / totalSections) * 100));
   const readinessScore = clamp(Math.round(journeyProgress * 0.45 + aiAverage * 0.35 + humanAverage * 0.2));
   const validationScore = clamp(Math.round(validationBase + assumptionsBonus + (workspace.profile.customerType ? 12 : 0) + (workspace.profile.opportunityTitle ? 10 : 0) - riskPenalty / 2));
 

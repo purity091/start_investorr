@@ -5,6 +5,7 @@ import Link from 'next/link';
 import { LandingNavbar } from '@/components/layout/LandingNavbar';
 import { BottomNavBar } from '@/components/layout/BottomNavBar';
 import { BrandLogo } from '@/components/layout/BrandLogo';
+import { SocialLinks } from '@/components/layout/SocialLinks';
 import { useAuth } from '@/features/auth/AuthContext';
 
 export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children }) => {
@@ -20,10 +21,10 @@ export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children
       </main>
 
       {/* Footer */}
-      <footer className="border-t border-border/60 bg-muted/30 text-muted-foreground py-3 sm:py-4 relative overflow-hidden mt-auto">
+      <footer className="border-0 bg-muted/30 text-muted-foreground py-3 sm:py-4 relative overflow-hidden mt-auto">
         <div className="container mx-auto px-4 relative z-10">
           {/* Upper Footer Grid for Public Pages */}
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6 mb-3 pb-3 border-b border-border/60">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 lg:gap-6 mb-3 pb-3 border-0">
             {/* Brand Intro Column */}
             <div className="lg:col-span-2 space-y-3">
               <div className="flex items-center gap-2 mb-1">
@@ -35,6 +36,7 @@ export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children
               <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-xs">
                 المنصة العربية الأولى لبناء وتوثيق نماذج العمل التجاري ودراسة قطاعات السوق وفق المنهجيات الريادية العالمية.
               </p>
+              <SocialLinks />
             </div>
 
             {/* Column 1: المنتج والخيارات */}

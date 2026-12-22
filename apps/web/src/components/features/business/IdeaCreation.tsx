@@ -31,7 +31,8 @@ export const IdeaCreation: React.FC<{
   onBack: () => void;
   onBuildPlan?: () => void;
   initialMode?: CreationMode;
-}> = ({ onBuildPlan, initialMode }) => {
+  forceEdit?: boolean;
+}> = ({ onBuildPlan, initialMode, forceEdit = false }) => {
   const { workspace, updateWorkspace, flushWorkspace } = useProjectWorkspace();
   const [activeMode] = useState<CreationMode>(initialMode || 'ai');
   const savedModel = (workspace as typeof workspace & {
@@ -48,7 +49,7 @@ export const IdeaCreation: React.FC<{
       };
     }>;
   }).feasibilityModels?.[initialMode || 'ai'];
-  const [step, setStep] = useState<'input' | 'processing' | 'result'>(savedModel?.step ?? 'input');
+  const [step, setStep] = useState<'input' | 'processing' | 'result'>(forceEdit ? 'input' : savedModel?.step ?? 'input');
   const [prompt, setPrompt] = useState(savedModel?.prompt ?? '');
   const [ideaData, setIdeaData] = useState(savedModel?.ideaData ?? {
     nickname: '',
@@ -57,7 +58,7 @@ export const IdeaCreation: React.FC<{
     firstUser: '',
     moneyModel: '',
   });
-  const [familyStep, setFamilyStep] = useState(savedModel?.currentStep ?? 0);
+  const [familyStep, setFamilyStep] = useState(forceEdit ? 0 : savedModel?.currentStep ?? 0);
 
   useEffect(() => {
     window.scrollTo({ top: 0, left: 0, behavior: 'instant' });
@@ -193,7 +194,7 @@ export const IdeaCreation: React.FC<{
   }
 
   if (step === 'input' && activeMode === 'mit24') {
-    return <MIT24Mode onComplete={() => updateStep('processing')} />;
+    return <MIT24Mode forceEdit={forceEdit} onComplete={() => updateStep('processing')} />;
   }
 
   return (

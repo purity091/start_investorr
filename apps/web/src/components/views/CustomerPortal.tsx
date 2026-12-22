@@ -128,8 +128,8 @@ export const CustomerPortal: React.FC<CustomerPortalProps> = ({ user, setActiveT
   const subscriptionPlan = getSubscriptionPlan(profile?.subscription_plan);
 
   const meta = SECTION_META[section];
-  const completedSections = workspace.planSections.filter((item) => item.isCompleted).length;
-  const totalSections = Math.max(workspace.planSections.length, 1);
+  const completedSections = workspace.planSections.filter((item) => item.content.trim().length > 0).length;
+  const totalSections = workspace.planSections.length;
   const readinessScore = workspace.metrics.readinessScore;
 
   React.useEffect(() => {

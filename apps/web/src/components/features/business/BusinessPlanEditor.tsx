@@ -47,7 +47,8 @@ export const BusinessPlanEditor: React.FC<BusinessPlanEditorProps> = ({
   const [editingId, setEditingId] = useState<string | null>(null);
   const [draft, setDraft] = useState('');
 
-  const completedCount = sections.filter((section) => section.isCompleted).length;
+  const isSectionCompleted = (section: PlanSection) => Boolean(section.content?.trim());
+  const completedCount = sections.filter(isSectionCompleted).length;
   const progress = sections.length ? Math.round((completedCount / sections.length) * 100) : 0;
 
   const activeSection = useMemo(() => {
@@ -68,8 +69,8 @@ export const BusinessPlanEditor: React.FC<BusinessPlanEditorProps> = ({
     if (!activeSection) return;
     onSectionUpdate(activeSection.id, {
       content: draft,
-      isCompleted: draft.trim().length > 50,
-      progress: draft.trim().length > 50 ? 100 : Math.min(activeSection.progress ?? 0, 60),
+      isCompleted: Boolean(draft.trim()),
+      progress: draft.trim() ? 100 : 0,
       lastEdited: 'الآن',
     });
     setEditingId(null);
@@ -157,7 +158,7 @@ export const BusinessPlanEditor: React.FC<BusinessPlanEditorProps> = ({
                 >
                   {renderSectionIcon(section.title, 'size-4 shrink-0')}
                   <span className="min-w-0 flex-1 truncate">{section.title}</span>
-                  {section.isCompleted && <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />}
+                  {isSectionCompleted(section) && <CheckCircle2 className="size-4 shrink-0 text-emerald-600" />}
                 </Button>
               );
             })}
@@ -174,12 +175,12 @@ export const BusinessPlanEditor: React.FC<BusinessPlanEditorProps> = ({
                 <div>
                   <CardTitle>{activeSection.title}</CardTitle>
                   <CardDescription className="mt-1">
-                    {activeSection.isCompleted ? 'هذا القسم جاهز للمراجعة.' : 'هذا القسم يحتاج محتوى أو تحسين قبل التصدير.'}
+                    {isSectionCompleted(activeSection) ? 'هذا القسم جاهز للمراجعة.' : 'هذا القسم يحتاج محتوى أو تحسين قبل التصدير.'}
                   </CardDescription>
                 </div>
               </div>
-              <Badge variant={activeSection.isCompleted ? 'default' : 'outline'}>
-                {activeSection.isCompleted ? 'مكتمل' : 'مسودة'}
+              <Badge variant={isSectionCompleted(activeSection) ? 'default' : 'outline'}>
+                {isSectionCompleted(activeSection) ? 'مكتمل' : 'مسودة'}
               </Badge>
             </div>
           </CardHeader>

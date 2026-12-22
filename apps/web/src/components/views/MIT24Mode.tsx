@@ -304,14 +304,14 @@ const INITIAL_ANSWERS: StepAnswer[] = PHASES.flatMap((phase) =>
   })),
 );
 
-export const MIT24Mode: React.FC<{ onComplete: () => void }> = ({ onComplete }) => {
+export const MIT24Mode: React.FC<{ onComplete: () => void; forceEdit?: boolean }> = ({ onComplete, forceEdit = false }) => {
   const { workspace, updateWorkspace, flushWorkspace, syncStatus, lastSyncedAt } = useProjectWorkspace();
   const savedMit24 = workspace.feasibilityModels?.mit24 as {
     answers?: StepAnswer[];
     activePhaseTab?: string;
   } | undefined;
   const [answers, setAnswers] = useState<StepAnswer[]>(savedMit24?.answers ?? INITIAL_ANSWERS);
-  const [activePhaseTab, setActivePhaseTab] = useState<string>(savedMit24?.activePhaseTab ?? 'phase-1');
+  const [activePhaseTab, setActivePhaseTab] = useState<string>(forceEdit ? 'phase-1' : savedMit24?.activePhaseTab ?? 'phase-1');
   const saveStatus = syncStatus === 'conflict'
     ? 'conflict'
     : syncStatus === 'failed'

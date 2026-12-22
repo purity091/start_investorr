@@ -36,7 +36,7 @@ interface Hypothesis {
   id: string;
   text: string;
   importance: number;
-  isCritical: boolean;
+  isCritical?: boolean;
   testType?: TestType;
   setup: Record<string, string | number>;
   results: Record<string, string | number>;
@@ -44,7 +44,7 @@ interface Hypothesis {
   decision?: 'continue' | 'tweak' | 'pivot';
 }
 
-export default function LeanStartupWizard() {
+export default function LeanStartupWizard({ forceEdit = false }: { forceEdit?: boolean } = {}) {
   const { workspace, updateWorkspace } = useProjectWorkspace();
   const savedLean = workspace.feasibilityModels?.lean as unknown as {
     step?: number;
@@ -58,7 +58,7 @@ export default function LeanStartupWizard() {
     };
     hypotheses?: Hypothesis[];
   } | undefined;
-  const [step, setStep] = useState(savedLean?.step ?? 1);
+  const [step, setStep] = useState(forceEdit ? 1 : savedLean?.step ?? 1);
 
   // Stage 1 State
   const [idea, setIdea] = useState(savedLean?.idea ?? { name: '', pitch: '', problem: '', solution: '' });
@@ -99,9 +99,9 @@ export default function LeanStartupWizard() {
     const h3 = `نعتقد أن الحل المقترح (${idea.solution}) سيتفوق على البدائل الحالية (${hypInputs.currentAlternative}).`;
 
     setHypotheses([
-      { id: '1', text: h1, importance: 0, isCritical: false, setup: {}, results: {} },
-      { id: '2', text: h2, importance: 0, isCritical: false, setup: {}, results: {} },
-      { id: '3', text: h3, importance: 0, isCritical: false, setup: {}, results: {} },
+      { id: '1', text: h1, importance: 0, setup: {}, results: {} },
+      { id: '2', text: h2, importance: 0, setup: {}, results: {} },
+      { id: '3', text: h3, importance: 0, setup: {}, results: {} },
     ]);
     nextStep();
   };
@@ -165,6 +165,37 @@ export default function LeanStartupWizard() {
     return Math.round(total / hypotheses.length);
   };
 
+  const isFilled = (value: unknown) => {
+    if (typeof value === 'number') return Number.isFinite(value);
+    return String(value ?? '').trim().length > 0;
+  };
+  const setupFields = (testType?: TestType) => testType === 'مقابلات'
+    ? ['targetCount', 'segment', 'questions']
+    : testType === 'صفحة هبوط'
+      ? ['headline', 'cta', 'visitors']
+      : ['desc', 'successMetric'];
+  const resultFields = (testType?: TestType) => testType === 'مقابلات'
+    ? ['total', 'yes', 'paid']
+    : testType === 'صفحة هبوط'
+      ? ['visitors', 'signups']
+      : ['target', 'metric'];
+  const hypothesisFieldCount = (testType?: TestType) => 2 + 1 + setupFields(testType).length + resultFields(testType).length + 1 + 1;
+  const expectedHypotheses = Math.max(hypotheses.length, 3);
+  const completedLeanFields = Object.values(idea).filter(isFilled).length
+    + Object.values(hypInputs).filter(isFilled).length
+    + hypotheses.reduce((sum, hypothesis) => sum
+      + (hypothesis.importance > 0 ? 1 : 0)
+      + (hypothesis.isCritical !== undefined ? 1 : 0)
+      + (hypothesis.testType ? 1 : 0)
+      + setupFields(hypothesis.testType).filter((field) => isFilled(hypothesis.setup[field])).length
+      + resultFields(hypothesis.testType).filter((field) => isFilled(hypothesis.results[field])).length
+      + (hypothesis.analysis ? 1 : 0)
+      + (hypothesis.decision ? 1 : 0), 0);
+  const totalLeanFields = 4 + 5 + Array.from({ length: expectedHypotheses }, (_, index) =>
+    hypothesisFieldCount(hypotheses[index]?.testType),
+  ).reduce((sum, count) => sum + count, 0);
+  const leanProgress = Math.round((completedLeanFields / totalLeanFields) * 100);
+
   return (
     <div className="min-h-screen bg-background" dir="rtl">
       <div className="mx-auto w-full max-w-7xl px-2.5 pt-2.5 sm:px-4 sm:pt-4">
@@ -174,10 +205,11 @@ export default function LeanStartupWizard() {
           market={workspace.profile.countryLabel}
           modelLabel="Lean Startup"
           studyLabel="منهجية البناء والقياس والتعلم"
-          completedCount={Math.max(0, step - 1)}
-          totalSteps={8}
-          progress={Math.round((Math.max(0, step - 1) / 8) * 100)}
+          completedCount={completedLeanFields}
+          totalSteps={totalLeanFields}
+          progress={leanProgress}
           currentStepNumber={step}
+          currentStepTotal={8}
           currentStepLabel={LEAN_STEP_TITLES[step - 1]}
         />
       </div>
