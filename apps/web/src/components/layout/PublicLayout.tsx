@@ -36,7 +36,7 @@ export const PublicLayout: React.FC<{ children: React.ReactNode }> = ({ children
               <p className="text-muted-foreground text-xs sm:text-sm leading-relaxed max-w-xs">
                 المنصة العربية الأولى لبناء وتوثيق نماذج العمل التجاري ودراسة قطاعات السوق وفق المنهجيات الريادية العالمية.
               </p>
-              <SocialLinks />
+              {!user && <SocialLinks />}
             </div>
 
             {/* Column 1: المنتج والخيارات */}
